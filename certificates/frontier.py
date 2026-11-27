@@ -206,6 +206,7 @@ def certify_central():
     pending = [(D(".278"), D(".771417"), 0)]
     count = 0
     worst = D("-Infinity")
+    worst_interval = None
     while pending:
         left, right, depth = pending.pop()
         try:
@@ -214,13 +215,19 @@ def certify_central():
             value = None
         if value is not None:
             count += 1
-            worst = max(worst, value)
+            if value > worst:
+                worst = value
+                worst_interval = left, right
             continue
         assert depth < 22, (left, right, depth)
         middle = (left + right) / 2
         pending.extend(((left, middle, depth+1), (middle, right, depth+1)))
     assert worst < D("-.001")
-    print(f"central: {count} intervals; upper divided by q^4 is at most {worst}", flush=True)
+    left, right = worst_interval
+    print(
+        f"central: {count} intervals, upper divided by q^4 is at most {worst} on t=[{left}, {right}]",
+        flush=True,
+    )
 
 
 def certify_endpoint():
@@ -408,6 +415,7 @@ def certify_middle():
         pending = [(D(".278"),D(".771417"),q0,q1,0)]
         count = 0
         worst = D("-Infinity")
+        worst_rectangle = None
         while pending:
             left, right, lo, hi, depth = pending.pop()
             try:
@@ -416,7 +424,9 @@ def certify_middle():
                 value = D("Infinity")
             if value < D("-.0000052"):
                 count += 1
-                worst = max(worst,value)
+                if value > worst:
+                    worst = value
+                    worst_rectangle = left, right, lo, hi
                 continue
             assert depth < 32,(left,right,lo,hi,value)
             if right-left > (hi-lo)*2:
@@ -425,7 +435,11 @@ def certify_middle():
             else:
                 mid = (lo+hi)/2
                 pending.extend(((left,right,lo,mid,depth+1),(left,right,mid,hi,depth+1)))
-        print(f"middle [{q0}, {q1}]: {count} rectangles, upper {worst}",flush=True)
+        left, right, lo, hi = worst_rectangle
+        print(
+            f"middle [{q0}, {q1}]: {count} rectangles, upper {worst} on t=[{left}, {right}], q=[{lo}, {hi}]",
+            flush=True,
+        )
 
 
 def verify_frontier():

@@ -11,6 +11,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Pp}{\mathbb P}
 \newcommand{\R}{\mathbb R}
@@ -41,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, we restrict candidates to balanced spin configurations and test stability against every single-spin flip in the full hypercube. With a fixed local-field margin \(b\), we determine exactly when the first-moment upper energy is the limit in probability of the actual maximum. For \(0\le b<h_*\), where \(h_*=0.3513183099\ldots\), equality holds precisely at and above \(\bx\simeq0.28609368628\). Below \(\bx\) there is a strict gap. The same scalar controls the appearance of an eigenvalue outside the semicircle under the tilted law and the sign of the zero-overlap curvature. The lower bound uses a computer-assisted pair estimate through fourth order at the crossing. We obtain the typical exponential count just below the upper boundary in the equality regime, and exhibit an interval of positive typical complexity with a strict annealed--quenched gap. The numerical certificate uses only Python's standard library.
+In the Gaussian Sherrington--Kirkpatrick model, we restrict candidates to balanced spin configurations and test stability against every single-spin flip in the full hypercube. At a positive energy saddle \(e\), a single scalar \(2e+V_b(e)-2\), with \(V_b(e)\) the tilted field variance, controls both an upper spectral outlier under the tilted law and the sign of the pair exponent's curvature at zero overlap. For fixed \(0\le b<h_*\), the maximum stable energy converges to the first-moment upper energy precisely for \(b\ge\bx\simeq0.28609368628\), where \(h_*\) is the existence threshold. A computer-assisted pair estimate through fourth order covers the crossing. We obtain the typical exponential count just below the upper energy for \(\bx\le b<h_*\). For every fixed \(0\le b<\bx\), energy windows sufficiently close below the crossing energy contain exponentially many stable configurations with high probability, and their typical logarithmic counts lie strictly below the first-moment exponent.
 \end{abstract}
 
 \section{Model and results}
@@ -88,15 +89,36 @@ For each fixed \(\bx\le b<h_*\), there is \(\eta_b>0\) such that, for every none
 The convergence on the left also holds in mean.
 \end{theorem}
 
-\begin{theorem}[Strict separation at positive complexity]\label{thm:example}
-Let \(b=.02\) and \(I=(.686,.687)\). Then \(a=\lim_n n^{-1}\log\E X_{n,b}(I)=0.1085070976\ldots\), and there exists a constant \(c>0\) such that
+Write \(E_\times=\anns(\bx)\).
+
+\begin{theorem}[Strict separation below the crossing]\label{thm:gap-below}
+For every fixed \(0\le b<\bx\), there is an \(\eta_b>0\) such that the following holds for any nonempty open interval \(I\) with \(\overline I\subset(E_\times-\eta_b,E_\times)\). Put
+\[
+a_\times(I)=\max_{e\in\overline I}\Sigma_{\bx}(e)>0,\qquad
+\mathcal A_b(I)=\max_{e\in\overline I}\Sig(e)
+=\lim_{n\to\infty}n^{-1}\log\E X_{n,b}(I).
+\]
+There is a constant \(c_{b,I}>0\) such that for every \(0<\alpha<a_\times(I)\),
+\[
+\Pp\left\{\alpha\le n^{-1}\log(1+X_{n,b}(I))
+\le \mathcal A_b(I)-c_{b,I}\right\}\longrightarrow 1.
+\]
+The limit inferior of the mean of the normalized logarithm is at least \(a_\times(I)\), and its limit superior is at most \(\mathcal A_b(I)-c_{b,I}\).
+\end{theorem}
+
+\begin{example}[A lower-energy window]\label{thm:example}
+Let \(b=.02\) and \(I=(.686,.687)\). The annealed exponent is
+\[
+a=\lim_{n\to\infty}n^{-1}\log\E X_{n,b}(I)=0.1085070976\ldots.
+\]
+There exists a constant \(c>0\) such that
 \[
 \Pp\left\{.0128\ \le\ \frac1n\log(1+X_{n,b}(I))\ \le\ a-c\right\}\longrightarrow 1.
 \]
 In particular, the limit superior of the mean of the normalized logarithm is strictly smaller than \(a\).
-\end{theorem}
+\end{example}
 
-The two numerical exponents serve different roles. The value \(.0128\) is a lower bound on the typical rate, and \(a\) is the annealed rate. The constant \(c\) and the exact typical rate remain undetermined.
+The value \(.0128\) bounds the typical rate from below. The gap \(c\) and the exact typical rate remain undetermined. Corollary~\ref{cor:full-cube} gives the corresponding conclusions for even \(n\) when all spin configurations are allowed.
 
 \begin{figure}[!b]
 \centering
@@ -106,7 +128,16 @@ The two numerical exponents serve different roles. The value \(.0128\) is a lowe
 \end{figure}
 
 \paragraph{Relation to prior work.}
-Bray and Moore \cite{BM} studied energy-dependent counts of metastable SK states, and Addario-Berry, Devroye, Lugosi, and Oliveira \cite{AB} gave a rigorous calculation for one-spin-flip local optima. Table~\ref{tab:comparison} compares the closest energy results. Dandi, Gamarnik, and Zdeborov\'a \cite{DGZ} define \(h_{\rm cor}\) through the global overlap maximizer across an energy range. Their Section~4.1 reports a numerical intersection at about \(0.2860\). Our \(b_\times\) is defined by the spectral criterion at the annealed upper energy for the exactly stable, balanced Gaussian problem. In the convention \(e=-H/n\) for the same quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Minzer, Sah, and Sawhney \cite{MSS} study simultaneous friendliness margins for dense random graph bisections. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
+Bray and Moore \cite{BM} studied energy-dependent counts of metastable SK states, and Addario-Berry, Devroye, Lugosi, and Oliveira \cite{AB} gave a rigorous calculation for one-spin-flip local optima. Table~\ref{tab:comparison} compares energy and stability conventions. In the notation of Dandi, Gamarnik, and Zdeborov\'a \cite[Eq.~(2.13)]{DGZ}, their overlap criterion and the spectral criterion here are
+\begin{gather*}
+\begin{aligned}
+h_{\rm cor}
+ &=\sup\bigl\{h<h^\star:\ \exists E\in(E_{\min}(h),E_{\max}(h))\ \text{with}\\[-.3ex]
+ &\hspace{6em}\operatorname*{arg\,max}_{\omega\in(-1,1)}W_{\rm DGZ}(E,\omega,h)\ne\{0\}\bigr\},
+\end{aligned}\\
+2\anns(\bx)+V_{\bx}(\anns(\bx))=2.
+\end{gather*}
+Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. Minzer, Sah, and Sawhney \cite{MSS} study simultaneous friendliness margins for dense random graph bisections. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
 
 \begin{table}[!t]
 \caption{Stability and energy conventions in the closest energy results.}
@@ -314,7 +345,7 @@ Let \(e=F_b'(\lambda)/2\) and use \(s,V\) from \eqref{eq:micro}. Then
 \[
 \mathcal P_{b,e}(0,\lambda)=2\Sig(e),\qquad
 \partial_q^2\mathcal P_{b,e}(0,\lambda)
-=-\frac{V}{2-V}\big[(2-V)^2-4e^2\big].
+=\frac{V(2-V+2e)}{2-V}(2e+V-2).
 \]
 The curvature is unchanged if \(\tau=\lambda/(1+q^2)\) is used in place of fixed \(\lambda\).
 \end{lemma}
@@ -370,7 +401,7 @@ The last inequality uses \(H(\beta)\le\beta(1-\log\beta)\) and \(\beta\le.001\).
 \section{From the pair bound to typical counts}\label{sec:lower}
 
 \begin{lemma}[A gated second moment]\label{lem:gate}
-Fix \(b,\lambda\), put \(e=F_b'(\lambda)/2\) and \(\sigma=\Sig(e)>0\), and suppose the curvature in Lemma~\ref{lem:curvature} is negative. Suppose that, for each \(0<q\le .998\), some \(\tau\) makes \(\mathcal P_{b,e}(q,\tau)<2\sigma\). Assume also the endpoint bound of Proposition~\ref{prop:global} at these parameters. Then for every sufficiently small fixed \(\epsilon>0\), with a probability bounded away from zero there are at least
+Fix \(b,\lambda\), put \(e=F_b'(\lambda)/2\) and \(\sigma=\Sig(e)>0\), and suppose the curvature in Lemma~\ref{lem:curvature} is negative. Suppose that, for each \(0<q\le .998\), some \(\tau\) makes \(\mathcal P_{b,e}(q,\tau)<2\sigma\). For \(.998<q<1\), assume the off-saddle endpoint bound \(\mathcal P_{b,e}(q,\lambda/2)\le\sigma-.007\sqrt{(1-q)/2}\) established in the proof of Proposition~\ref{prop:global}. Then for every sufficiently small fixed \(\epsilon>0\), with a probability bounded away from zero there are at least
 \[
 \exp\{n[\sigma-2|\lambda|\epsilon+o(1)]\}
 \]
@@ -420,14 +451,34 @@ The energy part is \(O(n^{-1})\). If the mean lay below \(d/2\) along a subseque
 \paragraph{Completion of the upper-energy and counting theorems.}
 Fix \(\bx<b<h_*\). At the upper saddle the curvature in Lemma~\ref{lem:curvature} is negative and Proposition~\ref{prop:global} gives the strict pair gap for nonzero overlaps. Decrease \(\lambda\) towards a nearby value below the saddle. For \(|q|\) sufficiently small the fixed-tilt curvature stays strictly negative, uniformly on a neighborhood of the saddle. On the compact remaining portion up to \(.998\), continuity preserves a strict gap relative to \(2\Sig(e)\). The endpoint bound continues to hold and \(\Sig(e)>0\). Hence Lemma~\ref{lem:gate} holds in an open neighborhood of each such \((b,e)\).
 
-At \(b=\bx\) we use the analytic upper envelope \(U\) of Appendix~\ref{app:certificate}. Subtracting \(2\Sig(e)\) centers the same envelope when \(e\) moves off the upper saddle. At the crossing its second coefficient is zero and its fourth coefficient is strictly negative. The fourth derivative remains strictly negative in a neighborhood of \((b,e,q)=(\bx,E(\tx),0)\). Decreasing the energy at fixed \(b\) makes \(2e+V<2\), since \(e'(\lambda)>0\), \(t'(\lambda)=2/(1+r)>0\), and \(dV/dt=s''>0\) there. Thus the centered envelope is negative for small nonzero \(q\) on this side by Taylor's theorem. On the compact remainder of overlaps the upper-saddle gap stays negative by continuity. Every sufficiently close lower energy again belongs to an open neighborhood of parameters satisfying the gated estimate.
+At \(b=\bx\) use the even analytic upper envelope \(U_{b,e}\) from Appendix~\ref{app:central}, with the parameters \(\lambda=e-s\), \(t=2e-b-s\), and \(W=e^2-s^2\) evaluated at the current energy. Its value at zero is \(2\Sig(e)\), and its curvature there is the one in Lemma~\ref{lem:curvature}. At \((\bx,E_\times)\), this curvature vanishes and the certificate gives \(U_{\bx,E_\times}(q)\le-.001q^4\) near zero. Hence the fourth derivative at the crossing and \(q=0\) is strictly negative. By continuity it stays negative for \((b,e,q)\) near \((\bx,E_\times,0)\).
+
+At fixed \(b=\bx\), decreasing \(e\) slightly gives \(2e+V_b(e)<2\) because \(dt/de=2/(1-r)>0\) and \(dV/dt=s''>0\) near the crossing. The curvature becomes strictly negative. Taylor's theorem, using evenness and the negative fourth derivative, now gives \(U_{b,e}(q)<2\Sig(e)\) for all sufficiently small nonzero \(q\). On the compact remainder of overlaps the upper-saddle gap stays negative by continuity. The fixed-tilt curvature has the same sign, and the endpoint estimate from Proposition~\ref{prop:global} remains valid there. Each such lower energy therefore lies in an open neighborhood satisfying Lemma~\ref{lem:gate}.
 
 Let \(I\) now satisfy Theorem~\ref{thm:counts}. For any \(0<\alpha<\max_{\overline I}\Sig\), choose an interior energy with \(\Sig>\alpha\), increase \(b\) by a sufficiently small fixed amount, and use a gate kept strictly within \(I\). Openness gives the same second-moment conditions, and the width can be chosen so the count in Lemma~\ref{lem:gate} exceeds \(m=\lfloor e^{n\alpha}\rfloor\). The stronger margin and narrower energy window give a fixed slack in \(S_m\). Lemma~\ref{lem:variance} promotes the lower bound to high probability. Equation \eqref{eq:annealedwindow} and Markov give the matching upper bound. Uniform boundedness of \(n^{-1}\log(1+X_{n,b}(I))\) gives convergence in mean. In particular there exist stable configurations arbitrarily close below \(\anns(b)\) with high probability, completing Theorem~\ref{thm:edge}.
 
 The maximum at \(b=\bx\) also follows by monotonicity. For every fixed \(b'>\bx\) with \(b'<h_*\), one has \(M_n(\bx)\ge M_n(b')\) and \(M_n(b')\xrightarrow{\Pp}\anns(b')\). Let \(b'\) decrease to \(\bx\), using continuity of \(\anns\), and combine with the first-moment upper bound at \(\bx\). For all \(0\le b\le\bx\), the \(b\)-stable set contains the \(\bx\)-stable set and hence \(M_n(b)\ge M_n(\bx)\). The crossing event gives the simultaneous lower bound in Theorem~\ref{thm:edge} and ensures that stable bisections exist throughout this margin range with probability tending to one.
 
+\begin{proof}[Proof of Theorem~\ref{thm:gap-below}]
+Fix \(0\le b<\bx\). At energy \(E_\times\), the equation \(t+s(t)=2E_\times-b\) has a solution \(t>\tx\) because \(t+s(t)\) is strictly increasing and unbounded above. On \(t\ge\tx\), Section~\ref{sec:crossing} shows \(s''(t)>0\), so \(V(t)=1+s'(t)\) is strictly increasing. It follows that
+\[
+2E_\times+V_b(E_\times)>2E_\times+V_{\bx}(E_\times)=2.
+\]
+The crossing tilt \(E_\times-s(\tx)\) is positive, and the tilt at \(b<\bx\) is larger because \(s(t)\) decreases with \(t\). Choose \(\eta_b\) small enough that the spectral inequality holds throughout the band and that the band lies in the positive-tilt energy ranges for both margins and in the band of Theorem~\ref{thm:counts} at \(\bx\).
+
+For each such \(I\), Theorem~\ref{thm:counts} yields the positive exponent \(a_\times(I)\). Indeed, \(d\Sigma_{\bx}/de=-2\lambda<0\) on the band and \(\Sigma_{\bx}(E_\times)=0\). The inequality \(X_{n,b}(I)\ge X_{n,\bx}(I)\) transfers the lower bounds for the normalized logarithm and its mean. It also gives \(\mathcal A_b(I)\ge a_\times(I)>0\) by \eqref{eq:annealedwindow}. The spectral inequality at the energy maximizing \(\Sig\) on \(\overline I\) allows Corollary~\ref{cor:window}. If \(c_I\) is its gap constant, take \(c_{b,I}=\tfrac12\min\{c_I,\mathcal A_b(I)\}\) and use the same number as the fixed tolerance in that corollary.
+\end{proof}
+
 \paragraph{An explicit window on the strict-gap side.}
-At \(b=.02\) on \([.686,.687]\), the scalar certificate verifies \(\lambda>0\) and \(2e+V-2>.03069\), with \(\mathcal A(I)=\Sig(.686)=0.1085070976\ldots\). Corollary~\ref{cor:window} gives a strict gap. For the lower bound use the stronger margin \(b'=.30\) at tilt \(\lambda=.24\). The certificate places the saddle energy in \((.686403,.686405)\) and gives \(\Sig(e)>.01303520\). At this point the fixed-tilt pair profile has curvature at most \(-.0138\) on \(|q|\le.01\) and lies strictly below \(2\Sig(e)\) for \(.01\le |q|\le.998\). Those parts of the second moment use the original tilt. For \((1-|q|)/2\le.001\) use the direct close-pair count in Lemma~\ref{lem:gate} with \(H(.001)<.008\). The gate of radius \(.00035\) satisfies the endpoint bound since \(H(.001)+2(.24)(.00035)<\Sig(e)\). Paley--Zygmund gives at least \(\exp(.0128 n)\) configurations with positive probability because \(.01303520-2(.24)(.00035)>.0128\). The gate lies strictly inside \(I\) and \(b'>.02\). The resulting slack in Lemma~\ref{lem:variance} yields Theorem~\ref{thm:example}.
+At \(b=.02\) on \([.686,.687]\), the scalar certificate verifies \(\lambda>0\) and \(2e+V-2>.03069\), with \(\mathcal A_b(I)=\Sig(.686)=0.1085070976\ldots\). Corollary~\ref{cor:window} gives a strict gap. For the lower bound use the stronger margin \(b'=.30\) at tilt \(\lambda=.24\). The certificate places that saddle energy in \((.686403,.686405)\) and gives \(\Sigma_{b'}(e)>.01303520\). At this point the fixed-tilt pair profile has curvature at most \(-.0138\) on \(|q|\le.01\) and lies strictly below \(2\Sigma_{b'}(e)\) for \(.01\le |q|\le.998\). Those parts of the second moment use the original tilt. For \((1-|q|)/2\le.001\) use the direct close-pair count in Lemma~\ref{lem:gate} with \(H(.001)<.008\). The gate of radius \(.00035\) satisfies the endpoint inequality since \(H(.001)+2(.24)(.00035)<\Sigma_{b'}(e)\). Paley--Zygmund gives at least \(\exp(.0128 n)\) configurations with positive probability because \(.01303520-2(.24)(.00035)>.0128\). The gate lies strictly inside \(I\) and \(b'>.02\). The resulting slack in Lemma~\ref{lem:variance} proves Example~\ref{thm:example}.
+
+\begin{corollary}[All spin configurations]\label{cor:full-cube}
+For even \(n\), the maximum-energy conclusions of Theorem~\ref{thm:edge} for \(0\le b<h_*\) hold when candidates range over \(\{-1,1\}^n\). In the same setting the counting conclusions of Theorems~\ref{thm:counts} and~\ref{thm:gap-below} and Example~\ref{thm:example} also hold.
+\end{corollary}
+
+\begin{proof}
+The full cube contains every balanced candidate, so the lower bounds transfer. By sign gauge invariance, the expected counts and tilted first moments differ by the factor \(2^n/\binom{n}{n/2}\), which is of order \(\sqrt n\). This relation also holds with the spectral restriction \(T=\{\|A\|\le 2+\eta\}\), since \(T\) is invariant under sign conjugation. The ordinary and spectrally restricted first-moment upper bounds retain their exponential rates. They yield the same probability and mean upper bounds in the indicated ranges. The balanced extinction bound at \(b=h_*\) uses the factor \(n^{-1/2}\) from the size of the balanced slice.
+\end{proof}
 
 \paragraph{Further questions.}
 The exact upper energy below \(\bx\) and the typical counting exponent across the full energy range remain open in this analysis. A corresponding classification for discrete or sparse disorder would require a replacement for the Gaussian reweighted matrix law and the exact bridge calculation.
@@ -437,7 +488,7 @@ The exact upper energy below \(\bx\) and the typical counting exponent across th
 
 The certificate is part of the proof of Proposition~\ref{prop:global}. It covers continuous parameter domains with interval bounds. The floating-point part supplies trial shifts for strongly concave functions. Every trial is then evaluated and bounded by directed arithmetic. The certificate uses 42-digit decimal intervals and a wider decimal context for exact subdivisions. Basic interval operations round outwards. For correctly rounded \(\sqrt{\cdot}\), \(\exp\), and \(\log\), adjacent decimals on each side give enclosures. The source archive runs all checks with
 \[
-\texttt{python -B certificates/verify.py}.
+\texttt{python -B -E -S certificates/verify.py}.
 \]
 Only the Python standard library is required.
 
@@ -487,13 +538,15 @@ U(q)&=\log2+H(w_q)-\frac{2W}{1+q^2}
 \end{align}
 The residual squared starts at degree six. The trial agrees with the true maximizing shift to second order by the implicit function theorem, so the quadratic term in \(U\) is exactly half the curvature in Lemma~\ref{lem:curvature}. It is nonpositive for \(t\le\tx\) and vanishes at \(\tx\).
 
+For any nearby \((b,e)\), set \(t=2e-b-s\), \(s=R(t)\), \(\lambda=e-s\), and \(W=e^2-s^2\). The same expressions define \(U_{b,e}\). At \(\tau=\lambda/(1+q^2)\) the tilt term is \(-2W/(1+q^2)\), and the first block cutoff gives the argument of \(J\) in \(g\) above. The second block replaces \(q\) by \(-q\). Strong concavity again bounds the optimized pair profile by \(U_{b,e}\). Substitution at \(q=0\) gives \(U_{b,e}(0)=2(\log(2\Phi(t))+s^2/2-e^2)=2\Sig(e)\). The stationarity calculation for the trial coefficients uses the saddle equation for \(s\), so the quadratic term continues to be half the curvature in Lemma~\ref{lem:curvature}.
+
 The scalar parameter domain is covered by subintervals of \([.278,.771417]\). Each accepted interval verifies \(s\le.631\), \(|\lambda|\le.34\), \(|A_1|\le.18\), \(|A_2|\le.13\), and \(s''>0\). For \(|q|\le.30\), these bounds give \(|\xi(q)|<.70\) and \(|y-t|<.36\). Extend the normal functions holomorphically and write \(f(y,q)=\Phi(y)^2+\int_0^q f_\rho(y,\rho)\,d\rho\). The straight-line integral has magnitude less than \(.061\), since
 \[
 \Re[-y^2/(1+\rho)]\le(\Im y)^2/(1+\Re\rho).
 \]
 Also \(|\Phi(y)-\Phi(t)|<.155\), by integration of \(\phi\) along the segment, and \(\Phi(t)>.60\). Thus \(|f(y,q)|>(.60-.155)^2-.061>.137\). The logarithm is analytic on the disk, using the logarithm series for the perturbations of \(\Phi(t)\) and \(\Phi(y)^2\). This gives \(|J|<2.1\). The bound \(|\kappa y|<1.55\) and the expression for \(f_y\) in \eqref{eq:cdf} give \(|J_y|<17\). Together with the analytic entropy and the rational tilt term, these estimates give \(\sup_{|q|\le.30}|U(q)|<200\).
 
-The program obtains the first 26 coefficients of \(U\) by interval power-series operations. In particular, it forms \(f\) by integrating the series for \(f_y y'+f_q\) with constant term \(\Phi(t)^2\). With \(q_0=.15\), the contribution of the omitted even degrees, divided by \(q^4\), is bounded by
+The program obtains the coefficients of \(U\) through degree 26 by interval power-series operations. In particular, it forms \(f\) by integrating the series for \(f_y y'+f_q\) with constant term \(\Phi(t)^2\). With \(q_0=.15\), the contribution of the omitted even degrees, divided by \(q^4\), is bounded by
 \[
 \frac{200(q_0/.30)^{28}}{(1-(q_0/.30)^2)q_0^4}
 \]
@@ -532,21 +585,21 @@ File & Bounds checked\\
 \hline
 \texttt{frontier.py} & Scalar crossing, endpoints, central power series, and intermediate overlaps in Proposition~\ref{prop:global}.\\
 \texttt{spectral\_numbers.py} & Scalar spectral and annealed enclosures, including the gap-side window.\\
-\texttt{positive\_example.py} & Single and pair estimates for the stronger-margin lower bound in Theorem~\ref{thm:example}.\\
+\texttt{positive\_example.py} & Single and pair estimates for the stronger-margin lower bound in Example~\ref{thm:example}.\\
 \texttt{interval\_normal.py} & Directed arithmetic and quadrature with remainder.\\
 \texttt{trial\_points.py} & Trial shifts checked by the directed certificate.\\
 \hline
 \end{tabular}
 \par}
 \smallskip
-The archive includes the reference run log. The certificate runs without a private checkout or external data. OpenAI Codex was used to develop parts of the proofs, draft the manuscript, and implement the numerical certificates.
+The archive includes a reference run log with the least negative bound and its interval or rectangle for each overlap check. The certificate uses the files in the archive and the Python standard library. OpenAI Codex was used to develop parts of the proofs, draft the manuscript, and implement the numerical certificates.
 
-\enlargethispage{\baselineskip}
+\clearpage
 \begingroup
 \small
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{4pt}
 
 \bibitem{AB}
 L. Addario-Berry, L. Devroye, G. Lugosi, and R. I. Oliveira.

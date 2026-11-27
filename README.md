@@ -4,19 +4,21 @@
 
 This computer-assisted research draft studies balanced spin configurations in the Gaussian Sherrington–Kirkpatrick model. Stability is tested against every single-spin flip in the full hypercube, with the same lower bound on each local field.
 
-For each fixed margin below the existence threshold, the first-moment upper energy is the limiting maximum precisely at or above the crossing margin, approximately 0.28609368628. Below the crossing, the draft proves a strict gap and a simultaneous lower bound of 0.71872846605 minus any fixed positive tolerance with high probability. The exact upper energy below the crossing remains open.
+The scalar $2e+V_b(e)-2$ determines when the tilted matrix has an upper spectral outlier and gives the sign of the pair exponent's curvature at zero overlap. For each fixed $0\le b<h_*$, the first-moment upper energy is the limiting maximum precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$.
+
+For each fixed $0\le b<b_\times$, energy windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability. The typical logarithmic count in each such window lies strictly below the first-moment exponent. The paper also gives a concrete lower-energy example at $b=0.02$ and extends the results for $0\le b<h_*$ to the full spin cube for even $n$. The exact upper energy below the crossing remains open.
 
 The manuscript describes where OpenAI Codex was used in the proofs, drafting, and certificates.
 
 ## Run the certificate
 
-From the extracted archive directory, use ordinary Python with assertions enabled.
+From the repository root or extracted source directory, use ordinary Python with assertions enabled.
 
 ~~~text
 python -B -E -S certificates/verify.py
 ~~~
 
-The command uses the Python standard library and reads no external data. It was tested with Python 3.12. The options ignore Python environment settings and skip the loading of site packages. The last line should be `ALL CERTIFICATES PASSED`. The file `verification.txt` records a reference run. Timing depends on the machine.
+The command uses the Python standard library and reads no external data. It was tested with Python 3.12. The options ignore Python environment settings and skip the loading of site packages. The last line should be `ALL CERTIFICATES PASSED`. The file `verification.txt` records a reference run, including the interval or rectangle attaining the least negative bound in each overlap check. Timing depends on the machine.
 
 | Check | File | Reference result |
 | --- | --- | --- |

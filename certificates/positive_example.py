@@ -35,7 +35,7 @@ def verify_single():
 def verify_central():
     rate = Interval.point(RATE)
     shift_range = D(".43"), D(".46")
-    target = D("-.01")
+    target = D("-.0138")
     rho = Interval(D("-.01"), D(".01"))
     weight = (1 + rho) / 2
     cutoff = Interval.point(A) - 2 * rate * (1 + rho)
@@ -46,6 +46,7 @@ def verify_central():
     pending = [(*shift_range, D("-.01"), D(".01"), 0)]
     boxes = 0
     worst = D("-Infinity")
+    worst_box = None
     while pending:
         lo, hi, ql, qh, depth = pending.pop()
         rho = Interval(ql, qh)
@@ -59,7 +60,9 @@ def verify_central():
         bound = (2 * curvature + 4 * rate.square() - 1).upper
         if bound < target:
             boxes += 1
-            worst = max(worst, bound)
+            if bound > worst:
+                worst = bound
+                worst_box = lo, hi, ql, qh
             continue
         assert depth < 24, (lo, hi, ql, qh, bound)
         if hi - lo >= qh - ql:
@@ -68,7 +71,11 @@ def verify_central():
         else:
             mid = (ql + qh) / 2
             pending.extend(((lo, hi, ql, mid, depth + 1), (lo, hi, mid, qh, depth + 1)))
-    print(f"central: {boxes} boxes; curvature at most {worst}", flush=True)
+    lo, hi, ql, qh = worst_box
+    print(
+        f"central: {boxes} boxes, curvature at most {worst} on z=[{lo}, {hi}], q=[{ql}, {qh}]",
+        flush=True,
+    )
 
 
 def middle_box(lo, hi, value):
@@ -101,6 +108,7 @@ def verify_middle(value):
     pending = [(left, right, 0) for left, right in zip(starts, starts[1:])]
     boxes = 0
     worst = D("-Infinity")
+    worst_interval = None
     while pending:
         lo, hi, depth = pending.pop()
         try:
@@ -109,12 +117,15 @@ def verify_middle(value):
             bound = D("Infinity")
         if bound < 0:
             boxes += 1
-            worst = max(worst, bound)
+            if bound > worst:
+                worst = bound
+                worst_interval = lo, hi
             continue
         assert depth < 30, (lo, hi, bound)
         mid = (lo + hi) / 2
         pending.extend(((lo, mid, depth + 1), (mid, hi, depth + 1)))
-    print(f"middle: {boxes} boxes; gap at most {worst}", flush=True)
+    lo, hi = worst_interval
+    print(f"middle: {boxes} intervals, gap at most {worst} on q=[{lo}, {hi}]", flush=True)
 
 
 def verify_positive_example():
