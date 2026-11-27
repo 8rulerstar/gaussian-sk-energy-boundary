@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\anns}{E_{\mathrm{ann}}}
+\newcommand{\spec}{E_{\mathrm{sp}}}
+\newcommand{\bx}{b_{\times}}
+\newcommand{\tx}{t_{\times}}
+\newcommand{\scm}{m_{\mathrm{sc}}}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Sig}{\Sigma_b}
+
+\title{The first-moment energy boundary for stable bisections in the Gaussian SK model}
+\author{}
+\date{27 November 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \ifx\@author\@empty\else \vspace{.55em}{\large\@author\par}\fi
+    \vspace{.55em}{\small \@date\par}
+  \end{center}%
+}
+\makeatother
+\hypersetup{pdftitle={The first-moment energy boundary for stable bisections in the Gaussian SK model}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Gaussian Sherrington--Kirkpatrick model, we restrict candidates to balanced spin configurations and test stability against every single-spin flip in the full hypercube. With a fixed local-field margin \(b\), we determine exactly when the first-moment upper energy is the limit in probability of the actual maximum. For \(0\le b<h_*\), where \(h_*=0.3513183099\ldots\), equality holds precisely at and above \(\bx\simeq0.28609368628\). Below \(\bx\) there is a strict gap. The same scalar controls the appearance of an eigenvalue outside the semicircle under the tilted law and the sign of the zero-overlap curvature. The lower bound uses a computer-assisted pair estimate through fourth order at the crossing. We obtain the typical exponential count just below the upper boundary in the equality regime, and exhibit an interval of positive typical complexity with a strict annealed--quenched gap. The numerical certificate uses only Python's standard library.
+\end{abstract}
+
+\section{Model and results}
+
+Let \(n\) be even, and let \(A\) be symmetric with zero diagonal and independent \(N(0,1/n)\) upper-triangular entries. Write
+\[
+\Ccal_n^{\mathrm{bal}}=\{x\in\{-1,1\}^n:\textstyle\sum_i x_i=0\},
+\qquad h_i(x)=x_i(Ax)_i,\qquad
+e(x)=\frac{x^{\mathsf T}Ax}{2n}.
+\]
+A configuration is \(b\)-stable if \(h_i(x)\ge b\) for every \(i\). Writing \(x^{(i)}\) for the single-spin flip, this is equivalent to \(n[e(x)-e(x^{(i)})]\ge 2b\) for every \(i\). Balance restricts the candidates, and each flip of a balanced candidate leaves the balanced slice. For an interval \(I\), let \(X_{n,b}(I)\) count \(b\)-stable balanced configurations with \(e(x)\in I\). Let \(M_n(b)\) be the maximum energy among all \(b\)-stable balanced configurations, with \(\max\varnothing=-\infty\). All logarithms are natural.
+
+Write \(\phi\) and \(\Phi\) for the standard normal density and distribution function, and set \(R=\phi/\Phi\). The annealed pressure and its energy-dependent exponent are
+\begin{align}
+w(c)&=\log 2+\max_{z\in\R}\left\{-z^2/2+\log\Phi(z-c)\right\},\nonumber\\
+F_b(\lambda)&=\lambda^2+w(b-2\lambda),&
+\Sig(e)&=F_b(\lambda)-2\lambda e,\qquad e=F_b'(\lambda)/2. \label{eq:pressure}
+\end{align}
+The unique positive zero of \(w\) is \(h_*\). If \(0\le b<h_*\), there is a unique solution of \(\Sig(e)=0\) on the branch \(\lambda>0\). Denote it by \(\anns(b)\). For \(e=F_b'(\lambda)/2\), let \(s\) be the maximizer in \(w(b-2\lambda)\). The tilted field variance is \(V_b(e)=1-s(2e-b)\), where \(s=R(2e-b-s)\). Define \(\bx\) by \(2\anns(b)+V_b(\anns(b))=2\). Section~\ref{sec:crossing} gives the unique crossing and the enclosure \(0.28609368627<\bx<0.28609368629\).
+
+\begin{theorem}[Exact upper energy]\label{thm:edge}
+For every fixed \(0\le b<h_*\),
+\[
+M_n(b)\xrightarrow{\Pp}\anns(b)
+\quad\Longleftrightarrow\quad
+b\ge\bx.
+\]
+For every fixed \(0\le b<\bx\) there exists \(\delta_b>0\) such that
+\(\Pp\{M_n(b)\ge\anns(b)-\delta_b\}\to0\).
+For every \(\epsilon>0\), with probability tending to one,
+\(M_n(b)\ge\anns(\bx)-\epsilon\) simultaneously for \(0\le b\le\bx\).
+At \(b=h_*\), the set of \(b\)-stable balanced configurations is empty with probability tending to one.
+\end{theorem}
+
+\begin{theorem}[Typical counts near the upper energy]\label{thm:counts}
+For each fixed \(\bx\le b<h_*\), there is \(\eta_b>0\) such that, for every nonempty open interval \(I\) with
+\(\overline I\subset(\anns(b)-\eta_b,\anns(b))\),
+\[
+\frac{1}{n}\log(1+X_{n,b}(I))
+\xrightarrow{\Pp}
+\max_{e\in\overline I}\Sig(e)
+=\lim_{n\to\infty}\frac{1}{n}\log\E X_{n,b}(I).
+\]
+The convergence on the left also holds in mean.
+\end{theorem}
+
+\begin{theorem}[Strict separation at positive complexity]\label{thm:example}
+Let \(b=.02\) and \(I=(.686,.687)\). Then \(a=\lim_n n^{-1}\log\E X_{n,b}(I)=0.1085070976\ldots\), and there exists a constant \(c>0\) such that
+\[
+\Pp\left\{.0128\ \le\ \frac1n\log(1+X_{n,b}(I))\ \le\ a-c\right\}\longrightarrow 1.
+\]
+In particular, the limit superior of the mean of the normalized logarithm is strictly smaller than \(a\).
+\end{theorem}
+
+The two numerical exponents serve different roles. The value \(.0128\) is a lower bound on the typical rate, and \(a\) is the annealed rate. The constant \(c\) and the exact typical rate remain undetermined.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=.91\linewidth]{figures/energy-boundaries.pdf}
+\caption{The solid curve gives the annealed upper energy \(\anns(b)\). The dashed curve gives \(e=\spec(b)\), defined by \(2e+V_b(e)=2\) with the variance evaluated at each plotted energy \(e\). For \(b<\bx\) the solid curve is above the dashed curve. The exact upper energy in this range remains open.}
+\label{fig:boundary}
+\end{figure}
+
+\paragraph{Relation to prior work.}
+Bray and Moore \cite{BM} studied energy-dependent counts of metastable SK states, and Addario-Berry, Devroye, Lugosi, and Oliveira \cite{AB} gave a rigorous calculation for one-spin-flip local optima. Table~\ref{tab:comparison} compares the closest energy results. Dandi, Gamarnik, and Zdeborov\'a \cite{DGZ} define \(h_{\rm cor}\) through the global overlap maximizer across an energy range. Their Section~4.1 reports a numerical intersection at about \(0.2860\). Our \(b_\times\) is defined by the spectral criterion at the annealed upper energy for the exactly stable, balanced Gaussian problem. In the convention \(e=-H/n\) for the same quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Minzer, Sah, and Sawhney \cite{MSS} study simultaneous friendliness margins for dense random graph bisections. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
+
+\begin{table}[!t]
+\caption{Stability and energy conventions in the closest energy results.}
+\label{tab:comparison}
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}p{.17\linewidth}@{\hspace{.7em}}p{.39\linewidth}@{\hspace{.7em}}p{.37\linewidth}@{}}
+\hline
+Work & Candidates and stability test & Energy and conclusion\tabularnewline
+\hline
+\raggedright DGZ \cite{DGZ}
+& \raggedright Bisections in sparse and dense models. The existence bounds allow a small fraction of unstable vertices.
+& \raggedright Lower \(H/n\)-edge. Energy bounds under assumptions on the overlap profiles.\tabularnewline
+\raggedright McKenna--Wu \cite{MW}
+& \raggedright Pure Ising \(p\)-spin configurations. The gap is tested for every single-spin flip.
+& \raggedright \(H_N/N\le -E\). Exact annealed count exponent.\tabularnewline
+\raggedright This work
+& \raggedright Balanced Gaussian SK configurations. Every single-spin flip is tested in the full cube.
+& \raggedright Upper \(e\)-edge. Criterion for equality with the annealed edge and typical counts near it.\tabularnewline
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{The common criterion.}
+At a positive energy saddle, the tilted mean field is \(2e\) and its variance is \(V_b(e)\). The sign of \(2e+V_b(e)-2\) determines whether the tilted matrix has an upper outlier by Proposition~\ref{prop:outlier}. It is also the sign of the zero-overlap curvature in Lemma~\ref{lem:curvature}. At the crossing, the second-order term vanishes, so the count proof uses a fourth-order bound near zero overlap.
+
+\section{First moments and the reweighted field law}\label{sec:first}
+
+For later use, allow a deterministic set \(\Ccal_n\subseteq\{-1,1\}^n\) with \(n^{-1}\log|\Ccal_n|\to k\). Give row \(i\) a deterministic threshold \(b_{i,n}\). Assume the thresholds are uniformly bounded and their empirical law converges weakly to \(\nu\). Define
+\[
+Z_\lambda=\sum_{x\in\Ccal_n}\ind_{\{h_i(x)\ge b_{i,n}\ \forall i\}}\,
+e^{2n\lambda e(x)}.
+\]
+For a fixed \(x\) the fields have covariance \((1-2/n)I_n+\ind\ind^{\mathsf T}/n\). Exponential tilting by \(\lambda\sum_i h_i\) shifts every field by \((2-2/n)\lambda\) and multiplies total mass by \(\exp((n-1)\lambda^2)\). The shifted fields can be represented by
+\[
+(2-2/n)\lambda+G_0/\sqrt n+\sqrt{1-2/n}\,G_i,
+\]
+where the \(G_j\) are independent standard normals. Integrating over \(G_0/\sqrt n\) gives
+\begin{equation}\label{eq:general-F}
+F(\lambda):=\lim_n\frac1n\log\E Z_\lambda
+=k+\lambda^2+
+\max_{z\in\R}\left\{-z^2/2+\int\log\Phi(z+2\lambda-b)\,\nu(db)\right\}.
+\end{equation}
+On every compact set of \(z\) the empirical integrals converge uniformly, by boundedness of the cutoffs and uniform continuity of the integrand. The \(-z^2/2\) term controls the remaining integral. The function maximized is strongly concave with second derivative at most \(-1\). Its unique maximizer \(z_\lambda\) satisfies \(z_\lambda=\int R(t_b)\,\nu(db)\), where \(t_b=z_\lambda+2\lambda-b\).
+
+For a fixed candidate, let its reweighted law be proportional to \(e^{2n\lambda e(x)}\ind_{\{h_i(x)\ge b_{i,n}\ \forall i\}}\) under the original Gaussian law. Under this law the common shift is within any fixed neighborhood of \(z_\lambda\) with exception probability at most \(\exp(-c n)\). Given the shift, the fields are independent truncated normals. In the limit a row with cutoff \(b\) has the law of \(N(z_\lambda+2\lambda,1)\) truncated to \([b,\infty)\). Its mean and variance are \(z_\lambda+2\lambda+R(t_b)\) and \(1-R(t_b)(t_b+R(t_b))\). Thus the empirical mean and variance of the fields concentrate at
+\begin{equation}\label{eq:muV}
+\mu_\lambda=2(z_\lambda+\lambda),\qquad
+V_\lambda=1-\mu_\lambda z_\lambda+\int bR(t_b)\,\nu(db).
+\end{equation}
+Indeed the variance combines the mean conditional variance with the variance of conditional means. On a compact set of shifts, the truncated variables and their squares have exponential moments in a uniform neighborhood of zero. Chernoff bounds and concentration of the shift show that every fixed error tolerance for the two empirical moments has exception probability \(\exp(-c n)\).
+
+Using \(R'(t)=-R(t)(t+R(t))\), differentiation of the saddle equation yields
+\[
+F'(\lambda)=\mu_\lambda,\qquad
+F''(\lambda)=\frac{2(1-r_\lambda)}{1+r_\lambda},\qquad
+r_\lambda=\int R(t_b)(t_b+R(t_b))\,\nu(db)\in(0,1).
+\]
+The last inclusion follows from the variance of a one-sided truncated normal and \(t+R(t)>0\). Hence \(e_\lambda=\mu_\lambda/2\) is strictly increasing and \(\Sigma(e_\lambda)=F(\lambda)-2\lambda e_\lambda\) is strictly concave in \(e_\lambda\). In the balanced homogeneous model, \(k=\log 2\), \(\nu=\delta_b\), and these are the functions in \eqref{eq:pressure}. With \(t=2e-b-s\) and \(s=R(t)\), one obtains
+\begin{equation}\label{eq:micro}
+\lambda=e-s,\qquad V=V_b(e)=1-s(t+s),\qquad
+\Sig(e)=\log(2\Phi(t))+s^2/2-e^2 .
+\end{equation}
+In this case the exact first moment is within constant factors of \(n^{-1/2}e^{nF_b(\lambda)}\). The common-shift integral has an \(n^{-1/2}\) saddle width against a density prefactor of order \(\sqrt n\). On compacts, replacing the finite-size variance and tilt shift by their limits changes the exponent by \(O(1)\). The remaining \(n^{-1/2}\) comes from \(\binom n{n/2}\).
+
+If \(X(I)\) is the unweighted count in the general model and \(\overline I\) is in the range of \(e_\lambda\), then
+\begin{equation}\label{eq:annealedwindow}
+\mathcal A(I):=\lim_n n^{-1}\log \E X(I)=\max_{e\in\overline I}\Sigma(e).
+\end{equation}
+For the lower bound, an energy window \(|e(x)-e_\lambda|<\epsilon\) retains a \(1-\exp(-c n)\) fraction of the tilted first moment, by \eqref{eq:muV}. Undoing the tilt costs \(2\lambda e_\lambda\) in the exponent up to \(2|\lambda|\epsilon\). Apply this at interior points and let \(\epsilon\) decrease. For the upper bound the same tilt gives a local upper estimate with error \(2|\lambda|\epsilon\). Cover \(\overline I\) by finitely many such windows and let the errors decrease to zero. This reasoning also bounds a count restricted to any compact subset of the energy range.
+
+\section{A spectral obstruction under reweighting}\label{sec:spectral}
+
+\begin{proposition}[Extreme eigenvalues of the reweighted matrix]\label{prop:outlier}
+In the setting of Section~\ref{sec:first}, reweight the matrix law by \(Z_\lambda/\E Z_\lambda\). Its top eigenvalue tends to \(2\) if \(\mu_\lambda+V_\lambda\le2\). If \(\mu_\lambda+V_\lambda>2\), it tends to
+\begin{equation}\label{eq:outlier}
+L_*=\theta+\theta^{-1},\qquad
+\theta=\frac{\mu_\lambda+\sqrt{\mu_\lambda^2-4(1-V_\lambda)}}2>1.
+\end{equation}
+The bottom eigenvalue is given by applying the same rule with \(-\mu_\lambda\) and changing the sign of the result. Deviations by a fixed positive amount have probability at most \(\exp(-cn)\).
+\end{proposition}
+
+\begin{proof}
+All candidates have the same tilt normalizing constant by sign gauge invariance. The reweighted law is thus a uniform mixture of fixed-candidate reweightings, and conjugating by \(\operatorname{diag}(x)\) preserves eigenvalues. After conjugation let \(B\) denote the hollow matrix and \(h=B\ind\). Conditional on \(h\), tilting has no further effect. We compare this conditional matrix with a full GOE matrix \(M\) having the same row sums.
+
+Start with an independent GOE matrix \(M_0\) with diagonal variance \(2/n\), and set \(B_0=M_0-\operatorname{diag}(M_0)\). The conditional means \(L_M(d)\), \(L_B(d)\) given row sums \(d\) satisfy
+\[
+L_M(d)=\frac{v\ind^{\mathsf T}+\ind v^{\mathsf T}}n,\qquad
+v=(I_n+\ind\ind^{\mathsf T}/n)^{-1}d.
+\]
+For \(L_B\), replace \(I_n\) by \((1-2/n)I_n\) and set the diagonal of the resulting matrix to zero. These formulas follow by covarying one entry with the row-sum vector. In operator norm,
+\[
+\|L_M(d)\|\le C\|d\|_2/\sqrt n,\qquad
+\|L_B(d)-L_M(d)\|\le C\|d\|_2/n.
+\]
+Use \(B=B_0+L_B(h-B_0\ind)\) and \(M=M_0+L_M(h-M_0\ind)\). The Gaussian regression residuals are independent of their respective row sums, so these are the required conditional laws. In the tilted law, \(\|h\|_2=O(\sqrt n)\) apart from an exponentially small exception, as is \(\|B_0\ind\|_2\). The diagonal vector of \(M_0\) has bounded Euclidean norm with an exponentially small exception, and its maximum absolute entry exceeds any fixed positive tolerance with exponentially small probability. The two displayed bounds imply that \(\|B-M\|\) exceeds any fixed positive tolerance with probability at most \(\exp(-c n)\).
+
+With first basis vector \(\ind/\sqrt n\), \(M\) has the block form
+\[
+M=\begin{pmatrix}\overline h & u^{\mathsf T}\\u&G\end{pmatrix},
+\qquad u=(h-\overline h\ind)/\sqrt n ,
+\]
+where \(G\) is an independent \((n-1)\)-dimensional GOE with the same entry scale. By \eqref{eq:muV}, \(\overline h\) and \(\|u\|_2^2\) concentrate at \(\mu_\lambda,V_\lambda\). Comparing the Rayleigh-process increments with those of \(2g^{\mathsf T}v/\sqrt n\), for standard Gaussian \(g\) and \(v\) on the unit sphere, gives \(\E\lambda_{\max}(G)\le2\). The same comparison for \(-G\) gives \(\E\lambda_{\max}(-G)\le2\). Each top eigenvalue is \(O(n^{-1/2})\)-Lipschitz in the standard Gaussian entries. For fixed \(L>2\), Gaussian concentration and a union bound therefore give \(\Pp\{\|G\|>(L+2)/2\}\le2e^{-cn}\).
+
+On that spectral event use a bounded Lipschitz cutoff of the function \(x\mapsto(L-x)^{-1}\). Haar concentration of the eigenbasis, conditionally on the eigenvalues, compares \(u^{\mathsf T}(L-G)^{-1}u\) to \(\|u\|_2^2\) times the normalized trace, with exponentially small fixed errors for bounded \(\|u\|_2\). The semicircle law and Gaussian concentration for the trace give convergence of the normalized trace to
+\[
+\scm(L)=\frac{L-\sqrt{L^2-4}}{2}.
+\]
+The trace concentration follows from the Hoffman--Wielandt inequality and Gaussian concentration for a Lipschitz spectral statistic. The same argument with a test supported near \(2\), of positive semicircle mass, bounds the probability of \(\lambda_{\max}(G)<2-\epsilon\). These GOE facts are treated, for example, in \cite{AGZ}.
+
+By the Schur complement, when \(G<LI\), the inequality \(\lambda_{\max}(M)>L\) holds if and only if \(\overline h+u^{\mathsf T}(L-G)^{-1}u>L\). The limiting test \(L-\mu_\lambda-V_\lambda\scm(L)\) is strictly increasing above \(2\), with right limit \(2-\mu_\lambda-V_\lambda\) there. Interlacing supplies the lower bound at \(2\) when there is no root above it. When there is a root \(L_*>2\), use \(\theta=1/\scm(L_*)\) and \(L_*=\theta+\theta^{-1}\) to obtain \eqref{eq:outlier}. All tests are at fixed distances from the limiting edge. The coupling error preserves their exponential bounds.
+\end{proof}
+
+\begin{corollary}[A gap in a counting window]\label{cor:window}
+Use the notation of \eqref{eq:annealedwindow}. The maximum there is at a unique \(e_{\lambda_I}\). If \(|\mu_{\lambda_I}|+V_{\lambda_I}>2\), there is \(c_I>0\) such that
+\begin{equation}\label{eq:gap}
+\limsup_n\frac1n\E\log(1+X(I))
+\le\max\{0,\mathcal A(I)-c_I\}.
+\end{equation}
+Adding any fixed \(\epsilon>0\) to the right side gives an upper bound for \(n^{-1}\log(1+X(I))\) with probability tending to one.
+\end{corollary}
+
+\begin{proof}
+For small \(\eta>0\) the event \(T=\{\|A\|\le2+\eta\}\) has complement probability exponentially small under the original law. Under reweighting at \(\lambda_I\), it has exponentially small probability by Proposition~\ref{prop:outlier}. Thus \(\E[Z_{\lambda_I}\ind_T]\le e^{-cn}\E Z_{\lambda_I}\). On an energy window of sufficiently small width about \(e_{\lambda_I}\) the error from undoing the tilt is less than \(c/2\). On the compact remainder of \(\overline I\), the annealed exponent is strictly below \(\mathcal A(I)\) by strict concavity and uniqueness of the maximum. It follows that \(\E[X(I)\ind_T]\le\exp(n[\mathcal A(I)-c_I+o(1)])\) for some \(c_I>0\). Apply Markov's inequality on \(T\), and Jensen's inequality for the mean bound, using \(\log(1+X(I))\le\log(1+2^n)\) on the complement.
+\end{proof}
+
+\paragraph{An exact finite-size identity.}
+If \(P\) is the matrix law and \(dQ=(1+X(I))\,dP/(1+\E X(I))\), then
+\[
+\log(1+\E X(I))-\E\log(1+X(I))=D(P\|Q).
+\]
+When the hypothesis of Corollary~\ref{cor:window} holds and \(\mathcal A(I)>0\), the same spectral event \(T\) forces both \(D(P\|Q)\) and \(D(Q\|P)\) to be at least of order \(n\). Under \(P\) the complement of \(T\) is exponentially rare, and under \(Q\) the event \(T\) is exponentially rare. Apply data processing to the indicator of \(T\).
+
+\section{The crossing and the strict upper bound}\label{sec:crossing}
+
+The derivatives of \(w\) and \(F_b\) give \(w'(c)=-s\). At \(c=z=0\) the single-shift objective including \(\log 2\) is zero and has positive derivative in \(z\), so \(w(0)>0\). For \(c\to\infty\), splitting the supremum into \(z\le c/2\) and \(z>c/2\) gives \(w(c)\to-\infty\). This proves the unique positive zero. For \(b<h_*\), \(\Sig(e_\lambda)\) equals \(w(b)>0\) at \(\lambda=0\) and has derivative \(-\lambda F_b''(\lambda)<0\) for \(\lambda>0\). At large \(\lambda\), \(s\le R(2\lambda-b)\) gives \(\Sig(e_\lambda)=\log 2-\lambda^2+o(1)\). Thus the upper root is unique. Setting \(\Sig(E)=0\) in \eqref{eq:micro} gives its parametrization
+\begin{equation}\label{eq:edge-param}
+\begin{aligned}
+s(t)&=R(t), & E(t)&=\sqrt{\log(2\Phi(t))+s(t)^2/2},\\
+b(t)&=2E(t)-t-s(t), & \lambda(t)&=E(t)-s(t), &
+V(t)&=1-s(t)(t+s(t)).
+\end{aligned}
+\end{equation}
+
+Writing \(r=s(t+s)\), one has \(s'=-r\), \(E'=s(1-r)/(2E)\), and \(b'=-(\lambda/E)(1-r)\). The equation \(E=s\) has a unique solution \(t_*\) on the positive branch because \(E\) increases and \(s\) decreases. The scalar certificate gives the two brackets
+\[
+.278265986060<t_*<.278265986065,\qquad
+.771416314493<\tx<.771416314496.
+\]
+To see this is the unique crossing, let \(u=t+s(t)\). Then \(u'=1-r>0\) and \(s''=s[u^2-(1-r)]\). The certificate verifies \(s''>0\) on \([.278,.771417]\). For \(t\ge\tx\), positivity also follows from \(u(\tx)>1\). Thus \(2E+V-2\) is strictly increasing from \(t_*\) onwards. Since \(b\) decreases and eventually becomes negative, \(b<\bx\) is equivalent to \(\mu_\lambda+V_\lambda>2\) at the annealed upper saddle.
+The scalar bounds give
+\[
+0.28609368627<b(\tx)<0.28609368629,\qquad
+0.71872846605<E(\tx)<0.71872846607.
+\]
+
+For such \(b\), choose \(T\) as in Corollary~\ref{cor:window}, at the upper saddle \(\lambda>0\). On \(T\) the tilted first moment is smaller by \(e^{-cn}\). As \(F_b(\lambda)=2\lambda\anns(b)\), applying Markov's inequality on \(T\) bounds the probability of any stable configuration with energy at least \(\anns(b)-\delta\) by \(\exp(n[-c+2\lambda\delta+o(1)])\). The complement of \(T\) is exponentially unlikely. This proves the strict upper bound in Theorem~\ref{thm:edge}. For all \(0\le b<h_*\), the unrestricted first moment at the upper saddle excludes \(\anns(b)+\delta\) for each \(\delta>0\). At \(b=h_*\), use the first-moment prefactor at \(\lambda=0\) and \(w(h_*)=0\) to obtain \(\E X_{n,b}(\R)=O(n^{-1/2})\).
+
+\section{A bound on pairs at prescribed overlap}\label{sec:pairs}
+
+For \(q\in(-1,1)\) put \(\beta_\sigma=(1+\sigma q)/2\) for \(\sigma=\pm1\), and let \(H(p)=-p\log p-(1-p)\log(1-p)\). With \(\Phi_2\) the bivariate normal distribution function, set
+\begin{align}
+y_\sigma&=z-b+2\tau(1+\sigma q),\nonumber\\
+g_\sigma(z;q,b,\tau)
+&=-z^2/2+\beta_\sigma\log\Phi_2(y_\sigma,y_\sigma;\sigma q),\nonumber\\
+\mathcal P_{b,e}(q,\tau)
+&=\log 2+H(\beta_+)+2\tau^2(1+q^2)-4\tau e
++\sum_{\sigma=\pm1}\max_z g_\sigma(z;q,b,\tau).
+\label{eq:pair-profile}
+\end{align}
+
+\begin{lemma}[Pair prefactor]\label{lem:pair}
+Let \(b,\tau\) range over compact sets and \(q\) over a compact subset of \((-1,1)\). For every attainable balanced overlap \(q\),
+\begin{multline*}
+\sum_{\substack{x,y\in\Ccal_n^{\mathrm{bal}}\\x^{\mathsf T}y=nq}}
+\E\!\left[\ind_{\{x,y\ b\text{-stable}\}}e^{2n\tau(e(x)+e(y))}\right]\\
+\le Cn^{-3/2}\exp\{n[\mathcal P_{b,e}(q,\tau)+4\tau e]\}.
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Put \(H_x=\sum_i h_i(x)\) and \(\varepsilon_i=x_i y_i\). Direct Gaussian covariance gives \(\operatorname{Var}(H_x)=2(n-1)\), \(\operatorname{Cov}(H_x,H_y)=2nq^2-2\), and
+\[
+\operatorname{Cov}(h_i(x),H_x+H_y)
+=\operatorname{Cov}(h_i(y),H_x+H_y)=2(1+\varepsilon_i q)-4/n .
+\]
+The pair tilt by \(\tau(H_x+H_y)\) therefore multiplies the total mass by \(\exp(2n\tau^2(1+q^2)-4\tau^2)\) and replaces the two row margins in the same block by a common cutoff \(c_\sigma=b-2\tau(1+\sigma q)+4\tau/n\).
+
+Conjugate by \(\operatorname{diag}(x)\) and split the vertices by \(\varepsilon_i\). In a block of size \(m\), write the internal row sum as \(I_i=z+\sqrt{(m-2)/n}\,G_i\) with \(z\sim N(0,1/n)\) and independent standard normals \(G_i\). The two internal blocks are independent. If \(C_i\) is the cross-block sum, the two fields are \(I_i+C_i,I_i-C_i\). Given the two common shifts, the row survival factors in the cross-block Gaussian integral have the form
+\[
+f(c)=\Phi\!\left((z-c_\sigma-|c|)/\sqrt{(m-2)/n}\right).
+\]
+They are even and log-concave. Both sets of cross-block sums share a total \(L\). Conditional on \(L\), the two sets are independent, as follows from the cross covariance \(1/n\) for a row on each side and the variance \(m(n-m)/n\) of \(L\). The block of size \(m\) has mean \(L/m\) in every row and covariance \((n-m)(I_m-\ind\ind^{\mathsf T}/m)/n\). This is a shifted bridge of \(m\) independent \(N(0,(n-m)/n)\) variables conditioned on their sum being zero. The bridge expectation of the product of the \(f\)'s is even and log-concave in the shift by Pr\'ekopa's theorem \cite{Prekopa}. It is therefore bounded by its value at zero.
+
+Under the independent row law write \(p=\E f(C_i)\). Let \(\widetilde C_i\) have density proportional to \(f\) times the independent Gaussian density. The bridge expectation at zero equals \(p^m\) times the ratio of the densities at zero of \(\sum_i\widetilde C_i\) and \(\sum_iC_i\). The denominator is of order \(m^{-1/2}\). On compact sets of shifts and block fractions, the \(\widetilde C_i\) have variance bounded away from zero, by their mass on a fixed interval separated from zero. Their sum has positive, continuous, even log-concave density, whose maximum is at most a constant times the inverse standard deviation. For such a density with maximum \(M\), the level \(M/e\) is reached at distance \(r\le e/(2M)\). Its tails past \(r\) are bounded by \(M e^{-|t|/r}\), giving variance at most \(C/M^2\). Applied to the sum, the numerator is \(O(m^{-1/2})\).
+
+Each block's independent row probability is now the probability that \(I_i\pm C_i\) both exceed \(c_\sigma\). Its limit at fixed shift \(z\) is \(\Phi_2(y,y;\sigma q)\). On the chosen compact sets the limiting probabilities are bounded away from zero. Changing the independent variances and cutoff by \(O(n^{-1})\) changes each probability by a relative \(1+O(n^{-1})\), using the \(L^1\) derivatives of Gaussian densities in the variance and the bounded Gaussian density in the cutoff. Thus the product over rows changes by at most a constant factor.
+
+The two shift densities contribute a prefactor of order \(n\) to their integral. Each \(g_\sigma\) has second derivative at most \(-1\) by log-concavity, so the integrals supply a factor \(O(n^{-1})\) times the exponential of the summed maxima. The shifts outside a sufficiently large fixed compact set are exponentially negligible by their Gaussian tails, uniformly in the parameters. Finally, the number of balanced pairs with overlap \(q\) is \(\binom n{n/2}\binom{n/2}{\beta_+ n/2}^2\). Stirling's formula gives the asserted factor and the \(\log 2+H(\beta_+)\) term.
+\end{proof}
+
+\begin{lemma}[Zero-overlap curvature]\label{lem:curvature}
+Let \(e=F_b'(\lambda)/2\) and use \(s,V\) from \eqref{eq:micro}. Then
+\[
+\mathcal P_{b,e}(0,\lambda)=2\Sig(e),\qquad
+\partial_q^2\mathcal P_{b,e}(0,\lambda)
+=-\frac{V}{2-V}\big[(2-V)^2-4e^2\big].
+\]
+The curvature is unchanged if \(\tau=\lambda/(1+q^2)\) is used in place of fixed \(\lambda\).
+\end{lemma}
+
+\begin{proof}
+Before completing the square in the pair tilt, use the row logarithm
+\[
+J_\lambda(a,\rho)
+=\log\E\big[e^{\lambda(U_1+U_2)}\ind_{\{U_1,U_2\ge b\}}\big],
+\]
+where the two coordinates are unit-variance normals of common mean \(a\) and correlation \(\rho\). In the block objective, replace the row logarithm in \eqref{eq:pair-profile} by \(J_\lambda\), omitting the tilt factor \(2\lambda^2(1+q^2)\) already included in \(J_\lambda\). At \(q=0\) each common shift has maximizer \(a=e=\lambda+s\). In the tilted row law, each \(U_j-a\) has mean \(e\) and variance \(V\). Write \(r=1-V\). The Mehler expansion of the bivariate density at \(\rho=0\) gives \(J_\rho=e^2\) and \(J_{\rho\rho}=(e^2-r)^2-e^4\). Differentiating the tilted mean in \(a\) gives \(J_{a\rho}=-2er\), and \(J_a=2e\), \(J_{aa}=-2r\) there. The joint objective has shift Hessian \(-(1+r)I_2\), mixed derivatives \((eV,-eV)\), and \(q\)-second derivative \(-V(1+r-2e^2)\). Eliminating the shifts by the Schur complement gives the displayed curvature. The central value follows by factorization. For the variable tilt, \(\tau'(0)=0\) and \(\partial_\tau\mathcal P_{b,e}(0,\lambda)=2F_b'(\lambda)-4e=0\).
+\end{proof}
+
+\section{The global overlap estimate at the upper saddle}\label{sec:global}
+
+\begin{proposition}[Uniform upper-saddle bound]\label{prop:global}
+Use the parametrization \eqref{eq:edge-param} for \(t\in[t_*,\tx]\), and write \(E=E(t)\), \(b=b(t)\), and \(\lambda=\lambda(t)\). For \(q\ge0\),
+\begin{equation}\label{eq:bins}
+\begin{array}{ll}
+\mathcal P_{b,E}(q,\lambda/(1+q^2))\le -0.001\,q^4,
+   &0\le q\le .15,\\
+\mathcal P_{b,E}(q,\lambda/(1+q^2))<-5.2\cdot10^{-6},
+   &.15\le q\le .998,\\
+\mathcal P_{b,E}(q,\lambda/2)\le -.007\sqrt{(1-q)/2},
+   &.998\le q<1 .
+\end{array}
+\end{equation}
+The same bounds hold after replacing \(q\) by \(|q|\).
+\end{proposition}
+
+\begin{proof}
+The profile is even. Put \(W=2\lambda E-\lambda^2=E^2-s^2\). With \(\tau(q)=\lambda/(1+q^2)\), the tilt term in \eqref{eq:pair-profile} becomes \(-2W/(1+q^2)\). The first two inequalities are certified in Appendix~\ref{app:certificate}. In particular, the first controls the optimized pair exponent by an even analytic upper bound whose fourth-order term remains negative at the crossing.
+
+For the endpoint put \(\beta=(1-q)/2\le.001\) and choose \(\tau=\lambda/2\). The tilt term is at most \(-W\). Drop the small block's contribution, which is nonpositive, and relax the large block's cutoff to \(s-t\), since its original cutoff is \(s-t+2\lambda\beta\). Define \(p_\beta=\Phi_2(t,t;1-2\beta)\). At the trial shift \(z=s\) the relaxed objective is \(-s^2/2+(1-\beta)\log p_\beta\). Plackett's formula \cite{Plackett} gives
+\[
+\frac{e^{-t^2/(2(1-\beta))}}{\pi}\sqrt\beta
+\ \le\ \Phi(t)-p_\beta\
+\le\ \frac{\sqrt\beta}{\pi\sqrt{1-\beta}} .
+\]
+On \(.278\le t\le .772\), these bounds give \(.29\,\Phi(t)\sqrt\beta\le\Phi(t)-p_\beta\le.319\sqrt\beta\). At this same trial,
+\[
+g_z=-s+(1-\beta)\,2\phi(t)
+\Phi\!\left(t\sqrt{\beta/(1-\beta)}\right)/p_\beta.
+\]
+The lower bound is \(g_z\ge-\beta s\). For the upper bound, use \(s\le.631\), \(\Phi(t)\ge.60\) and \(\Phi(x)\le1/2+.4x\) for \(x\ge0\), together with the lower bound on \(p_\beta\). This gives \(|g_z|\le\sqrt\beta\). Strong concavity allows a correction at most \(g_z^2/2\) to the trial. With \(-\log\Phi(t)<.52\), the resulting pair exponent is at most
+\[
+\Sig(E)+H(\beta)+1.02\beta-.29(1-\beta)\sqrt\beta
+\le\Sig(E)-.007\sqrt\beta.
+\]
+The last inequality uses \(H(\beta)\le\beta(1-\log\beta)\) and \(\beta\le.001\). All scalar endpoint constants are checked by the certificate. Here \(\Sig(E)=0\). The same argument gives the endpoint bound \(\Sig(e)-.007\sqrt\beta\) for any \(e=F_b'(\lambda)/2\), \(\lambda\ge0\), whose \(t=s+2\lambda-b\) lies in the same range and \(s\le.631\).
+\end{proof}
+
+\section{From the pair bound to typical counts}\label{sec:lower}
+
+\begin{lemma}[A gated second moment]\label{lem:gate}
+Fix \(b,\lambda\), put \(e=F_b'(\lambda)/2\) and \(\sigma=\Sig(e)>0\), and suppose the curvature in Lemma~\ref{lem:curvature} is negative. Suppose that, for each \(0<q\le .998\), some \(\tau\) makes \(\mathcal P_{b,e}(q,\tau)<2\sigma\). Assume also the endpoint bound of Proposition~\ref{prop:global} at these parameters. Then for every sufficiently small fixed \(\epsilon>0\), with a probability bounded away from zero there are at least
+\[
+\exp\{n[\sigma-2|\lambda|\epsilon+o(1)]\}
+\]
+\(b\)-stable balanced configurations with \(|e(x)-e|\le\epsilon\).
+\end{lemma}
+
+\begin{proof}
+Let \(Z_{\lambda,\epsilon}\) be the sum of \(e^{2n\lambda e(x)}\) over the specified configurations. By the first-moment calculation, \(\E Z_{\lambda,\epsilon}\asymp n^{-1/2}e^{nF_b(\lambda)}\). For small \(|q|\), the tilt \(\lambda\) and negative curvature bound the exponent by \(2F_b(\lambda)-c q^2\) in the weighted second moment. The overlap spacing \(4/n\) and the prefactor in Lemma~\ref{lem:pair} give the central contribution
+\[
+O\!\left(n^{-3/2}e^{2nF_b(\lambda)}
+\sum_{\substack{q\text{ attainable}\\ |q|\text{ small}}}e^{-cnq^2}\right)
+=O\!\left(n^{-1}e^{2nF_b(\lambda)}\right).
+\]
+Here the lattice sum is \(O(\sqrt n)\), and the resulting scale matches the squared first moment.
+
+On any remaining compact set separated from \(0\) and \(\pm1\), select finitely many tilts and neighborhoods with a uniform gap below \(2\sigma\). Near the endpoints one can use \(\lambda/2\) and the endpoint inequality. Replacing an original pair weight \(\lambda\) by \(\tau\) on the energy gate contributes an exponent at most \(4(\lambda-\tau)e+4|\lambda-\tau|\epsilon\). Choose the gate width small enough to retain all fixed gaps.
+
+Finally, if \((1-|q|)/2<\beta_0\) for a small fixed \(\beta_0\), each \(x\) has at most \(\exp(n[H(\beta_0)+o(1)])\) partners, including global reversals. Bound the partner's gated weight by \(\exp(2n\lambda e+2n|\lambda|\epsilon)\). This contribution divided by \((\E Z_{\lambda,\epsilon})^2\) has exponent at most \(H(\beta_0)+2|\lambda|\epsilon-\sigma+o(1)\). Choose \(\beta_0\) and then \(\epsilon\) small. Together the estimates give \(\E Z_{\lambda,\epsilon}^2=O((\E Z_{\lambda,\epsilon})^2)\). Paley--Zygmund gives a constant probability of a constant fraction of the first moment. Divide by the maximum gated weight to obtain the count.
+\end{proof}
+
+\begin{lemma}[Concentration with slack]\label{lem:variance}
+Fix \(I=(L,U)\) and \(b\). For any \(m\) at most the number of balanced configurations, let \(S_m\) be the \(m\)-th largest value over balanced \(x\) of
+\[
+\min\{\min_i(h_i(x)-b),\, e(x)-L,\, U-e(x)\}.
+\]
+Then \(\operatorname{Var}(S_m)=O(1/\log n)\), uniformly in \(m\). If \(\Pp(S_m\ge d)\) is bounded away from zero for some fixed \(d>0\), then \(\Pp(S_m>0)\to1\).
+\end{lemma}
+
+\begin{proof}
+Write \(g_{ij}=\sqrt n A_{ij}\) for the independent standard normal inputs. The statistic is Lipschitz and locally affine almost everywhere. At a point where the choice is unique up to identical affine forms, the active form is a row or an energy. Forms from distinct rows have distinct supports, and energy supports contain all upper-triangular entries, so degeneracy between these types has probability zero for \(n\ge4\). Split \(\partial_{ij}S_m=a_{ij}+d_{ij}\) into its active row and energy parts. Vertex symmetry gives \(\Pp(a_{ij}\ne0)\le 2/n\), and \(|a_{ij}|\le n^{-1/2}\). Also \(\sum_{ij}d_{ij}^2\le 1/(2n)\) pointwise.
+
+For the Ornstein--Uhlenbeck semigroup \(P_t\), the Gaussian variance identity and hypercontractivity \cite{Janson} give
+\[
+\operatorname{Var}(S_m)=\int_0^\infty e^{-t}
+\sum_{i<j}\|P_{t/2}\partial_{ij}S_m\|_2^2\,dt,\qquad
+\|P_{t/2}a_{ij}\|_2\le \|a_{ij}\|_{1+e^{-t}}.
+\]
+Split the squared norm with factor \(2\) and use \(L^2\) contraction for the energy part. For the row part put \(u=e^{-t}\). The resulting bound is at most a constant times
+\[
+\sum_{i<j}\frac{2}{n^2}\int_0^1
+(2/n)^{(1-u)/(1+u)}\,du
+\ \le\ \frac{C}{\log(n/2)}.
+\]
+The energy part is \(O(n^{-1})\). If the mean lay below \(d/2\) along a subsequence, the fixed probability at distance at least \(d/2\) would contradict the variance bound. Chebyshev now gives the last claim.
+\end{proof}
+
+\paragraph{Completion of the upper-energy and counting theorems.}
+Fix \(\bx<b<h_*\). At the upper saddle the curvature in Lemma~\ref{lem:curvature} is negative and Proposition~\ref{prop:global} gives the strict pair gap for nonzero overlaps. Decrease \(\lambda\) towards a nearby value below the saddle. For \(|q|\) sufficiently small the fixed-tilt curvature stays strictly negative, uniformly on a neighborhood of the saddle. On the compact remaining portion up to \(.998\), continuity preserves a strict gap relative to \(2\Sig(e)\). The endpoint bound continues to hold and \(\Sig(e)>0\). Hence Lemma~\ref{lem:gate} holds in an open neighborhood of each such \((b,e)\).
+
+At \(b=\bx\) we use the analytic upper envelope \(U\) of Appendix~\ref{app:certificate}. Subtracting \(2\Sig(e)\) centers the same envelope when \(e\) moves off the upper saddle. At the crossing its second coefficient is zero and its fourth coefficient is strictly negative. The fourth derivative remains strictly negative in a neighborhood of \((b,e,q)=(\bx,E(\tx),0)\). Decreasing the energy at fixed \(b\) makes \(2e+V<2\), since \(e'(\lambda)>0\), \(t'(\lambda)=2/(1+r)>0\), and \(dV/dt=s''>0\) there. Thus the centered envelope is negative for small nonzero \(q\) on this side by Taylor's theorem. On the compact remainder of overlaps the upper-saddle gap stays negative by continuity. Every sufficiently close lower energy again belongs to an open neighborhood of parameters satisfying the gated estimate.
+
+Let \(I\) now satisfy Theorem~\ref{thm:counts}. For any \(0<\alpha<\max_{\overline I}\Sig\), choose an interior energy with \(\Sig>\alpha\), increase \(b\) by a sufficiently small fixed amount, and use a gate kept strictly within \(I\). Openness gives the same second-moment conditions, and the width can be chosen so the count in Lemma~\ref{lem:gate} exceeds \(m=\lfloor e^{n\alpha}\rfloor\). The stronger margin and narrower energy window give a fixed slack in \(S_m\). Lemma~\ref{lem:variance} promotes the lower bound to high probability. Equation \eqref{eq:annealedwindow} and Markov give the matching upper bound. Uniform boundedness of \(n^{-1}\log(1+X_{n,b}(I))\) gives convergence in mean. In particular there exist stable configurations arbitrarily close below \(\anns(b)\) with high probability, completing Theorem~\ref{thm:edge}.
+
+The maximum at \(b=\bx\) also follows by monotonicity. For every fixed \(b'>\bx\) with \(b'<h_*\), one has \(M_n(\bx)\ge M_n(b')\) and \(M_n(b')\xrightarrow{\Pp}\anns(b')\). Let \(b'\) decrease to \(\bx\), using continuity of \(\anns\), and combine with the first-moment upper bound at \(\bx\). For all \(0\le b\le\bx\), the \(b\)-stable set contains the \(\bx\)-stable set and hence \(M_n(b)\ge M_n(\bx)\). The crossing event gives the simultaneous lower bound in Theorem~\ref{thm:edge} and ensures that stable bisections exist throughout this margin range with probability tending to one.
+
+\paragraph{An explicit window on the strict-gap side.}
+At \(b=.02\) on \([.686,.687]\), the scalar certificate verifies \(\lambda>0\) and \(2e+V-2>.03069\), with \(\mathcal A(I)=\Sig(.686)=0.1085070976\ldots\). Corollary~\ref{cor:window} gives a strict gap. For the lower bound use the stronger margin \(b'=.30\) at tilt \(\lambda=.24\). The certificate places the saddle energy in \((.686403,.686405)\) and gives \(\Sig(e)>.01303520\). At this point the fixed-tilt pair profile has curvature at most \(-.0138\) on \(|q|\le.01\) and lies strictly below \(2\Sig(e)\) for \(.01\le |q|\le.998\). Those parts of the second moment use the original tilt. For \((1-|q|)/2\le.001\) use the direct close-pair count in Lemma~\ref{lem:gate} with \(H(.001)<.008\). The gate of radius \(.00035\) satisfies the endpoint bound since \(H(.001)+2(.24)(.00035)<\Sig(e)\). Paley--Zygmund gives at least \(\exp(.0128 n)\) configurations with positive probability because \(.01303520-2(.24)(.00035)>.0128\). The gate lies strictly inside \(I\) and \(b'>.02\). The resulting slack in Lemma~\ref{lem:variance} yields Theorem~\ref{thm:example}.
+
+\paragraph{Further questions.}
+The exact upper energy below \(\bx\) and the typical counting exponent across the full energy range remain open in this analysis. A corresponding classification for discrete or sparse disorder would require a replacement for the Gaussian reweighted matrix law and the exact bridge calculation.
+
+\appendix
+\section{Interval certificate for the pair inequalities}\label{app:certificate}
+
+The certificate is part of the proof of Proposition~\ref{prop:global}. It covers continuous parameter domains with interval bounds. The floating-point part supplies trial shifts for strongly concave functions. Every trial is then evaluated and bounded by directed arithmetic. The certificate uses 42-digit decimal intervals and a wider decimal context for exact subdivisions. Basic interval operations round outwards. For correctly rounded \(\sqrt{\cdot}\), \(\exp\), and \(\log\), adjacent decimals on each side give enclosures. The source archive runs all checks with
+\[
+\texttt{python -B certificates/verify.py}.
+\]
+Only the Python standard library is required.
+
+\subsection{Normal integrals}
+
+The bounds on \(\pi\) use the alternating-series remainder in Machin's identity. The univariate CDF uses the integrated Taylor expansion of \(e^{-x^2/2}\) on the real segment from \(0\) to \(|y|\). The exponential Taylor remainder is bounded by the first omitted magnitude on that segment, and the integrated bound is required to be at most \(10^{-37}\).
+
+Write \(f(y,\rho)=\Phi_2(y,y;\rho)\). Plackett's formula and its standard change of variables give
+\begin{align}
+f_\rho(y,\rho)&=\frac{e^{-y^2/(1+\rho)}}{2\pi\sqrt{1-\rho^2}},&
+f_y(y,\rho)&=2\phi(y)\Phi(\kappa y),\qquad
+\kappa=\sqrt{\frac{1-\rho}{1+\rho}},\nonumber\\
+f(y,\rho)&=\Phi(y)-\frac1\pi\int_0^\kappa
+\frac{\exp[-y^2(1+v^2)/2]}{1+v^2}\,dv .
+\label{eq:cdf}
+\end{align}
+Each integration panel has length \(h\le.25\). A closed Newton--Cotes rule with 13 equally spaced nodes is checked to be exact through degree 13 using rational arithmetic. For real \(y\), the integrand on the complex disk of radius \(4/5\) around each real panel midpoint has absolute value at most \(25/9\), since \(\Re(1+v^2)\ge1-(4/5)^2\). Thus its Taylor remainder through degree 13 is bounded on the panel by
+\[
+\frac{25}{9}\frac{(h/1.6)^{14}}{1-h/1.6}.
+\]
+Multiply this by \(\kappa\) and by one plus the sum of the absolute normalized quadrature weights. The resulting bound encloses the total quadrature error. When derivatives are needed over a rectangle, \eqref{eq:cdf} gives displacement bounds from its center using intervals for \(f_y,f_\rho\).
+
+\subsection{The central interval and the fourth-order term}\label{app:central}
+
+At the upper saddle write \(J(y,q)=\log f(y,q)\), \(w_q=(1+q)/2\), and
+\[
+g(z,q)=-z^2/2+w_qJ\!\left(z-s+t+2\lambda\frac{q-q^2}{1+q^2},q\right).
+\]
+Use the trial \(\xi(q)=s+A_1q+A_2q^2\) and set \(D(q)=g_z(\xi(q),q)\). The coefficients are chosen to eliminate the linear and quadratic terms in \(D\), whose constant term is already zero. In detail, let \(r=s(t+s)\) and \(s''=r(t+s)+s(r-1)\). Then
+\begin{align*}
+A_1&=\frac{s(1-r)-2\lambda r}{1+r},\qquad y_1=A_1+2\lambda,\\
+A_2&=\frac{2\lambda r+\tfrac14 J_{yyy}y_1^2+
+  \tfrac12 J_{yyq}y_1+\tfrac14 J_{yqq}+\tfrac12(J_{yy}y_1+J_{yq})}{1+r},
+\end{align*}
+with all the \(J\) derivatives taken at \((t,0)\). The values are
+\begin{align*}
+J_{yy}&=-2r,&J_{yq}&=-2sr,&J_{yyy}&=2s'',\\
+J_{yyq}&=2r^2+2ss'',&
+J_{yqq}&=-2srt^2+2ts^2+4s^3r.
+\end{align*}
+They follow from \eqref{eq:cdf} at \(q=0\). Strong concavity gives an even upper envelope
+\begin{align}
+U(q)&=\log2+H(w_q)-\frac{2W}{1+q^2}
++g(\xi(q),q)+g(\xi(-q),-q)\nonumber\\
+&\quad+\tfrac12\bigl(D(q)^2+D(-q)^2\bigr).
+\label{eq:upper-envelope}
+\end{align}
+The residual squared starts at degree six. The trial agrees with the true maximizing shift to second order by the implicit function theorem, so the quadratic term in \(U\) is exactly half the curvature in Lemma~\ref{lem:curvature}. It is nonpositive for \(t\le\tx\) and vanishes at \(\tx\).
+
+The scalar parameter domain is covered by subintervals of \([.278,.771417]\). Each accepted interval verifies \(s\le.631\), \(|\lambda|\le.34\), \(|A_1|\le.18\), \(|A_2|\le.13\), and \(s''>0\). For \(|q|\le.30\), these bounds give \(|\xi(q)|<.70\) and \(|y-t|<.36\). Extend the normal functions holomorphically and write \(f(y,q)=\Phi(y)^2+\int_0^q f_\rho(y,\rho)\,d\rho\). The straight-line integral has magnitude less than \(.061\), since
+\[
+\Re[-y^2/(1+\rho)]\le(\Im y)^2/(1+\Re\rho).
+\]
+Also \(|\Phi(y)-\Phi(t)|<.155\), by integration of \(\phi\) along the segment, and \(\Phi(t)>.60\). Thus \(|f(y,q)|>(.60-.155)^2-.061>.137\). The logarithm is analytic on the disk, using the logarithm series for the perturbations of \(\Phi(t)\) and \(\Phi(y)^2\). This gives \(|J|<2.1\). The bound \(|\kappa y|<1.55\) and the expression for \(f_y\) in \eqref{eq:cdf} give \(|J_y|<17\). Together with the analytic entropy and the rational tilt term, these estimates give \(\sup_{|q|\le.30}|U(q)|<200\).
+
+The program obtains the first 26 coefficients of \(U\) by interval power-series operations. In particular, it forms \(f\) by integrating the series for \(f_y y'+f_q\) with constant term \(\Phi(t)^2\). With \(q_0=.15\), the contribution of the omitted even degrees, divided by \(q^4\), is bounded by
+\[
+\frac{200(q_0/.30)^{28}}{(1-(q_0/.30)^2)q_0^4}
+\]
+by Cauchy's estimate. For an interval in \(t\), write \(\overline C_2\le0\) for the upper bound on the exact quadratic term, using the analytic sign for \(t\le\tx\), and \(B_4\) for the certified bound on the remainder after the quadratic term, divided by \(q^4\). If \(B_4<0\), use it as the upper bound on \(U(q)/q^4\). Otherwise bound \(U(q)/q^2\) by \(\overline C_2+q_0^2B_4\), and if this is negative divide by \(q_0^2\) to bound \(U(q)/q^4\). The accepted partition consists of 43 intervals and proves \(U(q)\le-.001q^4\) on the stated \(t\) range up to \(\tx\).
+
+\subsection{Intermediate overlaps}
+
+On \([.278,.771417]\times[.15,.998]\), apply a two-variable interval estimate to the right side of \eqref{eq:pair-profile} at \(\tau(q)=\lambda/(1+q^2)\). For each rectangle choose the two trial shifts at its center and hold them fixed. Let \(B(t,q)\) be the profile with those trial shifts, and \(D_\sigma(t,q)\) the shift derivatives at the trials. Strong concavity bounds the profile above by \(B+\tfrac12\sum_\sigma D_\sigma^2\). If \(r_t,r_q\) are the half-widths, a bound for this expression is
+\begin{align*}
+B_0+r_t|B_{t,0}|+r_q|B_{q,0}|
+&+\tfrac12\left(r_t^2\sup(B_{tt})_+
+  +2r_t r_q\sup|B_{tq}|+r_q^2\sup(B_{qq})_+\right)\\
+&+\tfrac12\sum_\sigma
+\left(|D_{\sigma,0}|+r_t\sup|D_{\sigma,t}|+r_q\sup|D_{\sigma,q}|\right)^2,
+\end{align*}
+where the subscript \(0\) denotes the center and suprema are over the rectangle. All terms are evaluated with enclosing intervals. The derivatives of the row logarithm \(J=\log f\) follow from \eqref{eq:cdf}. For example,
+\[
+J_{yq}=-J_q\left(2y/(1+q)+J_y\right),\qquad
+J_{qq}=J_q\left(q/(1-q^2)+y^2/(1+q)^2-J_q\right).
+\]
+The remaining pure \(y\) derivative uses \(\partial_y\Phi(\kappa y)=\kappa\phi(\kappa y)\). The chain rule with \eqref{eq:edge-param} gives the rectangle bounds.
+
+For \(.975\le q\le.985\), replace the small block's probability by the upper bound \(\Phi(y\sqrt{2/(1-q)})\), using the sum of the two Gaussian coordinates. For \(.985\le q\le.998\), also use \(\log\Phi(a)\le-(a_-)^2/2\). If \(c_-\) is that block's cutoff, maximizing \(-z^2/2-(c_--z)_+^2/2\) gives the explicit value \(-(c_-)_+^2/4\). The certificate verifies \(c_->0\) on the accepted rectangles in this range. The subdivision accepts a box only when the outward upper bound is strictly less than \(-5.2\cdot10^{-6}\). The reference run accepts 685 rectangles.
+
+\subsection{Checks for the explicit counting window}
+
+At \(b=.30\), \(\lambda=.24\), the single-shift objective tests opposite derivative signs at \(s=.446403\) and \(s=.446405\). Its value at a trial and the resulting energy enclosure give the reported lower bound for \(\Sig(e)\). The fixed-tilt curvature is bounded on \(|q|\le.01\) by bracketing the two maximizing shifts and using the Schur complement. The first derivative in either shift is \(-z+w_qJ_y\). For the \(+q\) block the mixed derivative is \(J_y/2+w_q(J_{yq}+2\lambda J_{yy})\), and the shift Hessian is \(-1+w_qJ_{yy}\). The two blocks' Schur corrections are added to the overlap derivative, including the entropy's second derivative and \(4\lambda^2\) from the tilt. The resulting upper bound is below \(-.0138\). For intermediate overlaps the same strong-concavity estimate is used with fixed \(\lambda\) and a one-variable first-derivative enclosure on each overlap interval. The certificate verifies the uniform negative gap from twice the single pressure. At \(b=.02\) it brackets the scalar saddle with \(s=R(2e-b-s)\), and applies \eqref{eq:micro} to the whole target interval and to its left endpoint.
+
+\subsection{How the files map to the proof}
+
+{\centering
+\small
+\begin{tabular}{@{}p{.29\linewidth}p{.66\linewidth}@{}}
+\hline
+File & Bounds checked\\
+\hline
+\texttt{frontier.py} & Scalar crossing, endpoints, central power series, and intermediate overlaps in Proposition~\ref{prop:global}.\\
+\texttt{spectral\_numbers.py} & Scalar spectral and annealed enclosures, including the gap-side window.\\
+\texttt{positive\_example.py} & Single and pair estimates for the stronger-margin lower bound in Theorem~\ref{thm:example}.\\
+\texttt{interval\_normal.py} & Directed arithmetic and quadrature with remainder.\\
+\texttt{trial\_points.py} & Trial shifts checked by the directed certificate.\\
+\hline
+\end{tabular}
+\par}
+\smallskip
+The archive includes the reference run log. The certificate runs without a private checkout or external data. OpenAI Codex was used to develop parts of the proofs, draft the manuscript, and implement the numerical certificates.
+
+\enlargethispage{\baselineskip}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{1pt}
+
+\bibitem{AB}
+L. Addario-Berry, L. Devroye, G. Lugosi, and R. I. Oliveira.
+\newblock Local optima of the Sherrington--Kirkpatrick Hamiltonian.
+\newblock \emph{Journal of Mathematical Physics}, 60, 043301, 2019.
+\newblock \href{https://arxiv.org/abs/1712.07775}{arXiv:1712.07775}.
+
+\bibitem{AGZ}
+G. W. Anderson, A. Guionnet, and O. Zeitouni.
+\newblock \emph{An Introduction to Random Matrices}.
+\newblock Cambridge University Press, 2010.
+
+\bibitem{BM}
+A. J. Bray and M. A. Moore.
+\newblock Metastable states, internal field distributions and magnetic excitations in spin glasses.
+\newblock \emph{Journal of Physics C}, 14, 2629--2664, 1981.
+\newblock \href{https://doi.org/10.1088/0022-3719/14/19/013}{doi:10.1088/0022-3719/14/19/013}.
+
+\bibitem{DGZ}
+Y. Dandi, D. Gamarnik, and L. Zdeborov\'a.
+\newblock Maximally-stable local optima in random graphs and spin glasses.
+Phase transitions and universality.
+\newblock \href{https://arxiv.org/abs/2305.03591v2}{arXiv:2305.03591v2}.
+
+\bibitem{HS}
+B. Huang and M. Sellke.
+\newblock Strong low degree hardness for stable local optima in spin glasses.
+\newblock \href{https://arxiv.org/abs/2501.06427}{arXiv:2501.06427}.
+
+\bibitem{Janson}
+S. Janson.
+\newblock \emph{Gaussian Hilbert Spaces}.
+\newblock Cambridge University Press, 1997.
+
+\bibitem{MW}
+B. McKenna and Q. Wu.
+\newblock A simple approach to the complexity of mean field Ising spin glasses.
+\newblock \href{https://arxiv.org/abs/2611.08374v1}{arXiv:2611.08374v1}, 2026.
+
+\bibitem{MSS}
+D. Minzer, A. Sah, and M. Sawhney.
+\newblock On perfectly friendly bisections of random graphs.
+\newblock \href{https://arxiv.org/abs/2305.03543}{arXiv:2305.03543}.
+
+\bibitem{Plackett}
+R. L. Plackett.
+\newblock A reduction formula for normal multivariate integrals.
+\newblock \emph{Biometrika}, 41, 351--360, 1954.
+\newblock \href{https://doi.org/10.1093/biomet/41.3-4.351}{doi:10.1093/biomet/41.3-4.351}.
+
+\bibitem{Prekopa}
+A. Pr\'ekopa.
+\newblock On logarithmic concave measures and functions.
+\newblock \emph{Acta Scientiarum Mathematicarum}, 34, 335--343, 1973.
+\newblock \href{https://acta.bibl.u-szeged.hu/14411/}{Publisher archive}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
