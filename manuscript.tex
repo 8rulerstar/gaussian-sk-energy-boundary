@@ -63,7 +63,7 @@ F_b(\lambda)&=\lambda^2+w(b-2\lambda),&
 \end{align}
 The unique positive zero of \(w\) is \(h_*\). If \(0\le b<h_*\), there is a unique solution of \(\Sig(e)=0\) on the branch \(\lambda>0\). Denote it by \(\anns(b)\). For \(e=F_b'(\lambda)/2\), let \(s\) be the maximizer in \(w(b-2\lambda)\). The tilted field variance is \(V_b(e)=1-s(2e-b)\), where \(s=R(2e-b-s)\). Define \(\bx\) by \(2\anns(b)+V_b(\anns(b))=2\). Section~\ref{sec:crossing} gives the unique crossing and the enclosure \(0.28609368627<\bx<0.28609368629\).
 
-\begin{theorem}[Exact upper energy]\label{thm:edge}
+\begin{theorem}[Upper-energy criterion]\label{thm:edge}
 For every fixed \(0\le b<h_*\),
 \[
 M_n(b)\xrightarrow{\Pp}\anns(b)
@@ -137,7 +137,7 @@ h_{\rm cor}
 \end{aligned}\\
 2\anns(\bx)+V_{\bx}(\anns(\bx))=2.
 \end{gather*}
-Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. Minzer, Sah, and Sawhney \cite{MSS} study simultaneous friendliness margins for dense random graph bisections. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
+Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} proved, conditionally on a numerical assumption, that with high probability some equipartition has every vertex \((\gamma_{\rm crit}/\sqrt2-\epsilon)\sqrt n\)-friendly and none is \((\gamma_{\rm crit}/\sqrt2+\epsilon)\sqrt n\)-friendly. The substitution \(z=-\sqrt2\alpha\) turns their defining equation into \(w(\sqrt2\gamma_{\rm crit})=0\), so \(\sqrt2\gamma_{\rm crit}=h_*\). Dandi, Gamarnik, and Zdeborov\'a note that the existence of bisections with every vertex stable remains open for the Gaussian SK model \cite[Section~1]{DGZ}. Theorem~\ref{thm:edge} shows that for every fixed \(0\le b<h_*\), \(b\)-stable balanced configurations exist with probability tending to one, and that none exist at \(b=h_*\). Our \(\bx\) agrees numerically with their estimate of \(h_{\rm cor}\). We do not prove that the two criteria coincide. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
 
 \begin{table}[!t]
 \caption{Stability and energy conventions in the closest energy results.}
@@ -620,14 +620,13 @@ A. J. Bray and M. A. Moore.
 
 \bibitem{DGZ}
 Y. Dandi, D. Gamarnik, and L. Zdeborov\'a.
-\newblock Maximally-stable local optima in random graphs and spin glasses.
-Phase transitions and universality.
+\newblock Maximally-stable local optima in random graphs and spin glasses: Phase transitions and universality.
 \newblock \href{https://arxiv.org/abs/2305.03591v2}{arXiv:2305.03591v2}.
 
 \bibitem{HS}
 B. Huang and M. Sellke.
 \newblock Strong low degree hardness for stable local optima in spin glasses.
-\newblock \href{https://arxiv.org/abs/2501.06427}{arXiv:2501.06427}.
+\newblock \href{https://arxiv.org/abs/2501.06427}{arXiv:2501.06427}, 2025.
 
 \bibitem{Janson}
 S. Janson.
@@ -642,7 +641,8 @@ B. McKenna and Q. Wu.
 \bibitem{MSS}
 D. Minzer, A. Sah, and M. Sawhney.
 \newblock On perfectly friendly bisections of random graphs.
-\newblock \href{https://arxiv.org/abs/2305.03543}{arXiv:2305.03543}.
+\newblock \emph{Annals of Probability}, 52, 2024.
+\newblock \href{https://doi.org/10.1214/24-AOP1696}{doi:10.1214/24-AOP1696}, \href{https://arxiv.org/abs/2305.03543}{arXiv:2305.03543}.
 
 \bibitem{Plackett}
 R. L. Plackett.
