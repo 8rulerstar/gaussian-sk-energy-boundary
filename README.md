@@ -1,14 +1,16 @@
 # The first-moment energy boundary for stable bisections in the Gaussian SK model
 
+Jang Byungkun (장병근)
+
 [Read the manuscript (PDF)](gaussian-sk-energy-boundary.pdf)
 
 This computer-assisted research draft studies balanced spin configurations in the Gaussian Sherrington–Kirkpatrick model. Stability is tested against every single-spin flip in the full hypercube, with the same lower bound on each local field.
 
 The scalar $2e+V_b(e)-2$ determines when the tilted matrix has an upper spectral outlier and gives the sign of the pair exponent's curvature at zero overlap. For each fixed $0\le b<h_*$, the first-moment upper energy is the limiting maximum precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$.
 
-For each fixed $0\le b<b_\times$, energy windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability. The typical logarithmic count in each such window lies strictly below the first-moment exponent. The paper also gives a concrete lower-energy example at $b=0.02$ and extends the results for $0\le b<h_*$ to the full spin cube for even $n$. The exact upper energy below the crossing remains open.
+For each fixed $0\le b<b_\times$, energy windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability. The typical logarithmic count in each such window lies strictly below the first-moment exponent. The paper also gives a concrete lower-energy example at $b=0.02$ and extends the results for $0\le b<h_*$ to the full spin cube for even $n$. The exact upper energy below the crossing remains open on the balanced slice. On the full cube at $b=0$, a global maximizer is stable, so the limiting upper energy is the Parisi ground-state value.
 
-The manuscript describes where OpenAI Codex was used in the proofs, drafting, and certificates.
+The manuscript describes the use of OpenAI Codex and Claude Code in developing and revising this work.
 
 ## Run the certificate
 
@@ -41,3 +43,7 @@ latexmk -pdf manuscript.tex
 The build writes `manuscript.pdf`; the committed copy of the same document is `gaussian-sk-energy-boundary.pdf`.
 
 Tectonic also builds the manuscript with `tectonic manuscript.tex`. The PDF figure is included as a source asset.
+
+## License and citation
+
+The manuscript, PDF, and figure are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Python certificate code is distributed under the [MIT License](certificates/LICENSE). Citation metadata for the manuscript and code is in [CITATION.cff](CITATION.cff).
