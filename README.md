@@ -2,11 +2,15 @@
 
 Jang Byungkun (장병근)
 
-[Read the manuscript (PDF)](gaussian-sk-energy-boundary.pdf)
+[Read the manuscript (PDF)](gaussian-sk-energy-boundary.pdf) · [Run the certificate](#run-the-certificate) · [View the reference output](verification.txt)
 
-This computer-assisted research draft studies balanced spin configurations in the Gaussian Sherrington–Kirkpatrick model. Stability is tested against every single-spin flip in the full hypercube, with the same lower bound on each local field.
+How large can the energy of a stable bisection be in the Gaussian Sherrington–Kirkpatrick (SK) spin glass? This research draft studies configurations with equally many positive and negative spins. A configuration is $b$-stable if every local field is at least $b$. This tests every single-spin flip in the full hypercube, including flips that break the balance. The repository contains the manuscript and the Python interval arithmetic certificates used in its computer-assisted proof.
 
-The scalar $2e+V_b(e)-2$ determines when the tilted matrix has an upper spectral outlier and gives the sign of the pair exponent's curvature at zero overlap. For each fixed $0\le b<h_*$, the first-moment upper energy is the limiting maximum precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$.
+## Main result
+
+The expected number of stable bisections gives an asymptotic upper bound on their maximum energy per spin. Let $h_*\simeq0.35131831$ be the threshold for existence of a stable bisection. For each fixed $0\le b<h_*$, the maximum converges in probability to the first-moment upper bound precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$. Below $b_\times$, the maximum stays a positive distance below that bound with high probability.
+
+The proof identifies the threshold using the scalar $2e+V_b(e)-2$, where $e$ is the energy per spin and $V_b(e)$ is the tilted local-field variance. This quantity detects an upper spectral outlier in the tilted random matrix and gives the sign of the pair exponent's curvature at zero overlap.
 
 For each fixed $0\le b<b_\times$, energy windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability. The typical logarithmic count in each such window lies strictly below the first-moment exponent. The paper also gives a concrete lower-energy example at $b=0.02$ and extends the results for $0\le b<h_*$ to the full spin cube for even $n$. The exact upper energy below the crossing remains open on the balanced slice. On the full cube at $b=0$, a global maximizer is stable, so the limiting upper energy is the Parisi ground-state value.
 

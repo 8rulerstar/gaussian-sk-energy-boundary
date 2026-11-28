@@ -159,7 +159,7 @@ Work & Candidates and stability test & Energy and conclusion\tabularnewline
 & \raggedright Bisections in sparse and dense models. The existence bounds allow a small fraction of unstable vertices.
 & \raggedright Lower \(H/n\)-edge. Energy bounds under assumptions on the overlap profiles.\tabularnewline
 \raggedright McKenna--Wu \cite{MW}
-& \raggedright Pure Ising \(p\)-spin configurations. The gap is tested for every single-spin flip.
+& \raggedright Pure Ising \(p\)-spin configurations in zero external field. For \(p=2\), the minimum single-spin flip cost \(\gamma\) corresponds to \(2b\) here.
 & \raggedright \(H_N/N\le -E\). Exact annealed count exponent.\tabularnewline
 \raggedright This work
 & \raggedright Balanced Gaussian SK configurations. Every single-spin flip is tested in the full cube.
@@ -362,7 +362,7 @@ Before completing the square in the pair tilt, use the row logarithm
 J_\lambda(a,\rho)
 =\log\E\big[e^{\lambda(U_1+U_2)}\ind_{\{U_1,U_2\ge b\}}\big],
 \]
-where the two coordinates are unit-variance normals of common mean \(a\) and correlation \(\rho\). In the block objective, replace the row logarithm in \eqref{eq:pair-profile} by \(J_\lambda\), omitting the tilt factor \(2\lambda^2(1+q^2)\) already included in \(J_\lambda\). At \(q=0\) each common shift has maximizer \(a=e=\lambda+s\). In the tilted row law, each \(U_j-a\) has mean \(e\) and variance \(V\). Write \(r=1-V\). The Mehler expansion of the bivariate density at \(\rho=0\) gives \(J_\rho=e^2\) and \(J_{\rho\rho}=(e^2-r)^2-e^4\). Differentiating the tilted mean in \(a\) gives \(J_{a\rho}=-2er\), and \(J_a=2e\), \(J_{aa}=-2r\) there. The joint objective has shift Hessian \(-(1+r)I_2\), mixed derivatives \((eV,-eV)\), and \(q\)-second derivative \(-V(1+r-2e^2)\). Eliminating the shifts by the Schur complement gives the displayed curvature. The central value follows by factorization. For the variable tilt, \(\tau'(0)=0\) and \(\partial_\tau\mathcal P_{b,e}(0,\lambda)=2F_b'(\lambda)-4e=0\).
+where the two coordinates are unit-variance normals of common mean \(a\) and correlation \(\rho\). In the block with \(\rho=\pm q\), the change of variables \(a=z+\lambda(1+\rho)\) absorbs the tilt factor \(2\lambda^2(1+q^2)\) in \eqref{eq:pair-profile} into the sum of the two block objectives with row logarithm \(J_\lambda\). At \(q=0\), the maximizing shift \(z=s\) therefore becomes \(a=s+\lambda=e\). In the tilted row law, each \(U_j-a\) has mean \(e\) and variance \(V\). Write \(r=1-V\). The Mehler expansion of the bivariate density at \(\rho=0\) gives \(J_\rho=e^2\) and \(J_{\rho\rho}=(e^2-r)^2-e^4\). Differentiating the tilted mean in \(a\) gives \(J_{a\rho}=-2er\), and \(J_a=2e\), \(J_{aa}=-2r\) there. The joint objective has shift Hessian \(-(1+r)I_2\), mixed derivatives \((eV,-eV)\), and \(q\)-second derivative \(-V(1+r-2e^2)\). Eliminating the shifts by the Schur complement gives the displayed curvature. The central value follows by factorization. For the variable tilt, \(\tau'(0)=0\) and \(\partial_\tau\mathcal P_{b,e}(0,\lambda)=2F_b'(\lambda)-4e=0\).
 \end{proof}
 
 \section{The global overlap estimate at the upper saddle}\label{sec:global}
