@@ -18,6 +18,8 @@ From the repository root or extracted source directory, use ordinary Python with
 python -B -E -S certificates/verify.py
 ~~~
 
+On systems where `python` is not on the path, such as a default macOS install, use `python3` in its place.
+
 The command uses the Python standard library and reads no external data. It was tested with Python 3.12. The options ignore Python environment settings and skip the loading of site packages. The last line should be `ALL CERTIFICATES PASSED`. The file `verification.txt` records a reference run, including the interval or rectangle attaining the least negative bound in each overlap check. Timing depends on the machine.
 
 | Check | File | Reference result |
@@ -35,5 +37,7 @@ From the same directory, use a LaTeX installation with the standard AMS, geometr
 ~~~text
 latexmk -pdf manuscript.tex
 ~~~
+
+The build writes `manuscript.pdf`; the committed copy of the same document is `gaussian-sk-energy-boundary.pdf`.
 
 Tectonic also builds the manuscript with `tectonic manuscript.tex`. The PDF figure is included as a source asset.

@@ -155,12 +155,18 @@ def central_bound(t):
     return (P(bound)/P(Q_CENTRAL).square()).upper if bound < 0 else None
 
 
+# The overlap checks below cover t in [T_LEFT, T_RIGHT]; the asserts in
+# certify_parameter_range tie this range to the enclosures of t_* and t_cross.
+T_LEFT, T_RIGHT = D(".278"), D(".771417")
+
+
 def certify_parameter_range():
     lower_star, upper_star = ".278265986060", ".278265986065"
     assert edge(P(lower_star))[3].upper < 0 < edge(P(upper_star))[3].lower
     _, _, highest_margin, _, _ = edge(box(lower_star, upper_star))
     assert highest_margin.lower > D(".35131830991")
     assert highest_margin.upper < D(".35131830995")
+    assert T_LEFT <= D(lower_star)
 
     lower_cross, upper_cross = ".771416314493", ".771416314496"
     for t, sign in [(lower_cross, -1), (upper_cross, 1)]:
@@ -169,6 +175,7 @@ def certify_parameter_range():
     _, critical_energy, critical_margin, _, _ = edge(box(lower_cross, upper_cross))
     assert D(".28609368627") < critical_margin.lower <= critical_margin.upper < D(".28609368629")
     assert D(".71872846605") < critical_energy.lower <= critical_energy.upper < D(".71872846607")
+    assert D(upper_cross) <= T_RIGHT
     print(f"parameter endpoints enclosed; critical margin {critical_margin}", flush=True)
 
 
@@ -203,7 +210,7 @@ def certify_complex_bound():
 
 
 def certify_central():
-    pending = [(D(".278"), D(".771417"), 0)]
+    pending = [(T_LEFT, T_RIGHT, 0)]
     count = 0
     worst = D("-Infinity")
     worst_interval = None
@@ -412,7 +419,7 @@ def certify_middle():
     cuts = tuple(map(D, (".15",".19",".25",".35",".50",".65",".80",".90",".95",".975",".985",".998")))
     for q0,q1 in zip(cuts,cuts[1:]):
         minus_bound = "sum-tail" if q0 >= D(".985") else "sum-cdf" if q0 >= D(".975") else "exact"
-        pending = [(D(".278"),D(".771417"),q0,q1,0)]
+        pending = [(T_LEFT,T_RIGHT,q0,q1,0)]
         count = 0
         worst = D("-Infinity")
         worst_rectangle = None
