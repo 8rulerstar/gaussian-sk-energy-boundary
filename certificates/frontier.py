@@ -237,7 +237,7 @@ def certify_central():
     assert worst < D("-.001")
     left, right = worst_interval
     print(
-        f"central: {count} intervals, upper divided by q^4 is at most {worst} for t <= t_cross "
+        f"central: {count} intervals, upper divided by q^4 is at most {worst} for t_star <= t <= t_cross "
         f"(worst box [{left}, {right}])",
         flush=True,
     )

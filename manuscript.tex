@@ -139,7 +139,7 @@ h_{\rm cor}
 \end{gather*}
 Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). Our \(\bx\) agrees numerically with their estimate of \(h_{\rm cor}\). Whether the two criteria coincide remains open.
 
-For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} give a sharp threshold for the minimum friendliness of an equipartition. In the notation of their preprint, Theorem~1.3 assumes their numerical Assumption~1.5 and places the threshold at \((\gamma_{\rm crit}/\sqrt2+o(1))\sqrt n\) with high probability. Their defining equation gives \(w(\sqrt2\gamma_{\rm crit})=0\) after the substitution \(z=-\sqrt2\alpha\), so \(\sqrt2\gamma_{\rm crit}=h_*\). They also deduce the existence of balanced gapped states for SK with symmetric \(\pm1\) couplings. Indeed, for even \(n\) and a balanced signing, assigning \(+1\) to an edge and \(-1\) to a nonedge gives signed row sum \(2d_i+1\), where \(d_i\) is vertex \(i\)'s number of neighbors in its own part minus its number in the other part.
+For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} determine the largest minimum vertex friendliness over all equipartitions. In the notation of their preprint, Theorem~1.3 assumes their numerical Assumption~1.5 and places the threshold at \((\gamma_{\rm crit}/\sqrt2+o(1))\sqrt n\) with high probability. Their defining equation gives \(w(\sqrt2\gamma_{\rm crit})=0\) after the substitution \(z=-\sqrt2\alpha\), so \(\sqrt2\gamma_{\rm crit}=h_*\). They also deduce the existence of balanced gapped states for SK with symmetric \(\pm1\) couplings. Indeed, for even \(n\) and a balanced signing, assigning \(+1\) to an edge and \(-1\) to a nonedge gives signed row sum \(2d_i+1\), where \(d_i\) is vertex \(i\)'s number of neighbors in its own part minus its number in the other part.
 
 Dandi, Gamarnik, and Zdeborov\'a \cite[Section~1]{DGZ} asked about Gaussian SK bisections satisfying the stability condition at every vertex. Li \cite[Table~5.1]{Li} lists existence for undirected Gaussian bisections as an implication of the graph result. Theorem~\ref{thm:edge} gives a direct proof for symmetric Gaussian couplings, locates the upper energy relative to the annealed edge, and proves extinction on the balanced slice at \(b=h_*\). For a different application, Sellke \cite{Sellke} uses the existence of states allowing an arbitrarily small fraction of exceptional vertices \cite{DGZ} to obtain an exponential lower bound on the worst-case mixing time of Gaussian SK Glauber dynamics at sufficiently low temperature.
 
@@ -210,7 +210,7 @@ The last inclusion follows from the variance of a one-sided truncated normal and
 \end{equation}
 In this case the exact first moment is within constant factors of \(n^{-1/2}e^{nF_b(\lambda)}\). The common-shift integral has an \(n^{-1/2}\) saddle width against a density prefactor of order \(\sqrt n\). On compacts, replacing the finite-size variance and tilt shift by their limits changes the exponent by \(O(1)\). The remaining \(n^{-1/2}\) comes from \(\binom n{n/2}\).
 
-If \(X(I)\) is the unweighted count in the general model and \(\overline I\) is in the range of \(e_\lambda\), then
+Let \(I\) be a bounded interval with nonempty interior whose closure lies in the range of \(e_\lambda\). For the unweighted count \(X(I)\) in the general model,
 \begin{equation}\label{eq:annealedwindow}
 \mathcal A(I):=\lim_n n^{-1}\log \E X(I)=\max_{e\in\overline I}\Sigma(e).
 \end{equation}
@@ -259,7 +259,7 @@ By the Schur complement, when \(G<LI\), the inequality \(\lambda_{\max}(M)>L\) h
 \end{proof}
 
 \begin{corollary}[A gap in a counting window]\label{cor:window}
-Use the notation of \eqref{eq:annealedwindow}. The maximum there is at a unique \(e_{\lambda_I}\). If \(|\mu_{\lambda_I}|+V_{\lambda_I}>2\), there is \(c_I>0\) such that
+For an interval \(I\) satisfying the hypotheses of \eqref{eq:annealedwindow}, the maximum there is at a unique \(e_{\lambda_I}\). If \(|\mu_{\lambda_I}|+V_{\lambda_I}>2\), there is \(c_I>0\) such that
 \begin{equation}\label{eq:gap}
 \limsup_n\frac1n\E\log(1+X(I))
 \le\max\{0,\mathcal A(I)-c_I\}.
