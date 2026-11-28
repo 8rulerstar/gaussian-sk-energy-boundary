@@ -120,13 +120,7 @@ def trial_coefficients(t, s, rate, r):
     return a, b
 
 
-def central_bound(t):
-    s, energy, _, rate, r = edge(t)
-    a, b = trial_coefficients(t, s, rate, r)
-    if s.upper > D(".631") or a.magnitude() > D(".18") or b.magnitude() > D(".13") or rate.magnitude() > D(".34"):
-        return None
-    if (r*(t+s)+s*(r-1)).lower <= 0:
-        return None
+def quartic_bound(t, s, energy, rate, r, a, b, disk_bound):
     q = Series((ZERO, ONE) + (ZERO,) * (ORDER-1))
     x = q*q*b + q*a + s
     y = (q-q*q)/(1+q*q)*(2*rate) + q*q*b + q*a + t
@@ -143,13 +137,24 @@ def central_bound(t):
     check = 2*g.c[2] + residual_square.c[2] - P(".5") + 2*w - second_coefficient
     assert check.lower <= 0 <= check.upper
     ratio = P(Q_CENTRAL)/P(".3")
-    tail = 200 * ratio.positive_integer_power(ORDER+2) / (1-ratio.square()) / P(Q_CENTRAL).positive_integer_power(4)
+    tail = disk_bound * ratio.positive_integer_power(ORDER+2) / (1-ratio.square()) / P(Q_CENTRAL).positive_integer_power(4)
     quartic = ZERO
     for n in range(4, ORDER + 1, 2):
         coefficient = 2*g.c[n] + residual_square.c[n] - ONE/(n*(n-1)) - 2*((-1)**(n//2))*w
         multiplier = P(Q_CENTRAL**(n-4))
         quartic += (coefficient if n == 4 else P(coefficient.magnitude())) * multiplier
     quartic += P(tail.upper)
+    return quartic, second_coefficient
+
+
+def central_bound(t):
+    s, energy, _, rate, r = edge(t)
+    a, b = trial_coefficients(t, s, rate, r)
+    if s.upper > D(".631") or a.magnitude() > D(".18") or b.magnitude() > D(".13") or rate.magnitude() > D(".34"):
+        return None
+    if (r*(t+s)+s*(r-1)).lower <= 0:
+        return None
+    quartic, second_coefficient = quartic_bound(t, s, energy, rate, r, a, b, 200)
     # The exact q^2 coefficient is nonpositive for the target range t<=t_cross.
     if quartic.upper < 0:
         return quartic.upper
@@ -161,8 +166,9 @@ def central_bound(t):
 # The overlap checks below cover t in [T_LEFT, T_RIGHT]; the asserts in
 # certify_parameter_range tie this range to the enclosures of t_* and t_cross.
 T_LEFT, T_RIGHT = D(".278"), D(".771417")
-# certify_endpoint and certify_complex_bound use t <= T_END.
+# Complex disk estimates on the energy edge and real endpoint estimates use separate ranges.
 T_END = D(".772")
+ENDPOINT_T_RIGHT = D(".80")
 
 
 def certify_parameter_range():
@@ -245,13 +251,13 @@ def certify_central():
 
 def certify_endpoint():
     max_beta = P(MAX_BETA)
-    phi_at_right = density(P(T_END))
+    phi_at_right = density(P(ENDPOINT_T_RIGHT))
     assert _normal_cdf(P(T_LEFT)).lower > D(".60")
     assert (1/(PI*(1-max_beta).sqrt())).upper < D(".319")
-    assert (phi_at_right * (2*PI).sqrt() * (-P(T_END).square()*max_beta/(2*(1-max_beta))).exp()
-            / (PI * _normal_cdf(P(T_END)))).lower > D(".29")
+    assert (phi_at_right * (2*PI).sqrt() * (-P(ENDPOINT_T_RIGHT).square()*max_beta/(2*(1-max_beta))).exp()
+            / (PI * _normal_cdf(P(ENDPOINT_T_RIGHT)))).lower > D(".29")
     relative_error = P(".319") / P(".60")
-    derivative = P(".631") * (P(".8") * P(T_END)/(1-max_beta).sqrt()+relative_error) / (1-relative_error*max_beta.sqrt())
+    derivative = P(".631") * (P(".8") * P(ENDPOINT_T_RIGHT)/(1-max_beta).sqrt()+relative_error) / (1-relative_error*max_beta.sqrt())
     assert derivative.upper < 1
     assert (-P(".60").ln()).upper < D(".52")
     assert ((1-max_beta)*P(".29")-max_beta.sqrt()*(P("2.02")-max_beta.ln())).lower > D(".007")
@@ -366,12 +372,12 @@ def block_derivatives(q, sign, trial, x_derivatives, center, proxy, at_center):
     )
 
 
-def middle_bound(t, q, minus_bound):
+def middle_bound(t, q, minus_bound, derivatives=frontier_derivatives, baseline=None):
     tc = P((t.lower+t.upper)/2)
     qc = P((q.lower+q.upper)/2)
     rt = P((t.upper-t.lower)/2)
     rq = P((q.upper-q.lower)/2)
-    tc_data, t_data = frontier_derivatives(tc), frontier_derivatives(t)
+    tc_data, t_data = derivatives(tc), derivatives(t)
     dc, d = inverse_overlap(qc), inverse_overlap(q)
     wc, wc_t = tc_data[-3:-1]
     w, w_t, w_tt = t_data[-3:]
@@ -383,8 +389,16 @@ def middle_bound(t, q, minus_bound):
     dtt = -2*w_tt*d[0]
     dtq = -2*w_t*d[1]
     dqq = -1/(1-q.square())-2*w*d[2]
+    if baseline is not None:
+        center_value, center_slope, _ = baseline(tc)
+        _, _, box_second = baseline(t)
+        fc -= center_value
+        dt -= center_slope
+        dtt -= box_second
     residual_cost = ZERO
     for sign in (1,-1):
+        if minus_bound == "drop" and sign < 0:
+            continue
         proxy = minus_bound == "sum-cdf" and sign < 0
         cut_center = cutoff_derivatives(tc_data,qc,sign,dc)
         cut_box = cutoff_derivatives(t_data,q,sign,d)

@@ -8,11 +8,26 @@ How large can the energy of a stable bisection be in the Gaussian Sherrington–
 
 ## Main result
 
-The expected number of stable bisections gives an asymptotic upper bound on their maximum energy per spin. Let $h_*\simeq0.35131831$ be the threshold for existence of a stable bisection. For each fixed $0\le b<h_*$, the maximum converges in probability to the first-moment upper bound precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$. Below $b_\times$, the maximum stays a positive distance below that bound with high probability.
+The expected number of stable bisections gives an asymptotic upper bound on their maximum energy per spin. Let $h_*\simeq0.35131831$ be the threshold for existence of a stable bisection. For each fixed $0\le b<h_*$, the maximum converges in probability to the first-moment upper bound precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$. Below $b_\times$, the maximum stays a positive distance below that bound with high probability. For small fixed $d=b_\times-b>0$, its deficit from the bound lies between $15.01470\,d^3$ and $6.809258\,d^2$ with high probability. The exact power remains open.
 
-The proof identifies the threshold using the scalar $2e+V_b(e)-2$, where $e$ is the energy per spin and $V_b(e)$ is the tilted local-field variance. This quantity detects an upper spectral outlier in the tilted random matrix and gives the sign of the pair exponent's curvature at zero overlap.
+The same scalar, $2e+V_b(e)-2$, controls two phenomena at a positive energy saddle. Its sign determines whether a spectral outlier appears in the tilted matrix and gives the sign of the zero-overlap curvature of the exact exponential rate of the expected pair count. Here $V_b(e)$ is the tilted local-field variance. The pair rate applies when both states have energy in a window about $e$, with the window shrinking after the large-system limit.
 
-For each fixed $0\le b<b_\times$, energy windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability. The typical logarithmic count in each such window lies strictly below the first-moment exponent. The paper also gives a concrete lower-energy example at $b=0.02$ and extends the results for $0\le b<h_*$ to the full spin cube for even $n$. The exact upper energy below the crossing remains open on the balanced slice. On the full cube at $b=0$, a global maximizer is stable, so the limiting upper energy is the Parisi ground-state value.
+- **Expected pairs on the annealed edge.** Just below $b_\times$, two overlaps maximize the pair rate. Their magnitudes grow as a positive constant times $\sqrt{b_\times-b}$. At each such fixed margin, a typical matrix has no stable states near that edge.
+- **Highest-energy states on a typical matrix.** Let the margin tend to $b_\times$ from either side as the number of spins grows. Among the top $\exp(o(n))$ states, counting a state and its global reversal once, even the most similar pair agrees on only $1/2+o(1)$ of the spins after choosing its sign. Their energies converge uniformly to the crossing energy. At a fixed small distance $d$ below the crossing, the maximum absolute overlap among these classes is at most $K\sqrt d$ with high probability.
+- **Counts and overlaps below the crossing.** For every $0\le b<b_\times$, the spectral curve $2L+V_b(L)=2$ gives a local transition in the lower endpoint $L$ of an energy window. At and just below the curve, the typical count has its expected exponent, and two uniform states have overlap tending to zero. Just above it, where $D=2L+V_b(L)-2>0$, the typical count has a strict deficit. A resolvent estimate and a quadratic local-field tilt place the deficit between $c D^3$ and $C D^2$, up to arbitrarily small fixed errors, when $\Sigma_b(L)-C D^2>0$. In that regime pairs with absolute overlap at least $K\sqrt D$ form an exponentially small fraction.
+- **Glauber dynamics.** At inverse temperature $\beta\ge30$, single-site heat-bath dynamics on the full cube has at least $\lfloor\exp(.0128n)\rfloor$ eigenvalues of $I-P_\beta$ below $\exp(-.00008n)$ with high probability. The disjoint neighborhoods used in the proof have centers with energies in $(.686,.687)$.
+- **Comparison with prior work.** The manuscript derives the change of variables to Dandi, Gamarnik, and Zdeborová's v2 pair formula. With their printed coefficients, the supremum in Eq. (2.13) equals $h^\star$. Section 4.1 reports a numerical estimate near $0.2860$ and uses a different one-point formula. The normalization used for the numerical pair search remains to be verified. [DGZ v2, Sections 2 and 4](https://arxiv.org/html/2305.03591v2#S2)
+
+For each fixed $0\le b<b_\times$, windows sufficiently close below the crossing energy $E_\times\simeq0.71872846606$ contain exponentially many stable configurations with high probability, with typical exponent strictly below the expected exponent. At $b=.02$, the certified local transition energy lies between $.67524638854$ and $.67524638856$. Two explicit windows at this margin illustrate the energy dependence.
+
+| Energy window | Count and overlap on a typical matrix |
+| --- | --- |
+| $(L,.670)$, with $L=F_{.02}'(.40)/2$ in $(.66959,.66960)$ | The count exponent equals $\Sigma_{.02}(L)>.12218677$. Two uniform states agree on a fraction tending to $1/2$. |
+| $(.686,.687)$ | With high probability, the normalized log count lies between $.10780257$ and $.108488548$. The expected count has exponent $.1085070976\ldots$. Pairs agreeing on at least $66.85\%$ of spins after choosing the better of the two global signs form an exponentially small fraction. |
+
+In the second window, impose the additional condition $n^{-1}\sum_i(h_i-1.372)^2\le .628$. The resulting population has exact limiting count exponent $.10780257219\ldots$, and two uniformly sampled states agree on a fraction tending to $1/2$. In the full population, almost every state has at least $\exp(.0095n)$ distinct spin-reversal classes agreeing with it on at least $64\%$ of the spins after choosing the sign. The exact typical count exponent and the limiting overlap of two uniform states in this window remain open.
+
+The maximum-energy and single-configuration counting results for $0\le b<h_*$ extend to the full cube for even $n$. The exact upper energy below the crossing remains open on the balanced slice. On the full cube at $b=0$, a global maximizer is stable, so the limiting upper energy is the Parisi ground-state value.
 
 The manuscript describes the use of OpenAI Codex and Claude Code in developing and revising this work.
 
@@ -31,8 +46,12 @@ The command uses the Python standard library and reads no external data. It was 
 | Check | File | Reference result |
 | --- | --- | --- |
 | Scalar crossing, endpoint, and upper-saddle pair bounds | `certificates/frontier.py` | 43 central intervals and 685 intermediate rectangles |
-| Positive-complexity window and scalar spectral quantities | `certificates/spectral_numbers.py` | Positive annealed exponent and spectral slack in the specified window |
-| Stronger-margin counting witness | `certificates/positive_example.py` | 3 central boxes and 68 intermediate intervals |
+| Positive-complexity window, scalar spectral quantities, and DGZ comparison | `certificates/spectral_numbers.py` | Positive annealed exponent and spectral slack in the specified window, plus both DGZ bounds |
+| Explicit counting windows and Glauber barriers | `certificates/positive_example.py` | 3 central boxes and 68 intermediate intervals at the stronger margin, 261 and 76 at $b=.02$, plus the stronger-margin check at $b=.0885$ and the entropy bounds |
+| Spectral transition for all nonnegative margins below the crossing | `certificates/spectral_curve.py` | 93 central intervals and 399 intermediate rectangles |
+| Quadratic field tilt in the strict-gap window | `certificates/variance_witness.py` | Critical field-spread exponent $.10780257219\ldots$ with 15 central and 131 intermediate intervals, plus the quadratic edge coefficient |
+| Unweighted pair tails | `certificates/overlap_tail.py` | 73 intervals covering $.3821\le \lvert q\rvert\le.99$, then a Hamming-ball bound |
+| Spectrally restricted pair counts | `certificates/spherical_pairs.py` | 210 cells for $.337\le\lvert q\rvert\le.3823$, including both tails of the majority-block mean |
 
 The arithmetic and integration remainders are implemented in `certificates/interval_normal.py`. `certificates/trial_points.py` proposes trial shifts, which are checked by the interval bounds. The manuscript gives the analytic reduction from these inequalities to its asymptotic statements.
 

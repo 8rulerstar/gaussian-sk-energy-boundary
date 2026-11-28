@@ -11,11 +11,19 @@ def main():
     from frontier import verify_frontier
     from positive_example import verify_positive_example
     from spectral_numbers import verify_spectral_numbers
+    from spectral_curve import verify_spectral_curve
+    from overlap_tail import verify_overlap_tail
+    from variance_witness import verify_variance_witness
+    from spherical_pairs import verify_spherical_pairs
 
     stages = (
         ("Upper frontier and overlap bounds", verify_frontier),
         ("Spectral crossing and annealed comparison", verify_spectral_numbers),
         ("Positive-complexity witness", verify_positive_example),
+        ("Low-margin spectral curve", verify_spectral_curve),
+        ("Quadratic field tilt in the strict-gap window", verify_variance_witness),
+        ("Pair tails in the strict-gap window", verify_overlap_tail),
+        ("Spectral bounds for pairs in the strict-gap window", verify_spherical_pairs),
     )
     for title, check in stages:
         start = perf_counter()
