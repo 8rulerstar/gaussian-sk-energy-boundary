@@ -7,6 +7,10 @@ from trial_points import _choose_trial
 A = D(".30")
 RATE = D(".24")
 CUT = A - 2 * RATE
+# verify_central covers |q| <= Q_INNER, verify_middle covers [Q_INNER, Q_END],
+# and the endpoint entropy uses rho = (1 - Q_END) / 2.
+Q_INNER = D(".01")
+Q_END = D(".998")
 
 
 def verify_single():
@@ -25,6 +29,7 @@ def verify_single():
     assert (energy+epsilon).upper < D(".687")
     assert (Interval.point(complexity_lower)-2*rate*epsilon).lower > D(".0128")
     rho = Interval.point(".001")
+    assert rho.lower == rho.upper == (1 - Q_END) / 2
     endpoint_entropy = (-rho * rho.ln() - (1 - rho) * (1 - rho).ln()).upper
     assert endpoint_entropy < D(".008")
     assert (Interval.point(endpoint_entropy)+2*rate*epsilon).upper < complexity_lower
@@ -36,14 +41,14 @@ def verify_central():
     rate = Interval.point(RATE)
     shift_range = D(".43"), D(".46")
     target = D("-.0138")
-    rho = Interval(D("-.01"), D(".01"))
+    rho = Interval(-Q_INNER, Q_INNER)
     weight = (1 + rho) / 2
     cutoff = Interval.point(A) - 2 * rate * (1 + rho)
     for shift, sign in [(shift_range[0], 1), (shift_range[1], -1)]:
         jt, *_ = _normal_joint_derivatives(Interval.point(shift) - cutoff, rho)
         derivative = -Interval.point(shift) + weight * jt
         assert (sign * derivative).lower > 0
-    pending = [(*shift_range, D("-.01"), D(".01"), 0)]
+    pending = [(*shift_range, -Q_INNER, Q_INNER, 0)]
     boxes = 0
     worst = D("-Infinity")
     worst_box = None
@@ -105,6 +110,7 @@ def middle_box(lo, hi, value):
 
 def verify_middle(value):
     starts = list(map(D, [".01", ".02", ".05", ".1", ".2", ".4", ".6", ".8", ".9", ".95", ".98", ".99", ".995", ".998"]))
+    assert starts[0] == Q_INNER and starts[-1] == Q_END
     pending = [(left, right, 0) for left, right in zip(starts, starts[1:])]
     boxes = 0
     worst = D("-Infinity")

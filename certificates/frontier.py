@@ -12,6 +12,9 @@ P = Interval.point
 ZERO = P(0)
 ONE = P(1)
 Q_CENTRAL = D(".15")
+# The rectangle checks stop at Q_END; certify_endpoint covers beta=(1-q)/2 <= MAX_BETA.
+Q_END = D(".998")
+MAX_BETA = (1 - Q_END) / 2
 ORDER = 26
 
 
@@ -158,6 +161,8 @@ def central_bound(t):
 # The overlap checks below cover t in [T_LEFT, T_RIGHT]; the asserts in
 # certify_parameter_range tie this range to the enclosures of t_* and t_cross.
 T_LEFT, T_RIGHT = D(".278"), D(".771417")
+# certify_endpoint and certify_complex_bound use t <= T_END.
+T_END = D(".772")
 
 
 def certify_parameter_range():
@@ -175,7 +180,7 @@ def certify_parameter_range():
     _, critical_energy, critical_margin, _, _ = edge(box(lower_cross, upper_cross))
     assert D(".28609368627") < critical_margin.lower <= critical_margin.upper < D(".28609368629")
     assert D(".71872846605") < critical_energy.lower <= critical_energy.upper < D(".71872846607")
-    assert D(upper_cross) <= T_RIGHT
+    assert D(upper_cross) <= T_RIGHT <= T_END
     print(f"parameter endpoints enclosed; critical margin {critical_margin}", flush=True)
 
 
@@ -195,7 +200,7 @@ def certify_complex_bound():
     log_mass = -2*P(".60").ln()-2*(1-P(".155")/P(".60")).ln()-(1-P(".061")/cdf_min.square()).ln()
     assert log_mass.upper < D("2.1")
     skew = ((1+radius)/(1-radius)).sqrt()
-    assert (skew*(P(".772")+y_shift)).upper < D("1.55")
+    assert (skew*(P(T_END)+y_shift)).upper < D("1.55")
     complex_cdf = P(".5")+P(".4")*P("1.55")*(P("1.55").square()/2).exp()
     log_slope = 2*P(".4")*(y_shift.square()/2).exp()*complex_cdf/mass_min
     assert log_slope.upper < 17
@@ -238,14 +243,14 @@ def certify_central():
 
 
 def certify_endpoint():
-    max_beta = P(".001")
-    phi_at_right = density(P(".772"))
-    assert _normal_cdf(P(".278")).lower > D(".60")
+    max_beta = P(MAX_BETA)
+    phi_at_right = density(P(T_END))
+    assert _normal_cdf(P(T_LEFT)).lower > D(".60")
     assert (1/(PI*(1-max_beta).sqrt())).upper < D(".319")
-    assert (phi_at_right * (2*PI).sqrt() * (-P(".772").square()*max_beta/(2*(1-max_beta))).exp()
-            / (PI * _normal_cdf(P(".772")))).lower > D(".29")
+    assert (phi_at_right * (2*PI).sqrt() * (-P(T_END).square()*max_beta/(2*(1-max_beta))).exp()
+            / (PI * _normal_cdf(P(T_END)))).lower > D(".29")
     relative_error = P(".319") / P(".60")
-    derivative = P(".631") * (P(".8") * P(".772")/(1-max_beta).sqrt()+relative_error) / (1-relative_error*max_beta.sqrt())
+    derivative = P(".631") * (P(".8") * P(T_END)/(1-max_beta).sqrt()+relative_error) / (1-relative_error*max_beta.sqrt())
     assert derivative.upper < 1
     assert (-P(".60").ln()).upper < D(".52")
     assert ((1-max_beta)*P(".29")-max_beta.sqrt()*(P("2.02")-max_beta.ln())).lower > D(".007")
@@ -417,6 +422,7 @@ def middle_bound(t, q, minus_bound):
 
 def certify_middle():
     cuts = tuple(map(D, (".15",".19",".25",".35",".50",".65",".80",".90",".95",".975",".985",".998")))
+    assert cuts[0] == Q_CENTRAL and cuts[-1] == Q_END
     for q0,q1 in zip(cuts,cuts[1:]):
         minus_bound = "sum-tail" if q0 >= D(".985") else "sum-cdf" if q0 >= D(".975") else "exact"
         pending = [(T_LEFT,T_RIGHT,q0,q1,0)]
