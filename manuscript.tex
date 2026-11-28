@@ -137,7 +137,9 @@ h_{\rm cor}
 \end{aligned}\\
 2\anns(\bx)+V_{\bx}(\anns(\bx))=2.
 \end{gather*}
-Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} proved, conditionally on a numerical assumption, that with high probability some equipartition has every vertex \((\gamma_{\rm crit}/\sqrt2-\epsilon)\sqrt n\)-friendly and none is \((\gamma_{\rm crit}/\sqrt2+\epsilon)\sqrt n\)-friendly. The substitution \(z=-\sqrt2\alpha\) turns their defining equation into \(w(\sqrt2\gamma_{\rm crit})=0\), so \(\sqrt2\gamma_{\rm crit}=h_*\). Dandi, Gamarnik, and Zdeborov\'a note that the existence of bisections with every vertex stable remains open for the Gaussian SK model \cite[Section~1]{DGZ}. Theorem~\ref{thm:edge} shows that for every fixed \(0\le b<h_*\), \(b\)-stable balanced configurations exist with probability tending to one, and that none exist at \(b=h_*\). Our \(\bx\) agrees numerically with their estimate of \(h_{\rm cor}\). We do not prove that the two criteria coincide. Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
+Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} proved, conditionally on a numerical assumption, that with high probability some equipartition has every vertex \((\gamma_{\rm crit}/\sqrt2-\epsilon)\sqrt n\)-friendly and none is \((\gamma_{\rm crit}/\sqrt2+\epsilon)\sqrt n\)-friendly. The substitution \(z=-\sqrt2\alpha\) turns their defining equation into \(w(\sqrt2\gamma_{\rm crit})=0\), so \(\sqrt2\gamma_{\rm crit}=h_*\). Dandi, Gamarnik, and Zdeborov\'a note that the existence of bisections with every vertex stable remains open for the Gaussian SK model \cite[Section~1]{DGZ}. Theorem~\ref{thm:edge} shows that for every fixed \(0\le b<h_*\), \(b\)-stable balanced configurations exist with probability tending to one, and that none exist at \(b=h_*\). Our \(\bx\) agrees numerically with their estimate of \(h_{\rm cor}\). We do not prove that the two criteria coincide.
+
+The ground-state energy gives a simpler bound. By the Parisi formula \cite{Talagrand}, \(\max_{x\in\{-1,1\}^n}e(x)\) converges in probability to the zero-temperature Parisi value \(P_*\), numerically about \(0.763\). A global maximizer is \(0\)-stable, so on the full cube the maximum \(0\)-stable energy converges to \(P_*\). On the balanced slice \(M_n(b)\le P_*+o(1)\) for every \(b\ge0\). A floating-point evaluation gives \(\anns(0)\approx0.791>P_*\), so for small \(b\) the strict upper bound in Theorem~\ref{thm:edge} already follows from this comparison. The spectral argument is needed for the remaining margins below \(\bx\). Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
 
 \begin{table}[!t]
 \caption{Stability and energy conventions in the closest energy results.}
@@ -481,7 +483,7 @@ The full cube contains every balanced candidate, so the lower bounds transfer. B
 \end{proof}
 
 \paragraph{Further questions.}
-The exact upper energy below \(\bx\) and the typical counting exponent across the full energy range remain open in this analysis. A corresponding classification for discrete or sparse disorder would require a replacement for the Gaussian reweighted matrix law and the exact bridge calculation.
+The exact upper energy below \(\bx\), apart from the full-cube case \(b=0\) where it is \(P_*\), and the typical counting exponent across the full energy range remain open in this analysis. A corresponding classification for discrete or sparse disorder would require a replacement for the Gaussian reweighted matrix law and the exact bridge calculation.
 
 \appendix
 \section{Interval certificate for the pair inequalities}\label{app:certificate}
@@ -655,6 +657,12 @@ A. Pr\'ekopa.
 \newblock On logarithmic concave measures and functions.
 \newblock \emph{Acta Scientiarum Mathematicarum}, 34, 335--343, 1973.
 \newblock \href{https://acta.bibl.u-szeged.hu/14411/}{Publisher archive}.
+
+\bibitem{Talagrand}
+M. Talagrand.
+\newblock The Parisi formula.
+\newblock \emph{Annals of Mathematics}, 163, 221--263, 2006.
+\newblock \href{https://doi.org/10.4007/annals.2006.163.221}{doi:10.4007/annals.2006.163.221}.
 
 \end{thebibliography}
 \endgroup
