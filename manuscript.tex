@@ -11,6 +11,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \newtheorem{example}[theorem]{Example}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Pp}{\mathbb P}
@@ -43,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, the reduced exponent is the true one for every interval constraint, and without a constraint the criterion is the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings other than the pure \(2\)-spin one, the true pair exponent near zero overlap has curvature depending only on the \(2\)-spin component, so pure models with \(p\ge3\) have no local transition. Numerical inequalities are certified by interval arithmetic.
+In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, the reduced exponent is the true one for every interval constraint, and without a constraint the criterion is the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings other than the pure \(2\)-spin one, the true pair exponent near zero overlap has curvature depending only on the \(2\)-spin component, so pure models with \(p\ge3\) have no local transition. A third-order replica computation, whose triangle coefficient equals \(V^3\) exactly at the crossing, predicts that the constant of the \(d^3\) lower bound is exact. Numerical inequalities are certified by interval arithmetic.
 \end{abstract}
 
 \section{Model and results}
@@ -863,8 +864,48 @@ The exact power of \(d\) remains open. A natural route to an upper bound of orde
 \end{remark}
 
 \begin{remark}[A replica prediction for the power]\label{rem:replica-power}
-On the annealed edge at \(b=\bx-d\), a floating-point fit of \(\mathcal R_b(q,\anns(b))-2\Sig(\anns(b))\approx aq^2+cq^4\) gives \(a\approx1.24\,d\) and \(c\approx-.14\) for \(d\) from \(.02\) to \(.0025\), with maximizer \(q_*\approx2.1\sqrt d\) as in Theorem~\ref{thm:split}. The annealed solution therefore loses stability continuously, as the Sherrington--Kirkpatrick model does at its critical temperature. Two-replica quantities are even in \(q\) and see an excess of order \(a^2\sim d^2\). In a replicated description the overlap matrix also has a cubic invariant \(\sum q_{ab}q_{bc}q_{ca}\), and the usual Landau analysis of a continuous transition with a nonzero cubic coefficient gives a correction of order \(a^3\). This heuristic predicts \(\anns(b)-M_n(b)\sim A\,d^3\), the power of the lower bound, with an uncomputed constant \(A\). It does not contradict Remark~\ref{rem:deficit-power}, which concerns a two-replica proof route. A proof would need a replica-symmetry-breaking bound for a constraint that depends on the disorder through the fields, which we do not have.
+On the annealed edge at \(b=\bx-d\), a floating-point fit of \(\mathcal R_b(q,\anns(b))-2\Sig(\anns(b))\approx aq^2+cq^4\) gives \(a\approx1.24\,d\) and \(c\approx-.14\) for \(d\) from \(.02\) to \(.0025\), with maximizer \(q_*\approx2.1\sqrt d\) as in Theorem~\ref{thm:split}. The annealed solution therefore loses stability continuously, as the Sherrington--Kirkpatrick model does at its critical temperature. Two-replica quantities are even in \(q\) and see an excess of order \(a^2\sim d^2\). In a replicated description the overlap matrix also has a cubic invariant \(\sum q_{ab}q_{bc}q_{ca}\), and the usual Landau analysis of a continuous transition with a nonzero cubic coefficient gives a correction of order \(a^3\). This heuristic predicts \(\anns(b)-M_n(b)\sim A\,d^3\), the power of the lower bound; Proposition~\ref{prop:triangle} and Remark~\ref{rem:triangle} identify \(A\) with the lower-bound constant. It does not contradict Remark~\ref{rem:deficit-power}, which concerns a two-replica proof route. A proof would need a replica-symmetry-breaking bound for a constraint that depends on the disorder through the fields, which we do not have.
 \end{remark}
+
+\begin{proposition}[Triangle coefficient of the replicated reduced exponent]\label{prop:triangle}
+Let \(E_3(Q,\tau)\) be the reduced exponent of three replicas with pairwise overlaps \(Q=(q_{12},q_{13},q_{23})\): the entropy of the four sign blocks, the tilt term \(\tau^2(3+2\sum_{a<b}q_{ab}^2)\), and the critical value over one self shift \(w_a\) per replica (cost \(w_a^2/2\)) and one shared shift \(y_{ab}\) per pair (cost \(y_{ab}^2\), entering both fields of the pair with the block sign), of \(\sum_Bp_B\log P_B\), where \(P_B\) is the orthant probability of the three fields of block \(B\) above \(b\). For three replicas this generalizes \eqref{eq:pair-profile}, which is the case of two replicas with \(z_\pm=w\pm y\). At the one-point saddle of tilt \(\tau=\lambda\) write \(s=R(t)\), \(r=s(t+s)\), \(V=1-r\) and \(\mu=2e=2(\lambda+s)\). Then, as \(Q\to0\),
+\[
+E_3(Q,\lambda)-3F_b(\lambda)-\sum_{a<b}\bigl(E_2(q_{ab},\lambda)-2F_b(\lambda)\bigr)=c_3\,q_{12}q_{13}q_{23}+O(|Q|^4),
+\]
+\[
+c_3=V\,(1+r+r^2)-\frac{3Vr\,\mu^2}{(1+r)^2}
+=V(3-3V+V^2)-\frac{3V(1-V)\mu^2}{(2-V)^2}.
+\]
+On the crossing curve \(\mu+V=2\), that is \(\mu=1+r\), this gives \(c_3=V(1-r)^2=V^3\).
+\end{proposition}
+
+\begin{proof}
+The only cubic monomial compatible with the symmetries is \(q_{12}q_{13}q_{23}\): the pair parts are even in each overlap, and reversing one replica changes the sign of the two overlaps containing it, so \(q_{ab}^2q_{ac}\) cannot occur. Expand each ingredient to third order in \(Q\) and in the shifts.
+(i) Entropy: with \(x_B=\sum_{a<b}\varepsilon^{ab}_Bq_{ab}\) and \(p_B=(1+x_B)/4\), the triangle part of \(-\sum_Bp_B\log p_B\) is \(\tfrac1{24}\sum_Bx_B^3\)'s triangle term, equal to \(+1\).
+(ii) Orthant probabilities: by the tetrachoric expansion, \(P_B=\prod_aT_0(l_a)\bigl(1+\sum\rho_{ab}g_1(a)g_1(b)+\dots+\rho_{12}\rho_{13}\rho_{23}g_2(1)g_2(2)g_2(3)\bigr)\) with \(g_1=s\), \(g_2=-ts\) at the saddle, so the triangle part of \(\log P_B\) at fixed means is \(g_2^3-3g_2g_1^4+2g_1^6=(g_2-g_1^2)^2(g_2+2g_1^2)=r^2s(2s-t)\), with sign \(\varepsilon^{12}_B\varepsilon^{13}_B\varepsilon^{23}_B=1\) in every block.
+(iii) Shifts: the self shifts stay at the one-point value \(w_a=s\) to first order, and the total shared shifts \(Y_{ab}=y_{ab}+2\lambda q_{ab}\) are linear, \(Y_{ab}=q_{ab}(2\lambda+s-rs)/(1+r)\). Their cubic contributions come from \(f'''=r(t+s)-s(1-r)\) for \(f(m)=\log\Phi(m-b)\), from the \(m\)-derivatives \(g_1'=-r\), \(g_1''=f'''\), \(g_2'=-(s-tr)\), and from the cross terms of the cost \(-(Y_{ab}-2\lambda q_{ab})^2\). At a critical point the value to third order is the cubic part evaluated at the first-order critical point.
+Collecting the terms and substituting \(t=r/s-s\) gives the stated \(c_3\). The computation is a polynomial identity in \((s,r,\lambda)\), carried out in computer algebra (\texttt{supplementary/triangle\_c3.py}, which uses SymPy); the same script recovers \(E_2-2F_b=c_2q^2\) with \(c_2=\tfrac12\partial_q^2\mathcal P_{b,e}(0,\lambda)\) of Lemma~\ref{lem:curvature} exactly. Substituting \(\lambda=(1+r-2s)/2\), the crossing, gives \(c_3-V^3=0\) identically.
+\end{proof}
+
+\noindent\emph{Checks.} The closed form agrees with an independent floating-point evaluation (tetrachoric series to total degree \(14\), fit of the odd part) at \((b,\tau)=(.30,.25)\), \((.10,.40)\), \((0,0)\): \(.2380798\), \(.2373484\), \(.5298629\) against \(.2380799\), \(.2373485\), \(.5298631\), and with a second independent evaluation by exact trivariate orthant integrals at the same points to about \(10^{-7}\).
+
+\begin{remark}[Consequence for the replica constant]\label{rem:triangle}
+With \(c_2=VD\) and \(D=\kappa d+O(d^2)\) at the crossing, the replica-symmetric continuation of Remark~\ref{rem:replica-power} gives the deficit \(c_2^3/(12\lambda c_3^2)\). Proposition~\ref{prop:triangle} turns the numerical coincidence into the identity
+\[
+\frac{c_2^3}{12\lambda_\times c_3^2}=\frac{(V_\times\kappa)^3d^3}{12\lambda_\times V_\times^6}=\frac{\kappa^3}{12\lambda_\times V_\times^3}\,d^3,
+\]
+the constant of the proven lower bound in Theorem~\ref{thm:edge}. The identification of the quenched exponent with the replica-symmetric continuation is not proved. A heuristic reading: at the crossing the effective spike of Proposition~\ref{prop:outlier} is \(\theta=1\), each pair of replicas is coupled through the bordering row of squared norm \(V\), and the triangle of three such couplings gives \(V^3\), while the entropy, tetrachoric and shift contributions to the cubic term cancel exactly when \(\mu=2-V\). On the spectral side the same third-order effect is the cubic cost \(J_*(1+h)=h^3/6\) of Lemma~\ref{lem:spherical-cost} of removing the outlier.
+\end{remark}
+
+\begin{conjecture}[The deficit constant]\label{conj:deficit}
+As \(d=\bx-b\downarrow0\),
+\[
+\anns(b)-\lim_{n\to\infty}M_n(b)=\frac{\kappa^3}{12\lambda_\times V_\times^3}\,d^3\,(1+o(1)),
+\]
+in probability, so the constant \(15.01470\ldots\) of the lower bound in Theorem~\ref{thm:edge} is exact.
+\end{conjecture}
+
+\noindent The evidence is Remark~\ref{rem:triangle}, which rests on the replica-symmetric continuation, and the marginal restricted second moment of Remark~\ref{rem:deficit-power}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap-below}]
 Fix \(0\le b<\bx\). At energy \(E_\times\), the equation \(t+s(t)=2E_\times-b\) has a solution \(t>\tx\) because \(t+s(t)\) is strictly increasing and unbounded above. On \(t\ge\tx\), Section~\ref{sec:crossing} shows \(s''(t)>0\), so \(V(t)=1+s'(t)\) is strictly increasing. It follows that
