@@ -16,6 +16,7 @@ def main():
     from variance_witness import verify_variance_witness
     from spherical_pairs import verify_spherical_pairs
     from global_band import verify_global_band
+    from dgz_lower_edge import verify_dgz_lower_edge
 
     stages = (
         ("Upper frontier and overlap bounds", verify_frontier),
@@ -26,6 +27,7 @@ def main():
         ("Pair tails in the strict-gap window", verify_overlap_tail),
         ("Spectral bounds for pairs in the strict-gap window", verify_spherical_pairs),
         ("Zero overlap throughout the band", verify_global_band),
+        ("Lower band edge for -0.1 <= b <= b_cross", verify_dgz_lower_edge),
     )
     for title, check in stages:
         start = perf_counter()

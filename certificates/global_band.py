@@ -311,6 +311,8 @@ def endpoint_constants(t):
     eps = eps_over_root * beta.sqrt()
     assert eps.upper < 1
     upper_slope = s * (P(".8") * y_abs / (1 - beta).sqrt() + eps_over_root) / (1 - eps)
+    # The lower slope uses s - delta >= 0 and 1 - .8 kappa |y| >= 0, kappa = sqrt(beta/(1-beta)).
+    assert (s - 2 * lam * beta).lower >= 0 and (1 - P(".8") * (beta / (1 - beta)).sqrt() * y_abs).lower >= 0
     lower_slope = s * (beta.sqrt() + P(".8") * y_abs / (1 - beta).sqrt()) + 2 * lam * beta.sqrt()
     slope = max(upper_slope.upper, lower_slope.upper)
     a = -_normal_cdf(t).ln() + 2 * lam * s

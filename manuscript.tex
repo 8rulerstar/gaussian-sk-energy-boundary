@@ -830,6 +830,10 @@ The constants in the energy deficit near the crossing can now be bounded explici
 \]
 and every sufficiently small fixed \(d>0\), we have \(kd^3\le\anns(b)-M_n(b)\le Cd^2\) with high probability. Indeed, at \(L=\anns(b)-kd^3\) the spherical upper exponent is \([2\lambda_\times k-\kappa^3/(6V_\times^3)]d^3+O(d^4)\). At \(L=\anns(b)-Cd^2\) the critical-spread count exponent is \([2\lambda_\times C-\kappa^2/(2K_\times)]d^2+O(d^3)\). The two signs give the respective claims. Differentiation gives \(\kappa=s''/V+(s/\lambda)(1+s''/V)\) at the crossing. The truncated normal moments and the scalar enclosure for \(t_\times\) give \(\kappa^3/(12\lambda_\times V_\times^3)>15.01470\) and \(\kappa^2/(4\lambda_\times K_\times)<6.809258\).
 
+\begin{remark}[The power of the deficit]\label{rem:deficit-power}
+The exact power of \(d\) remains open. A natural route to an upper bound of order \(d^3\) would bound the count from below by a second moment restricted to the event that the tilted matrix has no upper outlier, the event controlled in Lemma~\ref{lem:spherical-cost}. We evaluated a model of the corresponding restricted pair exponent in floating point, replacing the penalty of Lemma~\ref{lem:spherical-cost} in each direction by its tangent quadratic. Along \(b=\bx-d\) with \(d=.02,.01,.005,.0025\), at energies \(L\) just above the root of the spherical bound, its curvature at zero overlap was positive and about \(.5D\), where \(D=2L+V_b(L)-2\); separate tangents for the two directions still gave about \(.2D\). In that model correlated pairs gain an exponent of order \(D^2\), the order of the present upper bound. This route alone therefore does not give the power \(3\).
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:gap-below}]
 Fix \(0\le b<\bx\). At energy \(E_\times\), the equation \(t+s(t)=2E_\times-b\) has a solution \(t>\tx\) because \(t+s(t)\) is strictly increasing and unbounded above. On \(t\ge\tx\), Section~\ref{sec:crossing} shows \(s''(t)>0\), so \(V(t)=1+s'(t)\) is strictly increasing. It follows that
 \[
@@ -945,6 +949,28 @@ For each \(\bx\le b<h_*\) and each nonempty open interval \(I\) whose closure li
 \begin{proof}
 At an interior energy, \(\sigma>0\) and the curvature is strictly negative by Lemma~\ref{lem:band-range}. Theorem~\ref{thm:band} gives the strict pair gap for \(0<q\le1-2\cdot10^{-4}\), and its endpoint bound gives the hypothesis of Lemma~\ref{lem:gate} with \(10^{-4}\) in place of \(.001\) and \(.19\) in place of \(.007\). The completion argument of Section~\ref{sec:lower} then applies unchanged.
 \end{proof}
+
+\subsection{The assumptions of Dandi, Gamarnik, and Zdeborov\'a}\label{sec:dgz-assumptions}
+
+Their Theorems~1--6 for sparse and dense random graphs are stated under three assumptions on the second-moment rate \(W(E,\omega,h)\): uniqueness of the zero maximizer at \(h=h^\star\) and \(E=E^\star(h^\star)\) (Assumption~1), a nonzero maximizer at some energy of the band for \(h=0\) (Assumption~2), and uniqueness of the zero maximizer at the high-\(H\) end \(E_{\max}(h)\) of the band for every \(h\in(-.1,h^\star]\) (Assumption~3). Under \(e=-E\), \(b=h\) and \(q=\omega\), their \(E_{\max}(h)\) is the lower edge \(\elow(b)\) of our band.
+
+\begin{proposition}[The lower edge]\label{prop:lower-edge}
+For every \(-.1\le b\le\bx\) and every \(0<|q|<1\), \(\mathcal R_b(q,\elow(b))<0=2\Sig(\elow(b))\).
+\end{proposition}
+
+\begin{proof}
+On the edge \(\sigma=0\) with \(t<t_*\) the tilt \(\lambda=E(t)-s(t)\) is negative, and the edge margin increases with \(t\) by the proof of Lemma~\ref{lem:band-range}. The certificate checks that it is below \(-.1\) at \(t=-.8845\) and above \(\bx\) at \(t=-.2109\), and that \(e=E(t)\ge.18>b/2\) on this range. It then repeats the three parts of the proof of Theorem~\ref{thm:band} on this curve: the curvature \(2E+V-2\) is negative, the central series with disk radii \(.05\), \(.035\) or \(.028\) and order \(80\) bounds \(0<q\le.02\), box bounds cover \(.02\le q\le .9998\), and the endpoint inequality covers \(\beta\le10^{-4}\). The disk constants are taken per interval and checked against the interval values. Nothing in these steps uses the sign of \(b\).
+\end{proof}
+
+\begin{corollary}[Their assumptions in the consistent normalization]\label{cor:dgz-assumptions}
+With the consistent coefficients of Section~\ref{sec:dgz}, Assumptions~1, 2 and~3 of \cite{DGZ} hold.
+\end{corollary}
+
+\begin{proof}
+Assumption~1 is part of Corollary~\ref{cor:hcor}. For Assumption~2, Lemma~\ref{lem:curvature} gives positive curvature at zero overlap at energies slightly below \(\anns(0)\), since \(0<\bx\). For Assumption~3, Theorem~\ref{thm:band} at \(\sigma=0\) covers \(\bx\le b\le h_*\) and Proposition~\ref{prop:lower-edge} covers \(-.1\le b\le\bx\). Overlap-independent constants do not change the maximizers.
+\end{proof}
+
+The scaling \(2h/\sqrt{1\pm\omega}\) of the printed Eq.~(2.6) also appears in their Appendix~B, in Eq.~(B.36) and the function \(\mathcal K_2\) built from it. Their one-point formulas (2.4) and (4.1), and all their reported numerical values, agree with the consistent normalization, and so does the Gaussian pair formula of Theorem~\ref{thm:pair-rate}. We have not rechecked their sparse-graph derivation. Corollary~\ref{cor:dgz-assumptions} removes the assumptions from their Theorems~1--6 to the extent that their second-moment rate is the consistent one, and then their correlation threshold is \(\bx\).
 
 \section{Geometry of the low-margin windows}\label{sec:geometry}
 
@@ -1151,6 +1177,7 @@ File & Bounds checked\\
 \texttt{positive\_example.py} & Single and pair estimates in Examples~\ref{thm:example} and~\ref{ex:low-overlap}, and entropy bounds for Theorem~\ref{thm:slow}.\\
 \texttt{spectral\_curve.py} & Uniform bounds and scalar transition energy in Corollary~\ref{cor:spectral-arc}.\\
 \texttt{global\_band.py} & Coordinate range, central series, intermediate boxes and endpoint bound in Theorem~\ref{thm:band}.\\
+\texttt{dgz\_lower\_edge.py} & Lower edge curve, central series, intermediate boxes and endpoint bound in Proposition~\ref{prop:lower-edge}.\\
 \texttt{variance\_witness.py} & Weighted denominator in Example~\ref{thm:example}.\\
 \texttt{overlap\_tail.py} & Unweighted pair numerator in Example~\ref{thm:example}.\\
 \texttt{spherical\_pairs.py} & Spectrally restricted pair numerator in \eqref{eq:spherical-pairs}.\\
