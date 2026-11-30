@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, and without a constraint it reduces to the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings the curvature depends only on the \(2\)-spin component, and near zero overlap the reduced pair exponent is the true one when that component is present. Numerical inequalities are certified by interval arithmetic.
+In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, the reduced exponent is the true one for every interval constraint, and without a constraint the criterion is the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings other than the pure \(2\)-spin one, the true pair exponent near zero overlap has curvature depending only on the \(2\)-spin component, so pure models with \(p\ge3\) have no local transition. Numerical inequalities are certified by interval arithmetic.
 \end{abstract}
 
 \section{Model and results}
@@ -144,7 +144,7 @@ For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} determine the largest mini
 
 Dandi, Gamarnik, and Zdeborov\'a \cite[Section~1]{DGZ} asked about Gaussian SK bisections satisfying the stability condition at every vertex. Li \cite[Table~5.1]{Li} lists existence for undirected Gaussian bisections as an implication of the graph result. Theorem~\ref{thm:edge} gives a direct proof for symmetric Gaussian couplings, locates the upper energy relative to the annealed edge, and proves extinction on the balanced slice at \(b=h_*\). Sellke \cite{Sellke} uses the existence of states allowing an arbitrarily small fraction of exceptional vertices \cite{DGZ} to obtain an exponential lower bound on the worst-case mixing time of Gaussian SK Glauber dynamics at sufficiently low temperature. Theorem~\ref{thm:slow} uses the energy-resolved count to bound the number of slow modes of the full-cube heat-bath chain.
 
-A global maximizer on the full cube is \(0\)-stable, so the maximum \(0\)-stable energy there converges in probability to the zero-temperature Parisi value \(P_*\) \cite{Talagrand,AC}. On the balanced slice, \(M_n(b)\le\max_x e(x)\) for every \(b\ge0\), where the maximum runs over the full cube. Thus the ground-state bound alone gives a strict gap wherever \(\anns(b)>P_*\). Numerically, \(P_*\approx0.7632\) in our normalization \cite{CR}. A floating-point evaluation of \eqref{eq:edge-param} gives \(\anns(0)\approx0.79067\) and places the solution of \(\anns(b)=P_*\) at about \(b=0.161\). The spectral argument proves the strict gap throughout \(0\le b<\bx\). Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima.
+A global maximizer on the full cube is \(0\)-stable, so the maximum \(0\)-stable energy there converges in probability to the zero-temperature Parisi value \(P_*\) \cite{Talagrand,AC}. On the balanced slice, \(M_n(b)\le\max_x e(x)\) for every \(b\ge0\), where the maximum runs over the full cube. Thus the ground-state bound alone gives a strict gap wherever \(\anns(b)>P_*\). Numerically, \(P_*\approx0.7632\) in our normalization \cite{CR}. A floating-point evaluation of \eqref{eq:edge-param} gives \(\anns(0)\approx0.79067\) and places the solution of \(\anns(b)=P_*\) at about \(b=0.161\). The spectral argument proves the strict gap throughout \(0\le b<\bx\). Huang and Sellke \cite{HS} study the algorithmic hardness of finding stable local optima. For unconstrained configurations, the coincidence of the second-moment threshold with the spectral threshold is the contiguity result for the Rademacher spiked Wigner model \cite[Theorem~3.10]{PWBM}, and annealed averages producing a matrix outlier are discussed by Foini and Kurchan \cite{FK}; see also \cite{EKJ,KD}. Section~\ref{sec:general} shows that this coincidence persists under local constraints on the fields, with the planted matrix replaced by a bordered GOE, and gives the closed form of the curvature whose zero \cite[Section~4.1]{DGZ} located numerically.
 
 \begin{table}[!t]
 \caption{Stability and energy conventions in the closest energy results.}
@@ -862,6 +862,10 @@ and every sufficiently small fixed \(d>0\), we have \(kd^3\le\anns(b)-M_n(b)\le 
 The exact power of \(d\) remains open. A natural route to an upper bound of order \(d^3\) would bound the count from below by a second moment restricted to the event that the tilted matrix has no upper outlier, the event controlled in Lemma~\ref{lem:spherical-cost}. We evaluated a model of the corresponding restricted pair exponent in floating point, replacing the penalty of Lemma~\ref{lem:spherical-cost} in each direction by its tangent quadratic. Along \(b=\bx-d\) with \(d=.02,.01,.005,.0025\), at energies \(L\) just above the root of the spherical bound, its curvature at zero overlap was positive and about \(.5D\), where \(D=2L+V_b(L)-2\); separate tangents for the two directions still gave about \(.2D\). In that model correlated pairs gain an exponent of order \(D^2\), the order of the present upper bound. This route alone therefore does not give the power \(3\).
 \end{remark}
 
+\begin{remark}[A replica prediction for the power]\label{rem:replica-power}
+On the annealed edge at \(b=\bx-d\), a floating-point fit of \(\mathcal R_b(q,\anns(b))-2\Sig(\anns(b))\approx aq^2+cq^4\) gives \(a\approx1.24\,d\) and \(c\approx-.14\) for \(d\) from \(.02\) to \(.0025\), with maximizer \(q_*\approx2.1\sqrt d\) as in Theorem~\ref{thm:split}. The annealed solution therefore loses stability continuously, as the Sherrington--Kirkpatrick model does at its critical temperature. Two-replica quantities are even in \(q\) and see an excess of order \(a^2\sim d^2\). In a replicated description the overlap matrix also has a cubic invariant \(\sum q_{ab}q_{bc}q_{ca}\), and the usual Landau analysis of a continuous transition with a nonzero cubic coefficient gives a correction of order \(a^3\). This heuristic predicts \(\anns(b)-M_n(b)\sim A\,d^3\), the power of the lower bound, with an uncomputed constant \(A\). It does not contradict Remark~\ref{rem:deficit-power}, which concerns a two-replica proof route. A proof would need a replica-symmetry-breaking bound for a constraint that depends on the disorder through the fields, which we do not have.
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:gap-below}]
 Fix \(0\le b<\bx\). At energy \(E_\times\), the equation \(t+s(t)=2E_\times-b\) has a solution \(t>\tx\) because \(t+s(t)\) is strictly increasing and unbounded above. On \(t\ge\tx\), Section~\ref{sec:crossing} shows \(s''(t)>0\), so \(V(t)=1+s'(t)\) is strictly increasing. It follows that
 \[
@@ -1141,7 +1145,38 @@ which is the stated formula since \(4d^2=m^2\). The first-order terms in \(q\) a
 \end{proof}
 
 \begin{remark}[Special cases and status]\label{rem:general-status}
-(i) For \(\mathcal S=[b,\infty)\) the theorem is Lemma~\ref{lem:curvature} with \(\mu=m\). (ii) Without a constraint, \(\mathcal S=\R\), the tilted field law is \(N(2\lambda,1)\), so \(V=1\), \(m=2\lambda\) and the curvature is \(4\lambda^2-1\): the reduced pair exponent loses its zero-overlap maximum at \(2\lambda=1\), the inverse temperature at which the Sherrington--Kirkpatrick free energy leaves its annealed value \cite{ALR}, and the reweighted matrix is the spiked Wigner matrix with spike \(\theta=m\), whose spectral threshold is \(\theta=1\) \cite[Theorem~3.3]{PWBM}. (iii) Theorem~\ref{thm:general-curvature} is a statement about the reduced exponent. For \(\mathcal S=[b,\infty)\) it is the true pair exponent by Theorem~\ref{thm:pair-rate}. For other intervals the proof of Lemma~\ref{lem:pair} uses log-concavity of the row factors and is expected to carry over, but we have not checked it; for nonconvex \(\mathcal S\) the identification is open. (iv) For mixed \(p\)-spin couplings only the \(2\)-spin component is a matrix, and Proposition~\ref{prop:pspin-curv} shows that only it enters the zero-overlap curvature.
+(i) For \(\mathcal S=[b,\infty)\) the theorem is Lemma~\ref{lem:curvature} with \(\mu=m\). (ii) Without a constraint, \(\mathcal S=\R\), the tilted field law is \(N(2\lambda,1)\), so \(V=1\), \(m=2\lambda\) and the curvature is \(4\lambda^2-1\): the reduced pair exponent loses its zero-overlap maximum at \(2\lambda=1\), the inverse temperature at which the Sherrington--Kirkpatrick free energy leaves its annealed value \cite{ALR}, and the reweighted matrix is the spiked Wigner matrix with spike \(\theta=m\), whose spectral threshold is \(\theta=1\) \cite[Theorem~3.3]{PWBM}. (iii) Theorem~\ref{thm:general-curvature} is a statement about the reduced exponent. For \(\mathcal S=[b,\infty)\) it is the true pair exponent by Theorem~\ref{thm:pair-rate}. For every interval it is the true pair exponent by Proposition~\ref{prop:general-convex}; for nonconvex \(\mathcal S\) the identification is open (Remark~\ref{rem:general-nonconvex}). (iv) For mixed \(p\)-spin couplings only the \(2\)-spin component is a matrix, and Proposition~\ref{prop:pspin-curv} shows that only it enters the zero-overlap curvature.
+\end{remark}
+
+\begin{proposition}[Pair exponent for convex constraints]\label{prop:general-convex}
+Let \(\mathcal S=\{h\in\R:b_1\le h\le b_2\}\) with \(-\infty\le b_1<b_2\le\infty\), so that half-lines and \(\mathcal S=\R\) (no constraint) are included. Then Lemma~\ref{lem:pair} and Theorem~\ref{thm:pair-rate} hold with the constraint \(h_i\in\mathcal S\) in place of \(h_i\ge b\), the profile \(S(q,\tau)\) of this section in place of \(\mathcal P_{b,e}+4\tau e\), and energies \(e\) in \((b_1/2,b_2/2)\). In particular the reduced exponent \(\mathcal R\) of this section is the exponent of the expected number of constrained balanced pairs, and Theorem~\ref{thm:general-curvature} is a statement about that exponent.
+\end{proposition}
+
+\begin{proof}
+We go through the proof of Lemma~\ref{lem:pair} and point out every place where the half-line enters.
+
+\emph{Tilt.} The pair tilt is a Gaussian mean shift, so it replaces \(\mathcal S\) in block \(\sigma\) by the translate \(\mathcal S-2\tau(1+\sigma q)+4\tau/n\), again an interval \([b_1',b_2']\). This step does not use the shape of \(\mathcal S\).
+
+\emph{Row factor.} After conjugation, a row of block \(\sigma\) has fields \(I_i+C_i\) and \(I_i-C_i\). For the half-line the event \(I_i\pm C_i\ge c_\sigma\) is \(I_i\ge c_\sigma+|C_i|\), which gives the factor \(f(c)=\Phi((z-c_\sigma-|c|)/\sqrt{(m-2)/n})\); this is the only place where the half-line form is written out. For the interval the event is \(b_1'+|c|\le I_i\le b_2'-|c|\), so
+\[
+f(c)=\Pp\bigl(I_i\in[b_1'+|c|,\,b_2'-|c|]\bigr),
+\]
+which vanishes for \(|c|\ge(b_2'-b_1')/2\). The set \(\{(I,c):b_1'+|c|\le I\le b_2'-|c|\}\) is convex, as the intersection of the epigraph of a convex function and the hypograph of a concave one. Since the law of \(I_i\) is Gaussian, Pr\'ekopa's theorem shows that \(f\) is log-concave, and it is even.
+
+\emph{Bridge.} The bridge expectation \(A_\sigma(L)\) of \(\prod_if(C_i)\) is the integral of a log-concave function of \((C,L)\) over the affine constraint, hence even and log-concave in \(L\) by Pr\'ekopa's theorem. Both \(A_\pm\) therefore decrease in \(|L|\), the covariance inequality applies, and
+\(p_+^{n\beta_+}p_-^{n\beta_-}=\E A_+(L)\E A_-(L)\le\E[A_+A_-]\le A_+(0)A_-(0)\) holds as before.
+
+\emph{Local factor at zero.} The tilted variables \(\widetilde C_i\) have variance bounded away from zero on compact parameter sets, because \(f\) is positive on \(|c|<(b_2'-b_1')/2\) and that half-width is bounded below. Their sum has a positive, continuous, even log-concave density, and the density-ratio argument of Lemma~\ref{lem:pair} gives the same \(O(m^{-1/2})\) bounds.
+
+\emph{Row probabilities.} The limit of a block's independent row probability at fixed shift is \(\Pp(U_1,U_2\in\mathcal S')\) for unit normals with correlation \(\sigma q\). On compact parameter sets it is bounded away from zero, and changes of order \(n^{-1}\) in the variances and endpoints change it by a relative \(1+O(n^{-1})\), since the Gaussian densities and their variance derivatives are integrable and the endpoint derivatives are bounded.
+
+\emph{Shift integrals.} The function \(a\mapsto\log\Pp(U_1+a,U_2+a\in\mathcal S')\) is concave, by Pr\'ekopa's theorem applied to the convex set \(\mathcal S'\times\mathcal S'\). Hence each block objective \(-a^2/2+\beta_\sigma J_\tau(a,\sigma q)\) has second derivative at most \(-1\), and the Laplace step is unchanged.
+
+\emph{Theorem~\ref{thm:pair-rate}.} The proof uses the half-line only for coercivity of \(S(q,\tau)-4\tau e\). For \(b_1<2e<b_2\), take the trial shift \(a=0\) and restrict the two fields to a fixed closed square inside \((b_1,2e)^2\) for \(\tau<0\) and inside \((2e,b_2)^2\) for \(\tau>0\); each has positive Gaussian mass and gives linear growth. The concentration of the energy difference uses only that \(A_+A_-\) decreases in \(|L|\), shown above. The remaining steps do not involve \(\mathcal S\).
+\end{proof}
+
+\begin{remark}[Nonconvex constraints]\label{rem:general-nonconvex}
+For nonconvex \(\mathcal S\) the row factor need not be log-concave. For \(\mathcal S=\{|h|\ge.4\}\), a Gaussian \(I\) of standard deviation \(.7\) and means \(0\) and \(.5\), a floating-point evaluation gives positive second differences of \(\log f\), up to \(.042\). Then \(A_\sigma\) need not be monotone in \(|L|\), so the covariance inequality and the upper bound \(A_+(0)A_-(0)\) are not available, and the block objectives may have several maximizers. We do not identify the pair exponent for nonconvex constraints; Theorem~\ref{thm:general-curvature} remains a statement about the reduced exponent there.
 \end{remark}
 
 \section{Mixed \texorpdfstring{$p$}{p}-spin couplings}\label{sec:pspin}
@@ -1313,8 +1348,51 @@ In floating point with \(v=1\), the set \(\{\kappa_\xi>0\}\) contains \([-.99,.3
 
 With Theorem~\ref{thm:pspin-pairs}, Proposition~\ref{prop:pspin-curv} is a statement about the true pair exponent for every \(\xi\) with \(\gamma_2>0\) other than the pure \(2\)-spin one; for \(\gamma_2=0\), including pure \(p\)-spin models with \(p\ge3\), it remains a statement about the reduced exponent, and the first sentence of Remark~\ref{rem:pspin-status} can be restricted to overlaps outside \(\mathcal Q_\xi\).
 
+\paragraph{A second proof without the imaginary shift.}
+Let \(\xi\) be any covariance of Section~\ref{sec:pspin} other than the pure \(2\)-spin one, now allowing \(\gamma_2=0\). Write the exact covariance \eqref{eq:pspin-exact-split} as \(\Sigma_n=D_n+\tfrac1nUC_nU^{\mathsf T}\), put \(B_n=U^{\mathsf T}D_n^{-1}U/n\), and let \(B,\widetilde C\) be the limits. Set
+\[
+M(q)=B^{1/2}\widetilde CB^{1/2},\qquad K=\widetilde C(I+B\widetilde C)^{-1}=(I+\widetilde CB)^{-1}\widetilde C,
+\]
+and let \(\mathcal Q'_\xi\) be the connected component of \(\{q\in(-1,1):\lambda_{\min}(M(q))>-1\}\) containing \(0\). At \(q=0\), \(B=I/(2v)\) and \(\widetilde C\) has eigenvalues \(2A,2A,4\gamma_2,-4\gamma_2\) in the basis of Section~\ref{sec:pspin}, so \(\lambda_{\min}(M(0))=-2\gamma_2/v>-1\) because \(v>2\gamma_2\). Thus \(\mathcal Q'_\xi\) is an open interval containing \(0\), also when \(\gamma_2=0\). The density ratio and the concavity argument use no inverse of \(\widetilde C\), so points with \(\xi''(q)=0\) need no separate treatment there; the reduction step inverts \(K\) only on its range. Since \(-z^2/\xi''(q)\) in \eqref{eq:pspin-reduced} is undefined where \(\xi''(q)=0\) (at \(q=0\) when \(\gamma_2=0\), and at zeros of \(\xi''\) such as \(q=-.5\) for \(q^2/4+q^3/6\) and \(q\approx-.056\) for \(.05q^2+.3q^3\)), we define \(\Lambda^{\rm red}_q(\tau)\) for \(q\in\mathcal Q'_\xi\) as the critical value in the reduction step below. Where \(\xi''(q)\ne0\) it agrees with the critical value of \eqref{eq:pspin-reduced}, since then \(K\) is invertible on the exchange-invariant subspace and \(K^{-1}=\widetilde C^{-1}+B\) there.
+
+\begin{theorem}[Pair exponent, second form]\label{thm:pspin-pairs2}
+For \(q\in\mathcal Q'_\xi\), attainable \(q_n\to q\) and every \(\tau\in\R^2\), the limit \(\Lambda_q(\tau)\) of Theorem~\ref{thm:pspin-pairs} exists and equals
+\[
+\log2+H(\beta_+)+2(\tau_1^2+\tau_2^2)\xi(1)+4\tau_1\tau_2\xi(q)+\sum_\sigma\beta_\sigma\log p_\sigma+\max_{t\in\R^4}\Bigl\{\tfrac12t^{\mathsf T}Kt-\Lambda^*(t)\Bigr\},
+\]
+where \(m\) is the tilted mean of the fields, and \(p_\sigma\) and the Cram\'er rate \(\Lambda^*\) of the centered block averages \(T=U^{\mathsf T}D^{-1}(h-m)/n\) refer to independent coordinates with covariance \(D\) and mean \(m\), conditioned on the stability orthant. The maximum is attained at a unique point and is real analytic in \((q,\tau)\). At \(\tau_1=\tau_2=\tau\) it equals \(\Lambda^{\rm red}_q(\tau)\). Consequently, at every energy where the infimum over \(\tau\) defining \(\mathcal R^{\rm red}_\xi\) is attained, Proposition~\ref{prop:pspin-curv} holds for the exponent of the expected number of stable pairs; for \(\gamma_2=0\), in particular for pure \(p\)-spin models with \(p\ge3\), the curvature at zero overlap is then \(-1\).
+\end{theorem}
+
+\begin{proof}
+\emph{Exact density ratio.} The tilt \(e^{2\tau_1H_n(x)+2\tau_2H_n(y)}\) is a Gaussian change of measure: it contributes the explicit quadratic in \(\tau\) and moves the field law to \(N(m,\Sigma_n)\) with an explicit mean \(m\). By Woodbury's identity, with \(K_n=C_n(I+B_nC_n)^{-1}\) and \(T=U^{\mathsf T}D_n^{-1}(h-m)/n\),
+\[
+(h-m)^{\mathsf T}\Sigma_n^{-1}(h-m)=(h-m)^{\mathsf T}D_n^{-1}(h-m)-nT^{\mathsf T}K_nT,\qquad \det\Sigma_n=\det D_n\,\det(I+M_n),
+\]
+with \(M_n=B_n^{1/2}C_nB_n^{1/2}\). For \(q\in\mathcal Q'_\xi\) and \(n\) large, \(I+M_n\) is positive definite, uniformly on compact subsets, so the density of \(N(m,\Sigma_n)\) equals \(\det(I+M_n)^{-1/2}e^{\frac n2T^{\mathsf T}K_nT}\) times that of \(N(m,D_n)\), exactly.
+
+\emph{Concavity.} Under \(N(0,D_n)\) the coordinates are independent. Condition on the stability orthant and tilt exponentially in \(T\). Each coordinate law is a Gaussian with covariance \(D_i\) restricted to a convex set, so by the Brascamp--Lieb inequality \cite{BL} its covariance is at most \(D_i\). Hence the Hessian of the cumulant generating function of \(T\), normalized by \(n\), is at most \(B_n\), and \(\nabla^2\Lambda^*\ge B^{-1}\) in the limit. Since \(B^{1/2}KB^{1/2}=M(I+M)^{-1}\),
+\[
+\nabla^2\bigl(\tfrac12t^{\mathsf T}Kt-\Lambda^*(t)\bigr)\le K-B^{-1}=-B^{-1/2}(I+M)^{-1}B^{-1/2},
+\]
+which is negative definite on \(\mathcal Q'_\xi\). The maximization is strongly concave, so its maximizer is unique, and by the implicit function theorem it is analytic in \((q,\tau)\).
+
+\emph{Varadhan's lemma.} The block averages satisfy a large deviation principle with rate \(\Lambda^*\) (Cram\'er's theorem for two blocks of independent identically distributed vectors). The same Brascamp--Lieb bound gives Gaussian concentration of \(T\) around its mean with covariance proxy \(B_n/n\). Since \(M(I+M)^{-1}\) has all eigenvalues below \(1\), \(\E\exp\{\gamma\frac n2T^{\mathsf T}K_nT\}\) is bounded by \(e^{O(n)}\) times the orthant probability for some \(\gamma>1\), which is the moment condition. The difference \(K_n-K=o(1)\) contributes \(e^{o(n)}\) by the same concentration. The determinant factor tends to \(\det(I+M)^{-1/2}\in(0,\infty)\), and the Stirling count gives \(\log2+H(\beta_+)\).
+
+\emph{Reduction.} At \(\tau_1=\tau_2\) the problem is invariant under exchanging \(x\) and \(y\), so the unique maximizer \(t^*\) lies in the span \(E\) of \(v_1+v_2\) and \(v_3\). The exchange commutes with \(B\) and \(\widetilde C\), so \(E\) is invariant under both and under \(K\). On \(E\), \(B^{1/2}KB^{1/2}=M(I+M)^{-1}\) has the signs of the eigenvalues of \(M\) when \(I+M>0\), so the inertia of \(K|_E\) is that of \(\widetilde C|_E\), with limit eigenvalues \(2A>0\) and \(2\xi''(q)\). Let \(R\) be the range of \(K|_E\) and put \(g(s)=-\tfrac12s^{\mathsf T}K^{-1}s+\Lambda(s)\) for \(s\in R\), with \(\Lambda\) the cumulant generating function of \(T\) restricted to \(E\). The first-order condition of the \(t\)-problem is \(Kt^*=\nabla\Lambda^*(t^*)\). Put \(s^*=Kt^*\in R\). Then \(t^*=\nabla\Lambda(s^*)\), so \(\nabla g(s^*)=-K^{-1}s^*+\nabla\Lambda(s^*)=0\) on \(R\), and
+\[
+g(s^*)=-\tfrac12t^{*\mathsf T}Kt^*+s^{*\mathsf T}t^*-\Lambda^*(t^*)=\tfrac12t^{*\mathsf T}Kt^*-\Lambda^*(t^*),
+\]
+the maximum of the \(t\)-problem. With \(H=\nabla^2\Lambda(s^*)>0\), \(\nabla^2g(s^*)=H-K^{-1}=K^{-1}(K-H^{-1})H\) on \(R\). The matrix \(\bigl(\begin{smallmatrix}H&I\\ I&K\end{smallmatrix}\bigr)\) has Schur complements \(K-H^{-1}\), negative definite by the concavity step, and \(H-K^{-1}\). Haynsworth's inertia additivity gives \(\operatorname{In}(H)+\operatorname{In}(K-H^{-1})=\operatorname{In}(K)+\operatorname{In}(H-K^{-1})\), so \(H-K^{-1}\) is nonsingular, with as many negative eigenvalues as \(K\) has positive ones and as many positive eigenvalues as \(K\) has negative ones. Thus \(s^*\) is a nondegenerate critical point of \(g\): a maximum along the direction of \(v_1+v_2\), and a maximum or a minimum in the second direction according to the sign of \(\xi''(q)\). When \(\xi''(q)=0\), \(R\) is one-dimensional and the same argument applies on \(R\). Since \(K^{-1}=\widetilde C^{-1}+B\) on \(E\) when \(\widetilde C|_E\) is invertible, and \(\Lambda(s)-\tfrac12s^{\mathsf T}Bs+\sum_\sigma\beta_\sigma\log p_\sigma=\sum_\sigma\beta_\sigma\log\Pp(G_\sigma+\text{shift}\ge c_\sigma)\), the critical value \(g(s^*)\) is then the critical value of \eqref{eq:pspin-reduced}. This defines \(\Lambda^{\rm red}_q\) on all of \(\mathcal Q'_\xi\). It is the continuation of the \(q=0\) critical point because \(t^*\) is continuous in \(q\).
+
+\emph{Energies and curvature.} Analyticity in \((\tau_1,\tau_2)\) gives the separate-tilt Chernoff bounds of Theorem~\ref{thm:pspin-pairs}, hence the local-rate statement, provided the infimum over \(\tau\) defining \(\mathcal R^{\rm red}_\xi\) is attained. Proposition~\ref{prop:pspin-curv} then applies to the true exponent.
+\end{proof}
+
+\begin{remark}[Range and the pure \(2\)-spin case]\label{rem:pspin-range2}
+For the pure \(2\)-spin covariance \(\lambda_{\min}(M(0))=-1\), \(I+M\) is singular, and the theorem does not apply; Lemma~\ref{lem:pair} covers that case. In floating point with \(v=1\) and \(n=10^6\) in \(C_n\), the condition \(\lambda_{\min}(M(q))>-1\) holds on the grid \([-.98,.98]\) for \(\xi=q^3/3\), and on \([-.99,.99]\) for \(q^4/4\), \(q^2/4+q^3/6\) and \(.05q^2+.3q^3\). So for these examples the theorem covers almost all overlaps. This is not certified.
+\end{remark}
+
 \begin{remark}[Status and consequences]\label{rem:pspin-status}
-For \(\gamma_2>0\), Theorem~\ref{thm:pspin-pairs} identifies \(\mathcal R^{\rm red}_\xi\) with the exponent of the expected number of stable pairs on the overlap interval \(\mathcal Q_\xi\), so Proposition~\ref{prop:pspin-curv} is then a statement about the true pair exponent. For \(\gamma_2=0\), and outside \(\mathcal Q_\xi\), the identification is not proved. Granting it near zero overlap when \(\gamma_2=0\), the proposition says that a local loss of the zero-overlap maximum, the mechanism behind \(\bx\), can come only from the \(2\)-spin component. For pure \(p\)-spin models with \(p\ge3\) zero overlap would be a strict local maximum at every energy, and any transition would have to come from overlaps away from zero. For \(\xi=q^2/2\) the sign of \(\mathcal C\) at the upper edge is the spectral criterion of Proposition~\ref{prop:outlier}; for mixtures we have no analogue of that proposition, so a positive curvature would show only that the second moment fails at the edge.
+Theorems~\ref{thm:pspin-pairs} and~\ref{thm:pspin-pairs2} identify \(\mathcal R^{\rm red}_\xi\) with the exponent of the expected number of stable pairs near zero overlap for every \(\xi\) other than the pure \(2\)-spin one, \(\gamma_2=0\) included, provided the infimum over the tilt is attained. Outside the overlap ranges of those theorems the identification is not proved. Hence, the proposition says that a local loss of the zero-overlap maximum, the mechanism behind \(\bx\), can come only from the \(2\)-spin component. For pure \(p\)-spin models with \(p\ge3\) zero overlap would be a strict local maximum at every energy, and any transition would have to come from overlaps away from zero. For \(\xi=q^2/2\) the sign of \(\mathcal C\) at the upper edge is the spectral criterion of Proposition~\ref{prop:outlier}; for mixtures we have no analogue of that proposition, so a positive curvature would show only that the second moment fails at the edge.
 \end{remark}
 
 \paragraph{Floating-point evaluations.} With \(v=1\), the sign of \(2\mathcal C\) at the upper annealed edge of margin \(b\) changes once in a \(41\)-point scan of \(b\) in each of the following cases; these values are not certified, and uniqueness of the sign change is not shown.
@@ -1332,6 +1410,14 @@ For \(\gamma_2>0\), Theorem~\ref{thm:pspin-pairs} identifies \(\mathcal R^{\rm r
 \end{tabular}\par}
 
 \noindent In the family \(\gamma_2q^2+\tfrac{1-2\gamma_2}3q^3\) a positive value at \(b=0\) requires \(\gamma_2>.1773\), and in \(\gamma_2q^2+\tfrac{1-2\gamma_2}4q^4\) it requires \(\gamma_2>.1320\). The comparison of Theorem~\ref{thm:pspin-first} with the annealed complexity of McKenna and Wu~\cite{MW} for pure models has not been carried out.
+
+\section{Remarks on universality and algorithms}\label{sec:univ}
+
+\paragraph{Non-Gaussian couplings.} The universality theorems of \cite{DGZ} transfer \(h^\star\), \(h_{\rm cor}\) and the energy ranges to i.i.d.\ couplings for bisections with at most \(\epsilon n\) unstable vertices; strict counts at exponential scale are not covered. For i.i.d.\ symmetric couplings of variance \(1/n\) with exponential moments, the first and second moments involve per-entry tilts of order \(n^{-1/2}\), so third and fourth cumulants contribute \(o(n)\) to the exponents. We therefore expect the annealed exponents, the zero-overlap curvature and \(\bx\) to keep their Gaussian values; this is not proved. The non-Gaussian improvement over the spectral threshold in \cite[Section~4]{PWBM} concerns an additive spike of a non-Gaussian density and does not enter this exponential tilting. The quenched results use Gaussian tools and would need separate arguments.
+
+\paragraph{Sparse graphs.} For \(G(n,d/n)\) with \(A=(W-d/n)/\sqrt d\), \(b\)-stability of a balanced \(x\) means \(a_i-c_i\ge\lceil b\sqrt d\rceil\) in terms of neighbours on the own and the other side. A configuration-model evaluation of the first moment, not written as a proof, agrees at \(d=100,400,1600\) with the Gaussian exponent evaluated at \((k+\tfrac12)/\sqrt d\) to about three digits, consistent with convergence to \(h_*\) with a lattice correction of order \(d^{-1/2}\). The pair exponent and \(\bx(d)\) at finite \(d\) were not computed.
+
+\paragraph{Algorithms.} By \cite[Theorem~1.1]{HS}, Lipschitz and low-degree algorithms find gapped states of the SK model only with vanishing probability, and a balanced \(b\)-stable configuration with \(b>0\) is gapped in the full cube (up to the normalization of the local fields). A balanced pair-swap ascent for \(n\le2000\) in floating point reached smallest fields between \(-.09\) and \(-.002\) and energies \(.66\) to \(.70\). The margins reachable by these algorithms are thus near \(0\), far below \(\bx\) and \(h_*\): the transitions studied here are structural rather than algorithmic.
 
 \appendix
 \section{Interval certificate for the pair inequalities}\label{app:certificate}
@@ -1518,6 +1604,9 @@ A. Crisanti and T. Rizzo.
 \bibitem{ALR}
 M.~Aizenman, J.~L.~Lebowitz and D.~Ruelle, Some rigorous results on the Sherrington--Kirkpatrick spin glass model, Comm. Math. Phys. 112 (1987), 3--20.
 
+\bibitem{BL}
+H.~J.~Brascamp and E.~H.~Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation, J. Funct. Anal. 22 (1976), 366--389.
+
 \bibitem{DGZ}
 Y. Dandi, D. Gamarnik, and L. Zdeborov\'a.
 \newblock Maximally-stable local optima in random graphs and spin glasses: Phase transitions and universality.
@@ -1533,6 +1622,12 @@ A. Guionnet and M. Ma\"ida.
 \newblock A Fourier view on the \(R\)-transform and related asymptotics of spherical integrals.
 \newblock \emph{Journal of Functional Analysis}, 2005.
 \newblock \href{https://perso.ens-lyon.fr/aguionne/rgfend.pdf}{Author manuscript}.
+
+\bibitem{EKJ}
+A.~El Alaoui, F.~Krzakala and M.~I.~Jordan, Fundamental limits of detection in the spiked Wigner model, Ann. Statist. 48 (2020), arXiv:1806.09588.
+
+\bibitem{FK}
+L.~Foini and J.~Kurchan, Annealed averages in spin and matrix models, SciPost Phys. 12 (2022), 080, arXiv:2104.04363.
 
 \bibitem{HS}
 B. Huang and M. Sellke.
@@ -1552,6 +1647,9 @@ X. Li.
 
 \bibitem{PWBM}
 A.~Perry, A.~S.~Wein, A.~S.~Bandeira and A.~Moitra, Optimality and sub-optimality of PCA for spiked random matrices and synchronization, arXiv:1609.05573.
+
+\bibitem{KD}
+J.~Kent-Dobias, When is the average number of saddle points typical?, EPL 143 (2023), 61003, arXiv:2306.12752.
 
 \bibitem{MW}
 B. McKenna and Q. Wu.
