@@ -44,7 +44,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, the reduced exponent is the true one for every interval constraint, and without a constraint the criterion is the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings other than the pure \(2\)-spin one, the expected pair exponent near zero overlap has curvature depending only on the \(2\)-spin component, provided the infimum over the tilt is attained, so for pure models with \(p\ge3\) the pair exponent has no local transition at zero overlap. A third-order replica computation, whose triangle coefficient equals \(V^3\) exactly at the crossing, predicts that the constant of the \(d^3\) lower bound is exact. Numerical inequalities are certified by interval arithmetic.
+In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, the reduced exponent is the true one for every interval constraint, and without a constraint the criterion is the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings other than the pure \(2\)-spin one, the expected pair exponent near zero overlap has curvature depending only on the \(2\)-spin component, provided the infimum over the tilt is attained, so for pure models with \(p\ge3\) the pair exponent has no local transition at zero overlap. A third-order replica computation, whose triangle coefficient equals \(V^3\) exactly at the crossing, predicts that the constant of the \(d^3\) lower bound is exact. This conjecture reduces to the existence of such configurations with probability bounded away from zero. Numerical inequalities are certified by interval arithmetic.
 \end{abstract}
 
 \section{Model and results}
@@ -906,6 +906,71 @@ Together with the lower bound of Theorem~\ref{thm:edge}, the deficit is then \(A
 \end{conjecture}
 
 \noindent The evidence is Remark~\ref{rem:triangle}, which rests on the replica-symmetric continuation, and the marginal restricted second moment of Remark~\ref{rem:deficit-power}.
+
+\paragraph{A reduction of Conjecture~\ref{conj:deficit}.}\label{sec:reduce}
+
+Write \(d=\bx-b\), \(A=\kappa^3/(12\lambda_\times V_\times^3)\) and \(L_\epsilon(b)=\anns(b)-(A+\epsilon)d^3\). By Theorem~\ref{thm:edge} and the paragraph after Proposition~\ref{prop:cubic-deficit}, \(M_n(b)\le\anns(b)-(A-\epsilon)d^3\) with high probability for small fixed \(d\). Conjecture~\ref{conj:deficit} is therefore the matching lower bound
+\[
+\textstyle(\mathrm{C})\qquad \Pp\{M_n(b)\ge L_\epsilon(b)\}\to1\quad\text{for every }\epsilon>0\text{ and all sufficiently small fixed }d>0 .
+\]
+
+\paragraph{Hypothesis (S): the spherical exponent is attained with positive probability.} Let \(U_*(b,L)\) be the upper exponent of Proposition~\ref{prop:cubic-deficit} with the choice \(x_0=V_\gamma/a\) used in the expansion following it. For \(b<\bx\) close to \(\bx\) and every \(L\) with \(U_*(b,L)>0\),
+\[
+\liminf_{n\to\infty}\Pp\{X_{n,b}([L,\infty))\ge1\}>0 .
+\]
+
+\begin{theorem}[Reduction]\label{thm:reduce}
+Hypothesis (S) implies (C), hence Conjecture~\ref{conj:deficit}.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (location of the spherical root).} By the expansion after Proposition~\ref{prop:cubic-deficit}, at \(L=\anns(b)-kd^3\) the exponent is \(U_*=[2\lambda_\times k-\kappa^3/(6V_\times^3)]d^3+O(d^4)\), uniformly near the arc. Hence \(U_*(b,L)>0\) for \(L\le\anns(b)-(A+\epsilon/2)d^3\) and \(d\le d_0(\epsilon)\).
+
+\emph{Step 2 (slack).} The edge \(\anns\) is \(C^1\) and decreasing near \(\bx\) with \(|\anns'|\le C_0\). Fix \(\epsilon\) and \(d\le d_0(\epsilon)/2\), and put \(\eta=\epsilon d^3/(2(C_0+1))\), \(b'=b+\eta\), \(d'=d-\eta\). Since \(\anns(b')\ge\anns(b)-C_0\eta\) and \(d'^3\le d^3\),
+\[
+\anns(b')-(A+\tfrac\epsilon2)d'^3\ \ge\ L_\epsilon(b)+\tfrac\epsilon2d^3-C_0\eta\ \ge\ L_\epsilon(b)+\eta .
+\]
+By Step 1 at \(b'\) and (S), with probability at least some \(c>0\) for all large \(n\) there is a balanced \(x\) with \(\min_ih_i(x)\ge b+\eta\) and \(e(x)\ge L_\epsilon(b)+\eta\).
+
+\emph{Step 3 (amplification).} Apply Lemma~\ref{lem:variance} with \(m=1\), margin \(b\), and \(I=(L_\epsilon(b),U)\) with \(U=\anns(0)+1\). Since \(\max_xe(x)\le\lambda_{\max}(A)/2\le1+o(1)<U-1/2\) with high probability, Step 2 gives \(\Pp(S_1\ge\eta')\ge c/2\) with \(\eta'=\min(\eta,1/2)\) for large \(n\). Lemma~\ref{lem:variance} then gives \(\Pp(S_1>0)\to1\), that is, with high probability a \(b\)-stable balanced configuration with energy above \(L_\epsilon(b)\) exists.
+\end{proof}
+
+\noindent The reduction only replaces ``with high probability'' by ``with probability bounded away from zero''. Hypothesis (S) says that the spherical bound of Proposition~\ref{prop:cubic-deficit}, which removes the outlier of the reweighted matrix at the cost \(J_*\), is sharp at the level of existence. Remark~\ref{rem:triangle} predicts exactly this.
+
+\paragraph{Why free-energy lower bounds at Gibbs tilts are not enough.} Let \(F_n(\lambda)=n^{-1}\log\sum_{x\ b\text{-stable}}e^{2n\lambda e(x)}\). If no \(b\)-stable configuration has energy at least \(L\), then for \(\lambda_1<\lambda_2\)
+\[
+F_n(\lambda_2)-F_n(\lambda_1)\le2(\lambda_2-\lambda_1)L ,
+\qquad\text{so}\qquad
+M_n(b)\ge\frac{F_n(\lambda_2)-F_n(\lambda_1)}{2(\lambda_2-\lambda_1)} .
+\]
+Suppose a limit \(\mathcal F\) is known with error \(\delta\) at both tilts, \(\mathcal F\) convex with \(\mathcal F'=2e(\lambda)\), \(e(\lambda_c)=M\) and \(\mathcal F''\ge c_0>0\) below \(\lambda_c\), with \(c_0\) independent of \(d\). For \(\lambda_1<\lambda_2\le\lambda_c\) the guarantee is \(M-O(\lambda_c-\lambda_1)-\delta/(\lambda_2-\lambda_1)\), so the best choice loses \(O(\sqrt\delta)\). Reaching \(M-o(d^3)\) therefore needs \(\delta=o(d^6)\), the same threshold as for a second-moment excess, which by the Paley--Zygmund argument of Remark~\ref{rem:deficit-power} costs energy of order its square root. At frozen tilts \(\lambda>\lambda_c\) one has \(F_n(\lambda)=2\lambda M_n(b)+o(1)\) whenever the complexity vanishes at the maximum, so a bound there is the statement (C) itself. A replica-symmetric free-energy lower bound with error \(o(d^3)\) at an unfrozen tilt would thus not suffice; what is needed is a ground-state type lower bound, as Hypothesis (S) states.
+
+\paragraph{The soft model.} For \(\mu\ge0\) and a \(C^1\) function \(g\le0\) with \(G_1=\sup|g'|<\infty\), put \(Z_\mu=\sum_{x\ \mathrm{balanced}}\exp\{2n\lambda e(x)+\mu\sum_ig(h_i(x))\}\).
+
+\begin{lemma}[Concentration of the soft free energy]\label{lem:soft-conc}
+For every \(t>0\), \(\Pp\{|n^{-1}\log Z_\mu-\E n^{-1}\log Z_\mu|\ge t\}\le2\exp\{-nt^2/(2\lambda+2\mu G_1)^2\}\).
+\end{lemma}
+
+\begin{proof}
+With standard Gaussians \(g_{ij}=\sqrt nA_{ij}\), \(i<j\), the exponent \(H(x)\) has \(\partial H/\partial g_{ij}=n^{-1/2}x_ix_j(2\lambda+\mu(g'(h_i)+g'(h_j)))\), of absolute value at most \(n^{-1/2}(2\lambda+2\mu G_1)\). The gradient of \(\log Z_\mu\) is the Gibbs average of \(\nabla H\), so its squared norm is at most \(\binom n2n^{-1}(2\lambda+2\mu G_1)^2\le\tfrac n2(2\lambda+2\mu G_1)^2\). Gaussian concentration for Lipschitz functions gives the claim.
+\end{proof}
+
+\noindent The soft model has concentration at speed \(n\), unlike the hard count, but only for fixed \(\mu\). Passing to stable configurations needs, besides a lower bound on \(\E n^{-1}\log Z_\mu\) accurate to \(o(d^6)\) at unfrozen tilts by the previous paragraph, a repair statement: \emph{(R) with high probability every balanced configuration with at most \(\delta n\) coordinates below \(b+\kappa\) lies within Hamming distance \(f(\delta,\kappa)n\) of a \(b\)-stable configuration of energy at least \(e(x)-o_{\delta\to0}(1)\)}, with \(o_{\delta\to0}(1)\) of order \(o(d^3)\). Single flips do not repair a field in \([0,b)\) (it becomes negative), and \cite{DGZ} also stop at \(\epsilon n\) violating vertices, so (R) is open. Hypothesis (S) avoids both requirements.
+
+\begin{remark}[A one-step replica prediction across the margins]\label{rem:onersb}
+A floating-point one-step replica-symmetry-breaking evaluation, with the replicated reduced exponent written analytically in the number \(m\) of replicas per cluster and the prescription \(M=\min_{\tau,m,q_1}E_m/(2\tau m)\), reproduces the one-step value \(0.771215\) of the unconstrained SK model and gives the following predicted maxima.
+
+{\centering\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+\(b\) & \(.28\) & \(.25\) & \(.20\) & \(.10\)\\
+predicted \(M\) & \(.722035\) & \(.735434\) & \(.74978\) & \(.76217\)\\
+\hline
+\end{tabular}\par}
+
+\noindent These lie between the proven bounds, and the predicted deficit divided by \(d^3\) increases towards \(A\) as \(b\uparrow\bx\) (\(4.94\) at \(b=.20\), \(8.50\) at \(b=.25\)). For \(b\le.05\) the evaluation is unreliable: the minimizer moves to large tilts and the values are not monotone in \(b\). Replicon stability and full replica symmetry breaking were not examined. Away from the crossing the proven spherical upper bound is weaker than the ground-state bound \(P_*\) for \(b\) below about \(.133\), so a mechanism other than the removal of the outlier also limits the maximum there; the one-step quantities show no feature at that point.
+\end{remark}
+
 
 \begin{proof}[Proof of Theorem~\ref{thm:gap-below}]
 Fix \(0\le b<\bx\). At energy \(E_\times\), the equation \(t+s(t)=2E_\times-b\) has a solution \(t>\tx\) because \(t+s(t)\) is strictly increasing and unbounded above. On \(t\ge\tx\), Section~\ref{sec:crossing} shows \(s''(t)>0\), so \(V(t)=1+s'(t)\) is strictly increasing. It follows that
