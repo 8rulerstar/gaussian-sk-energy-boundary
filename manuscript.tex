@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix, and for mixed \(p\)-spin couplings the zero-overlap curvature of a reduced pair exponent depends only on the \(2\)-spin component. Numerical inequalities are certified by interval arithmetic.
+In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. The criterion is a BBP transition of the reweighted matrix: for any local constraint on the fields, the zero-overlap curvature of the reduced pair exponent is a positive multiple of the outlier test, and without a constraint it reduces to the Sherrington--Kirkpatrick critical temperature. For mixed \(p\)-spin couplings the curvature depends only on the \(2\)-spin component, and near zero overlap the reduced pair exponent is the true one when that component is present. Numerical inequalities are certified by interval arithmetic.
 \end{abstract}
 
 \section{Model and results}
@@ -1073,6 +1073,77 @@ There is also a statement about starting the dynamics at a particular center. Re
 \paragraph{Further questions.}
 The exact upper energy below \(\bx\), apart from the full-cube case \(b=0\) where it is \(P_*\), and the typical counting exponent across the full energy range remain open in this analysis. For a fixed \(b<\bx\) on the strict-gap side, the limiting overlap of two uniform states in a fixed populated window remains unknown. Theorem~\ref{thm:variance-tilt} bounds its upper tail on the \(\sqrt D\) scale near the spectral curve, Example~\ref{thm:example} gives an explicit bound in one fixed window, and Corollary~\ref{cor:all-pairs} bounds every pair near the crossing. Determining whether the limiting overlap is zero throughout the strict-gap windows requires estimates at smaller fixed tolerances. A corresponding classification for discrete or sparse disorder would require a replacement for the Gaussian reweighted matrix law and the exact bridge calculation.
 
+\section{Local field constraints in general}\label{sec:general}
+
+The computations behind Proposition~\ref{prop:outlier} and Lemma~\ref{lem:curvature} use the stability condition only through the law of a single field. This section records the general statement for an arbitrary local constraint on the fields of the Gaussian quadratic form.
+
+\paragraph{Setting.} Let \(A\) be as in Section~1 and \(h_i(x)=x_i(Ax)_i\), so that \(e(x)=n^{-1}\sum_ih_i(x)/2\). Fix a Borel set \(\mathcal S\subset\R\) of positive Lebesgue measure and a tilt \(\lambda\in\R\), and count configurations with \(h_i(x)\in\mathcal S\) for every \(i\), on the balanced slice or on the full cube. For \(a\in\R\) let \(U\sim N(a,1)\) and
+\[
+\psi(a)=\log\E\bigl[e^{\lambda U}\ind_{\mathcal S}(U)\bigr],\qquad
+F(\lambda)=\log2+\max_a\{-a^2/2+\psi(a)\}.
+\]
+Assume the maximum is attained at a unique \(a_*\) with \(\psi''(a_*)<1\). Let \(\nu\) be the law of \(U\) under \(e^{\lambda U}\ind_{\mathcal S}(U)\) at \(a=a_*\), that is \(N(a_*+\lambda,1)\) restricted to \(\mathcal S\), and let \(m\) and \(V\) be its mean and variance. Then \(\psi'(a_*)=m-a_*\), \(\psi''(a_*)=V-1\), the first-order condition gives \(a_*=m/2\), and the hypothesis reads \(V<2\). It holds when \(\mathcal S\) is an interval, since a Gaussian restricted to a convex set has variance at most \(1\). The energy of the tilted configurations is \(F'(\lambda)/2=m/2\).
+
+For \(q\in(-1,1)\), \(\beta_\sigma=(1+\sigma q)/2\) and a tilt \(\tau\), put
+\[
+J_\tau(a,\rho)=\log\E\bigl[e^{\tau(U_1+U_2)}\ind_{\mathcal S}(U_1)\ind_{\mathcal S}(U_2)\bigr],
+\]
+for unit-variance normals of common mean \(a\) and correlation \(\rho\), and define the reduced pair profile and exponent
+\[
+S(q,\tau)=\log2+H(\beta_+)+\sum_{\sigma=\pm1}\max_a\{-a^2/2+\beta_\sigma J_\tau(a,\sigma q)\},\qquad
+\mathcal R(q,e)=\inf_\tau\{S(q,\tau)-4\tau e\}.
+\]
+For \(\mathcal S=[b,\infty)\) this is \eqref{eq:pair-rate}, and Theorem~\ref{thm:pair-rate} identifies it with the exponent of the expected number of stable pairs.
+
+\begin{proposition}[The planted matrix]\label{prop:general-planted}
+Reweight the matrix law by \(\sum_xe^{\lambda\sum_ih_i(x)}\ind\{h(x)\in\mathcal S^n\}\), normalized. After conjugation by \(\operatorname{diag}(x)\) for the reweighting configuration, the matrix is, up to an operator-norm error that exceeds any fixed tolerance with exponentially small probability, the bordered GOE
+\[
+\begin{pmatrix}\overline h&u^{\mathsf T}\\u&G\end{pmatrix},\qquad u=(h-\overline h\ind)/\sqrt n,
+\]
+in the basis starting with \(\ind/\sqrt n\), where \(G\) is an independent GOE and \(\overline h\to m\), \(\|u\|_2^2\to V\). Its top eigenvalue tends to \(2\) if \(m+V\le2\) and to \(\theta+\theta^{-1}\) if \(m+V>2\), where \(\theta+(1-V)/\theta=m\) and \(\theta>1\); the bottom eigenvalue is minus the top eigenvalue of the same construction with \(m\) replaced by \(-m\). In particular the reweighted matrix has an outlier if and only if \(|m|+V>2\).
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:outlier} uses the constraint only through the concentration of the empirical mean and variance of the fields under the reweighted law. Given the common shift, the reweighted fields are independent with law \(N(a+\lambda,1)\) restricted to \(\mathcal S\), and the common shift concentrates at \(a_*\) by the uniqueness of the maximizer; hence \(\overline h\to m\) and \(\|u\|^2\to V\) with exponential bounds. The rest of that proof applies verbatim.
+\end{proof}
+
+\begin{theorem}[Zero-overlap curvature is the BBP test]\label{thm:general-curvature}
+Under the assumptions above, \(S\) is real analytic near \((0,\lambda)\), \(S(0,\tau)=2F(\tau)\), \(\partial_qS(0,\tau)=0\) for every \(\tau\), and with \(e=m/2\)
+\[
+\partial_q^2\mathcal R(0,e)=\partial_q^2S(0,\lambda)
+=-1+(1-V)^2+\frac{m^2V}{2-V}
+=\frac{V\bigl(m^2-(2-V)^2\bigr)}{2-V}.
+\]
+Hence the curvature is positive if and only if \(|m|+V>2\), that is, if and only if the reweighted matrix of Proposition~\ref{prop:general-planted} has an outlier. When \(m^2\ge4(1-V)\), with \(\theta\) the larger root of \(\theta^2-|m|\theta+1-V=0\),
+\[
+\partial_q^2\mathcal R(0,e)=\frac{V(\theta^2-1)\bigl(\theta^2-(1-V)^2\bigr)}{(2-V)\theta^2},
+\]
+and the second factor is positive when \(V<1\), or when \(V=1\) and \(m\ne0\).
+\end{theorem}
+
+\begin{proof}
+Let \(\Psi(a)=e^{\psi(a)}\) and \(g(u)=e^{\lambda u}\ind_{\mathcal S}(u)\). Gaussian translation gives \(\E[g(U)\mathrm{He}_k(U-a)]=\Psi^{(k)}(a)\), and the Mehler expansion of the bivariate normal density gives, at the tilt \(\tau=\lambda\),
+\[
+J_\lambda(a,\rho)=\log\sum_{k\ge0}\frac{\rho^k}{k!}\Psi^{(k)}(a)^2
+=2\psi+\rho\,d^2+\frac{\rho^2}2\bigl((V_a+d^2-1)^2-d^4\bigr)+O(\rho^3),
+\]
+where \(d=\psi'(a)\) and \(V_a=\psi''(a)+1\) are the mean of \(U-a\) and the variance of \(U\) under the tilted law at shift \(a\). The series converges for \(|\rho|<1\), and all derivatives are finite by the Gaussian tails, so \(J\) is real analytic there. In block \(\sigma\) let \(f(a,q)=-a^2/2+\beta_\sigma J_\lambda(a,\sigma q)\). At \(q=0\), \(f_a=-a+\psi'(a)\), so \(a_*=d=m/2\) and \(f_{aa}=-1+\psi''(a_*)=V-2<0\). Differentiating, at \((a_*,0)\),
+\[
+f_{qq}=J_\rho+\tfrac12J_{\rho\rho}=d^2+\tfrac12\bigl((V-1)^2+2d^2(V-1)\bigr),\qquad
+f_{aq}=\tfrac\sigma2\bigl(J_a+J_{a\rho}\bigr)=\sigma dV,
+\]
+using \(J_a=2d\) and \(J_{a\rho}=2d\psi''=2d(V-1)\). The implicit function theorem continues the nondegenerate maximizer analytically, and the second derivative of the block maximum is \(f_{qq}-f_{aq}^2/f_{aa}\). Summing the two blocks and adding \(\partial_q^2H(\beta_+)|_{q=0}=-1\),
+\[
+\partial_q^2S(0,\lambda)=-1+2d^2+(V-1)^2+2d^2(V-1)+\frac{2d^2V^2}{2-V}
+=-1+(1-V)^2+\frac{4d^2V}{2-V},
+\]
+which is the stated formula since \(4d^2=m^2\). The first-order terms in \(q\) are odd in \(\sigma\), so \(\partial_qS(0,\tau)=0\) for every \(\tau\); then \(\partial_\tau\partial_qS(0,\tau)=0\), and \(\partial_q^2\mathcal R(0,e)=\partial_q^2S(0,\lambda)\) at the optimal tilt \(\lambda\), which satisfies \(\partial_\tau S(0,\lambda)=2F'(\lambda)=4e\). Since \(V<2\), the sign of \(V(m^2-(2-V)^2)/(2-V)\) is that of \(|m|-(2-V)\). For the \(\theta\) form, \(|m|+V-2=(\theta-1)(\theta-1+V)/\theta\) and \(|m|+2-V=(\theta+1)(\theta+1-V)/\theta\), whose product is \((\theta^2-1)(\theta^2-(1-V)^2)/\theta^2\); for \(V\le1\) the two roots are nonnegative with product \(1-V\), so \(\theta^2\ge1-V\ge(1-V)^2\).
+\end{proof}
+
+\begin{remark}[Special cases and status]\label{rem:general-status}
+(i) For \(\mathcal S=[b,\infty)\) the theorem is Lemma~\ref{lem:curvature} with \(\mu=m\). (ii) Without a constraint, \(\mathcal S=\R\), the tilted field law is \(N(2\lambda,1)\), so \(V=1\), \(m=2\lambda\) and the curvature is \(4\lambda^2-1\): the reduced pair exponent loses its zero-overlap maximum at \(2\lambda=1\), the inverse temperature at which the Sherrington--Kirkpatrick free energy leaves its annealed value \cite{ALR}, and the reweighted matrix is the spiked Wigner matrix with spike \(\theta=m\), whose spectral threshold is \(\theta=1\) \cite[Theorem~3.3]{PWBM}. (iii) Theorem~\ref{thm:general-curvature} is a statement about the reduced exponent. For \(\mathcal S=[b,\infty)\) it is the true pair exponent by Theorem~\ref{thm:pair-rate}. For other intervals the proof of Lemma~\ref{lem:pair} uses log-concavity of the row factors and is expected to carry over, but we have not checked it; for nonconvex \(\mathcal S\) the identification is open. (iv) For mixed \(p\)-spin couplings only the \(2\)-spin component is a matrix, and Proposition~\ref{prop:pspin-curv} shows that only it enters the zero-overlap curvature.
+\end{remark}
+
 \section{Mixed \texorpdfstring{$p$}{p}-spin couplings}\label{sec:pspin}
 
 Let \(\xi(q)=\sum_{p\ge2}\gamma_pq^p\) with \(\gamma_p\ge0\), \(\sum_p\gamma_p(1+\epsilon)^p<\infty\) for some \(\epsilon>0\), and \(\xi''(1)>0\). Let \(H_n\) be the centered Gaussian process on \(\{-1,1\}^n\) with \(\E H_n(x)H_n(y)=n\,\xi(x^{\mathsf T}y/n)\), realized as a sum of independent pure \(p\)-spin Hamiltonians, so that \(H_n\) is affine in each coordinate. Put \(e(x)=H_n(x)/n\) and
@@ -1151,8 +1222,99 @@ At \(q=0\) the two blocks coincide, \(z=0\) by symmetry, and the \(w\)-problem i
 with \(\rho=\xi'(q)/v\). The terms linear in \(\eta\) cancel by the first-order condition at \(q=0\), so \(\eta=O(q^2)\). Eliminating \(z\) gives \(\mathcal C\). For \(\gamma_2=0\) every term except \(-\tfrac12\) vanishes. The reduction for \(\xi=q^2/2\) is a polynomial identity in \((s,t,\lambda)\) with \(r=s(t+s)\), checked symbolically.
 \end{proof}
 
+\subsection{The pair exponent for mixed couplings}\label{sec:pspin-pairs}
+
+Throughout, \(\xi\) is as in Section~\ref{sec:pspin} and is not the pure \(2\)-spin covariance, so \(v=\xi'(1)>2\gamma_2\). The pure \(2\)-spin case is Lemma~\ref{lem:pair}.
+
+\paragraph{Exact common-mode structure.}
+Fix \(q\in(-1,1)\), an overlap-\(q\) balanced pair \((x,y)\) and \(\varepsilon_i=x_iy_i\). Index the \(2n\) fields by type \((c,\sigma)\), with \(c\in\{x,y\}\) and \(\sigma=\varepsilon_i\). By the proof of Lemma~\ref{lem:pspin-cov}, for \(i\ne j\) the covariance of two fields, and the covariance of a field with \(H_n(x)\) or \(H_n(y)\), depend only on the types. Hence, exactly for every \(n\),
+\begin{equation}\label{eq:pspin-exact-split}
+\operatorname{Cov}\bigl(h(x),h(y)\bigr)=D_n+\tfrac1n\,U C_n U^{\mathsf T},
+\end{equation}
+where \(U\in\{0,1\}^{2n\times4}\) is the type indicator, \(C_n\) is a symmetric \(4\times4\) matrix, and \(D_n\) is block diagonal with one \(2\times2\) block per coordinate depending only on \(\sigma\). As \(n\to\infty\), \(C_n\to\widetilde C\) of Section~\ref{sec:pspin}, with eigenvalues \(2A,2A,2\xi''(q),-2\xi''(q)\) on \(v_1,v_2,v_3,v_4\), and \(D_n\to\bar D\) with blocks \(\bar D_\sigma\) of variance \(v\) and correlation \(\sigma\xi'(q)/v\), which are positive definite since \(|\xi'(q)|<v\). Put \(B=\operatorname{diag}(\beta_\sigma\bar D_\sigma^{-1})\) in the type coordinates, so that \(U^{\mathsf T}D_n^{-1}U/n\to B\).
+
+Let \(N(q)\) be the eigenvector of \(\widetilde C\) with eigenvalue \(-2|\xi''(q)|\) (that is \(v_4\) if \(\xi''(q)>0\) and \(v_3\) if \(\xi''(q)<0\)), normalized to \(|N|=1\), and let \(P(q)\) be the span of the other three. Define
+\[
+\kappa_\xi(q)=\frac1{2|\xi''(q)|}-N^{\mathsf T}BN,
+\qquad
+N^{\mathsf T}BN=\frac14\Bigl(\frac{1+q}{v\mp\xi'(q)}+\frac{1-q}{v\pm\xi'(q)}\Bigr),
+\]
+with the upper signs for \(N=v_4\), and \(\kappa_\xi(q)=+\infty\) when \(\xi''(q)=0\). At \(q=0\), \(\kappa_\xi(0)=\frac1{4\gamma_2}-\frac1{2v}>0\) because \(v>2\gamma_2\) (and \(\kappa_\xi(0)=+\infty\) if \(\gamma_2=0\)). Assume \(\gamma_2>0\) and \(\xi\ne\gamma_2q^2\). Let \(\mathcal Q_\xi\) be the connected component of \(\{q\in(-1,1):\kappa_\xi(q)>0,\ \xi''(q)\ne0\}\) containing \(0\). It is an open interval. At points with \(\xi''(q)=0\) the matrix \(\widetilde C\) loses rank, the direction \(N\) changes and the convergence \(\mathcal G_n\to\mathcal G\) with derivatives is not available, so such points are excluded; in particular the case \(\gamma_2=0\) is not covered.
+
+\paragraph{The saddle function.}
+For tilts \(\tau=(\tau_1,\tau_2)\) on \(H_n(x)\) and \(H_n(y)\) and \(s\in\R^4\) put
+\[
+\mathcal G_{q,\tau}(s)=-\tfrac12s^{\mathsf T}\widetilde C^{-1}s+\sum_{\sigma=\pm1}\beta_\sigma\log\Phi_2\bigl(y_{x\sigma},y_{y\sigma};\sigma\xi'(q)/v\bigr),
+\]
+\[
+y_{x\sigma}=\frac{2\tau_1v+2\tau_2\sigma\xi'(q)+s_{x\sigma}-b}{\sqrt v},\qquad
+y_{y\sigma}=\frac{2\tau_2v+2\tau_1\sigma\xi'(q)+s_{y\sigma}-b}{\sqrt v},
+\]
+Write \(s=s_++uN\) with \(s_+\in P(q)\).
+
+\begin{lemma}[Concave-convex structure]\label{lem:pspin-saddle}
+Let \(q\in\mathcal Q_\xi\). For every \(\tau\), \(\mathcal G_{q,\tau}\) is strictly concave in \(s_+\) for fixed \(u\) and strictly convex in \(u\) for fixed \(s_+\), with \(\partial_u^2\mathcal G\ge \kappa_\xi(q)\). It has a unique saddle point \(s^*(q,\tau)\), and the saddle value \(\mathcal G^*_q(\tau)\) is real analytic in \((q,\tau)\) on \(\mathcal Q_\xi\times\R^2\).
+\end{lemma}
+
+\begin{proof}
+The quadratic part is strictly concave on \(P(q)\), where the eigenvalues of \(\widetilde C\) are positive, and the logarithmic part is concave by Pr\'ekopa's theorem, since each \(\Phi_2\) term is a Gaussian probability of a translated orthant. Along the unit vector \(N\) the quadratic part is \(u^2/(4|\xi''(q)|)\), contributing \(1/(2|\xi''(q)|)\) to the second derivative. The logarithm of a Gaussian convolution \(f*\varphi_{\bar D}\) of a nonnegative \(f\) has Hessian at least \(-\bar D^{-1}\), so the logarithmic part contributes at least \(-\sum_\sigma\beta_\sigma N_\sigma^{\mathsf T}\bar D_\sigma^{-1}N_\sigma=-N^{\mathsf T}BN\). Hence \(\partial_u^2\mathcal G\ge\kappa_\xi(q)>0\). The quadratic part tends to \(-\infty\) on \(P(q)\) and the second derivative bound makes \(u\mapsto\mathcal G\) coercive, so a saddle point exists, and strict concavity-convexity gives uniqueness. At the saddle the Hessian has a negative definite \(s_+\)-block and a positive \(u\)-entry, so it is invertible, and the implicit function theorem gives analyticity.
+\end{proof}
+
+\begin{lemma}[Imaginary-shift representation]\label{lem:pspin-imag}
+Let \(q\in\mathcal Q_\xi\) and \(n\) large. Write \(C_n=C_{n,+}-C_{n,-}\) with \(C_{n,\pm}\) positive semidefinite on complementary eigenspaces, the negative one spanned by \(N_n\to N\). Let \(W_\pm\) be independent with \(W_\pm\sim N(0,C_{n,\pm})\), independent of \(g_D\sim N(0,D_n)\). Then \(\operatorname{Cov}(h(x),h(y))\) is positive definite, and for every bounded measurable \(f\) on \(\R^{2n}\),
+\[
+\E f\bigl(h(x),h(y)\bigr)=\E\bigl[(P_Df)\bigl(U(W_+-iW_-)/\sqrt n\bigr)\bigr],\qquad (P_Df)(m)=\E f(g_D+m),
+\]
+where \(P_Df\) is extended to complex \(m\) by analytic continuation.
+\end{lemma}
+
+\begin{proof}
+\(P_Df(m)=\int f(z)\varphi_{D_n}(z-m)\,dz\) is entire in \(m\) and \(|P_Df(m+iy)|\le\|f\|_\infty e^{\frac12y^{\mathsf T}D_n^{-1}y}\), because \(|\varphi_D(z+iy)|=\varphi_D(z)e^{\frac12y^{\mathsf T}D^{-1}y}\). With \(y=UW_-/\sqrt n\), \(y^{\mathsf T}D_n^{-1}y=W_-^{\mathsf T}(U^{\mathsf T}D_n^{-1}U/n)W_-\), and \(\E\exp\{\frac12W_-^{\mathsf T}(U^{\mathsf T}D_n^{-1}U/n)W_-\}<\infty\) because \(1/(2|\xi''|)>N^{\mathsf T}BN\) persists for large \(n\) after the \(O(n^{-1})\) changes of \(C_n,D_n\). So the kernel \(K(z)=\E\varphi_{D_n}(z-U(W_+-iW_-)/\sqrt n)\) is integrable and Fubini applies. Its Fourier transform at \(k\) is \(\E e^{ik^{\mathsf T}UW_+/\sqrt n+k^{\mathsf T}UW_-/\sqrt n}e^{-\frac12k^{\mathsf T}D_nk}=e^{-\frac12k^{\mathsf T}\Sigma_nk}\) with \(\Sigma_n\) the right side of \eqref{eq:pspin-exact-split}. An integrable kernel has a Fourier transform vanishing at infinity, so \(\Sigma_n\) is positive definite and \(K\) is the density of \(N(0,\Sigma_n)\).
+\end{proof}
+
+\begin{theorem}[Pair exponent for mixed couplings]\label{thm:pspin-pairs}
+Let \(\xi\) be as above, \(q\in\mathcal Q_\xi\), and \(q_n\to q\) attainable. Then for every \(\tau\in\R^2\),
+\[
+\Lambda_q(\tau):=\lim_{n\to\infty}\frac1n\log\!\!\sum_{\substack{x,y\ \mathrm{balanced}\\x^{\mathsf T}y=nq_n}}\!\!\E\bigl[e^{2\tau_1H_n(x)+2\tau_2H_n(y)}\ind_{\{x,y\ b\text{-stable}\}}\bigr]
+=\log2+H(\beta_+)+2(\tau_1^2+\tau_2^2)\xi(1)+4\tau_1\tau_2\xi(q)+\mathcal G^*_q(\tau),
+\]
+and \(\Lambda_q\) is real analytic. At \(\tau_1=\tau_2=\tau\) the saddle lies in the span of \(v_1+v_2\) and \(v_3\), and \(\Lambda_q(\tau,\tau)=\Lambda^{\rm red}_q(\tau)\). Consequently, for every bounded interval \(I\) such that for each \(u\in\overline I\) the infimum in \(\mathcal R^{\rm red}_\xi(q,u)=\inf_\tau\{\Lambda_q(\tau,\tau)-4\tau u\}\) is attained,
+\[
+\lim_{n\to\infty}\frac1n\log\E Y_{n,b}(q_n,I)=\max_{u\in\overline I}\mathcal R^{\rm red}_\xi(q,u).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Tilt.} The vector \((h(x),h(y),H_n(x),H_n(y))\) is Gaussian, so reweighting by \(e^{2\tau_1H_n(x)+2\tau_2H_n(y)}\) multiplies the mass by \(\exp\{2n(\tau_1^2+\tau_2^2)\xi(1)+4n\tau_1\tau_2\xi(q)\}\) and shifts each field by its covariance with \(2\tau_1H_n(x)+2\tau_2H_n(y)\), which depends only on its type and equals \(2\tau_1v+2\tau_2\sigma\xi'(q)\) for \(x\)-fields and \(2\tau_2v+2\tau_1\sigma\xi'(q)\) for \(y\)-fields up to \(O(n^{-1})\). The stability event is then a translated orthant, and Lemma~\ref{lem:pspin-imag} with \(f\) its indicator gives
+\[
+\Pp(\cdot)=\E\prod_\sigma p_{\sigma,n}\bigl(m_\sigma+(W_+-iW_-)_\sigma/\sqrt n\bigr)^{n\beta_\sigma},
+\]
+where \(p_{\sigma,n}(m)\) is the probability that one coordinate pair of block \(\sigma\) under \(N(0,D_{n,\sigma})\) clears its translated cutoff, continued analytically, and \(m_\sigma\) collects the tilt shifts. Substituting \(W_\pm=\sqrt n\,s_\pm\) gives an integral \(\int e^{nf_n(s_+,s_-)}\,ds\) over \(\R^3\times\R\) with the normalizing constants of \(W_\pm\), where
+\(f_n=-\frac12s_+^{\mathsf T}C_{n,+}^{-1}s_+-\frac12s_-^2/c_{n,-}+\sum_\sigma\beta_\sigma\log p_{\sigma,n}(m_\sigma+s_+-is_-N_n)\) and \(c_{n,-}\) is the negative eigenvalue magnitude.
+
+\emph{Contour shift.} The integrand is entire in \(s_-\), and the bound of Lemma~\ref{lem:pspin-imag} with the Gaussian factor gives decay uniformly on horizontal strips, so the \(s_-\)-contour can be moved to \(\R+iu^*_n\). On the new contour, with \(s_-=y+iu^*_n\),
+\[
+\operatorname{Re}f_n(s_+,y+iu^*_n)\le\mathcal G_n(s_++u^*_nN_n)-\tfrac12\bigl(c_{n,-}^{-1}-N_n^{\mathsf T}B_nN_n\bigr)y^2,
+\]
+where \(\mathcal G_n\) is the finite-\(n\) analogue of \(\mathcal G_{q,\tau}\), \(B_n=U^{\mathsf T}D_n^{-1}U/n\), and equality holds at \(y=0\). The bracket tends to \(\kappa_\xi(q)>0\), since \(c_{n,-}\to2|\xi''(q)|\). Choose \((s^*_{n,+},u^*_n)\) the saddle point of \(\mathcal G_n\), which exists and is unique for large \(n\) by Lemma~\ref{lem:pspin-saddle} applied to \(\mathcal G_n\) (its hypotheses are open). Strict concavity in \(s_+\) and the bracket being bounded below by a positive constant show that \(\operatorname{Re}f_n\) has a unique, nondegenerate global maximum on the contour at \((s^*_{n,+},0)\), with quadratic decay. At that point \(f_n\) is critical in all real directions of the contour, since \(\partial_yf_n=-i\,\partial_u\mathcal G_n=0\). The Hessian of \(f_n\) there has negative definite real part. Laplace's method for analytic integrands therefore gives
+\[
+\int e^{nf_n}\,ds=e^{n\mathcal G_n^*}\bigl(\tfrac{2\pi}n\bigr)^{d/2}\det(-\nabla^2f_n)^{-1/2}(1+o(1)),
+\]
+with \(d\in\{2,4\}\) the dimension and a nonzero leading coefficient. The normalizing constants of \(W_\pm\) and the Stirling count \(\binom n{n/2}\binom{n/2}{\beta_+n/2}^2\) are \(e^{n(\log2+H(\beta_+))+O(\log n)}\). Since \(\mathcal G_n\to\mathcal G_{q,\tau}\) with derivatives, locally uniformly, and the saddle is nondegenerate, \(\mathcal G_n^*\to\mathcal G^*_q(\tau)\). This proves the formula for \(\Lambda_q\), and analyticity follows from Lemma~\ref{lem:pspin-saddle}.
+
+\emph{Reduction.} At \(\tau_1=\tau_2\) the exchange of \(x\) and \(y\) maps \(\mathcal G_{q,\tau}\) to itself and acts on \(\R^4\) by fixing \(v_1+v_2,v_3\) and negating \(v_1-v_2,v_4\). The unique saddle is therefore fixed, so it lies in the span of \(v_1+v_2\) and \(v_3\). On \(s=w(1,1,1,1)+z(1,-1,1,-1)\) the function \(\mathcal G_{q,(\tau,\tau)}\) is \(\mathcal J_q(w,z;\tau)\) of \eqref{eq:pspin-reduced}, and the saddle value is its critical value: a maximum in \(w\), and in \(z\) a maximum if \(\xi''(q)>0\) and a minimum if \(\xi''(q)<0\). On the connected interval \(\mathcal Q_\xi\) the saddle depends continuously on \(q\), so it is the continuation of the \(q=0\) critical point used to define \(\Lambda^{\rm red}_q\).
+
+\emph{Energies.} For the upper bound, both energies in \(I\) imply that \(M=(e(x)+e(y))/2\) lies in \(\overline I\). At each \(u\in\overline I\) the exponential Chebyshev bound with the tilt \((\tau,\tau)\) bounds the pairs with \(M\) near \(u\) by \(\exp\{n[\Lambda_q(\tau,\tau)-4\tau u+o(1)]\}\), and a finite cover of \(\overline I\) gives \(\max_{u\in\overline I}\mathcal R^{\rm red}_\xi(q,u)\). For the lower bound take \(u\) in the interior of \(I\) and the optimal \(\tau^*\). Since \(\Lambda_q\) is differentiable at \((\tau^*,\tau^*)\) with gradient \((2u,2u)\) (symmetry and optimality), Chernoff bounds for each of \(e(x)\) and \(e(y)\) separately, under the measure tilted by \((\tau^*,\tau^*)\), show that both energies lie within any \(\epsilon>0\) of \(u\) with probability \(1-e^{-\Omega(n)}\). Undoing the tilt costs \(4\tau^*u\) up to \(4|\tau^*|\epsilon\), and continuity of \(\mathcal R^{\rm red}_\xi\) in \(u\) finishes the proof.
+\end{proof}
+
+\begin{remark}[The overlap range]\label{rem:pspin-range}
+In floating point with \(v=1\), the set \(\{\kappa_\xi>0\}\) contains \([-.99,.36]\) for \(\xi=q^2/4+q^3/6\), \([-.46,.46]\) for \(q^2/4+q^4/8\) and \([-.53,.43]\) for \(.05q^2+.3q^3\); \(\mathcal Q_\xi\) is the part of it around \(0\) before the first zero of \(\xi''\), which for \(q^2/4+q^3/6\) is at \(q=-.5\) and for \(.05q^2+.3q^3\) at \(q\approx-.056\). For the pure \(2\)-spin covariance \(\kappa_\xi(0)=0\) and the set is empty, consistently with the exact linear relation \(\sum_{\varepsilon_i=1}(h_i(x)-h_i(y))=\sum_{\varepsilon_i=-1}(h_i(x)-h_i(y))\) among its fields; Lemma~\ref{lem:pair} covers that case. Outside \(\mathcal Q_\xi\) the bound \(|p(m+iy)|\le e^{\frac12y^{\mathsf T}D^{-1}y}p(m)\) is too crude for the argument, and the pair exponent is not identified there. A floating-point solution of the four-dimensional saddle agrees with the critical value of \eqref{eq:pspin-reduced} to \(10^{-15}\) at four points, with odd coordinates below \(2\cdot10^{-8}\).
+\end{remark}
+
+With Theorem~\ref{thm:pspin-pairs}, Proposition~\ref{prop:pspin-curv} is a statement about the true pair exponent for every \(\xi\) with \(\gamma_2>0\) other than the pure \(2\)-spin one; for \(\gamma_2=0\), including pure \(p\)-spin models with \(p\ge3\), it remains a statement about the reduced exponent, and the first sentence of Remark~\ref{rem:pspin-status} can be restricted to overlaps outside \(\mathcal Q_\xi\).
+
 \begin{remark}[Status and consequences]\label{rem:pspin-status}
-Proposition~\ref{prop:pspin-curv} is a statement about the reduced exponent. We do not prove that \(\mathcal R^{\rm red}_\xi\) is the exponent of the expected number of stable pairs for general \(\xi\): this would need an analogue of Lemma~\ref{lem:pair} handling the indefinite common modes, uniformly in \(q\). Granting that identification near zero overlap, the proposition says that a local loss of the zero-overlap maximum, the mechanism behind \(\bx\), can come only from the \(2\)-spin component. For pure \(p\)-spin models with \(p\ge3\) zero overlap would be a strict local maximum at every energy, and any transition would have to come from overlaps away from zero. For \(\xi=q^2/2\) the sign of \(\mathcal C\) at the upper edge is the spectral criterion of Proposition~\ref{prop:outlier}; for mixtures we have no analogue of that proposition, so a positive curvature would show only that the second moment fails at the edge.
+For \(\gamma_2>0\), Theorem~\ref{thm:pspin-pairs} identifies \(\mathcal R^{\rm red}_\xi\) with the exponent of the expected number of stable pairs on the overlap interval \(\mathcal Q_\xi\), so Proposition~\ref{prop:pspin-curv} is then a statement about the true pair exponent. For \(\gamma_2=0\), and outside \(\mathcal Q_\xi\), the identification is not proved. Granting it near zero overlap when \(\gamma_2=0\), the proposition says that a local loss of the zero-overlap maximum, the mechanism behind \(\bx\), can come only from the \(2\)-spin component. For pure \(p\)-spin models with \(p\ge3\) zero overlap would be a strict local maximum at every energy, and any transition would have to come from overlaps away from zero. For \(\xi=q^2/2\) the sign of \(\mathcal C\) at the upper edge is the spectral criterion of Proposition~\ref{prop:outlier}; for mixtures we have no analogue of that proposition, so a positive curvature would show only that the second moment fails at the edge.
 \end{remark}
 
 \paragraph{Floating-point evaluations.} With \(v=1\), the sign of \(2\mathcal C\) at the upper annealed edge of margin \(b\) changes once in a \(41\)-point scan of \(b\) in each of the following cases; these values are not certified, and uniqueness of the sign change is not shown.
@@ -1352,6 +1514,9 @@ A. Crisanti and T. Rizzo.
 \newblock Analysis of the \(\infty\)-replica symmetry breaking solution of the Sherrington--Kirkpatrick model.
 \newblock \emph{Physical Review E}, 65, 046137, 2002.
 \newblock \href{https://doi.org/10.1103/PhysRevE.65.046137}{doi:10.1103/PhysRevE.65.046137}.
+
+\bibitem{ALR}
+M.~Aizenman, J.~L.~Lebowitz and D.~Ruelle, Some rigorous results on the Sherrington--Kirkpatrick spin glass model, Comm. Math. Phys. 112 (1987), 3--20.
 
 \bibitem{DGZ}
 Y. Dandi, D. Gamarnik, and L. Zdeborov\'a.
