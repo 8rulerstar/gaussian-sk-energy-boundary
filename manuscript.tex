@@ -19,6 +19,7 @@
 \newcommand{\anns}{E_{\mathrm{ann}}}
 \newcommand{\spec}{E_{\mathrm{sp}}}
 \newcommand{\bx}{b_{\times}}
+\newcommand{\elow}{E_{\mathrm{low}}}
 \newcommand{\tx}{t_{\times}}
 \newcommand{\scm}{m_{\mathrm{sc}}}
 \newcommand{\Ccal}{\mathcal C}
@@ -42,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-In the Gaussian Sherrington--Kirkpatrick model, we restrict candidates to balanced spin configurations and test stability against every single-spin flip in the full hypercube. At a positive energy saddle \(e\), a single scalar \(2e+V_b(e)-2\), with \(V_b(e)\) the tilted field variance, determines whether the tilted matrix has an upper spectral outlier. We obtain the exact exponential rate of the expected number of stable pairs at a prescribed overlap and common energy. Its curvature at zero overlap has the sign of this scalar. For fixed \(0\le b<h_*\), the maximum stable energy converges to the first-moment upper energy precisely for \(b\ge\bx\simeq0.28609368628\), where \(h_*\) is the existence threshold. On the annealed edge just below \(\bx\), the two maximizing overlaps have magnitude asymptotic to a positive constant times \(\sqrt{\bx-b}\). For \(\bx\le b<h_*\) we obtain the typical exponential count just below the upper energy and show that two uniform states in each such window have overlap tending to zero. Below \(\bx\), some windows contain exponentially many states with typical count exponent strictly below the first moment. For each margin below the crossing, the spectral curve locates the transition locally in energy. A cap on the empirical squared deviations of the fields gives a subpopulation with an exact typical count exponent and vanishing overlap. A spherical integral and the field tilt bound the deficit of the maximum energy between cubic and quadratic powers of the distance to the crossing. As \(b\to\bx\) with system size, the highest \(\exp(o(n))\) spin-reversal classes have pairwise overlaps tending uniformly to zero. The count also yields exponentially many slow modes of low-temperature single-spin Glauber dynamics.
+In the Gaussian Sherrington--Kirkpatrick model, consider balanced spin configurations in which every single-spin flip in the full hypercube lowers the energy by at least \(2b/n\). Let \(h_*\simeq0.3513\) be the threshold for their existence. We prove that the maximum energy of such configurations converges to its first-moment value exactly when \(b\ge\bx\simeq0.28609368628\), and stays a positive distance below it for \(0\le b<\bx\). The threshold is characterized by one scalar at the annealed edge, \(2e+V_b(e)-2\), which decides both an outlier of a tilted random matrix and the curvature at zero overlap of the exact pair-count rate. For \(b\ge\bx\), zero overlap is the unique maximizer of the exact pair rate at every energy of the band, so in a consistent normalization \(\bx\) is the correlation threshold that Dandi, Gamarnik, and Zdeborov\'a estimated numerically near \(0.2860\). We also obtain typical counts and overlap bounds near the edge, bounds between \(d^3\) and \(d^2\) on the energy deficit at distance \(d\) below \(\bx\), and exponentially many slow modes of low-temperature Glauber dynamics. Numerical inequalities are certified by interval arithmetic.
 \end{abstract}
 
 \section{Model and results}
@@ -118,7 +119,7 @@ With \(X=X_{n,b}(I)\), the count satisfies
 The same bounds hold for the limit inferior and limit superior of the mean, respectively. The subpopulation satisfying \(n^{-1}\sum_i(h_i-1.372)^2\le.628\) has limiting count exponent \(.10780257219\ldots\), and two uniform states from it have overlap tending to zero. With high probability, at most an exponentially small fraction of all ordered pairs in the full population have absolute overlap at least \(.337\).
 \end{example}
 
-The exact typical rate and the limiting overlap distribution of the full population in this window remain open. Corollary~\ref{cor:full-cube} gives the corresponding conclusions for even \(n\) when all spin configurations are allowed.
+The exact typical rate and the limiting overlap distribution of the full population in this window remain open. Corollary~\ref{cor:full-cube} gives the corresponding conclusions for even \(n\) when all spin configurations are allowed. For \(b\ge\bx\), Section~\ref{sec:band} extends the counting statements from a neighborhood of the upper energy to every interior window of the energy band (Theorem~\ref{thm:band} and Corollary~\ref{cor:band-counts}).
 
 \begin{figure}[!b]
 \centering
@@ -137,7 +138,7 @@ h_{\rm cor}
 \end{aligned}\\
 2\anns(\bx)+V_{\bx}(\anns(\bx))=2.
 \end{gather*}
-Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). Proposition~\ref{prop:dgz} compares the two variational formulas directly. Using the coefficients in their Eqs.~(2.1), (2.4) and (2.5)--(2.7) as printed in version 2, the supremum in Eq.~(2.13) equals \(h^\star\). Their Section~4.1 uses a different one-point formula. The relation of their numerical search to the Gaussian edge and the maximizing overlaps throughout the Gaussian energy band remain open.
+Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). Proposition~\ref{prop:dgz} compares the two variational formulas directly. Using the coefficients in their Eqs.~(2.1), (2.4) and (2.5)--(2.7) as printed in version 2, the supremum in Eq.~(2.13) equals \(h^\star\). Their Section~4.1 uses a different one-point formula, and their numerical values agree with \(\bx\) in that normalization (end of Section~\ref{sec:dgz}). Theorem~\ref{thm:band} locates the maximizing overlap throughout the Gaussian energy band, and Corollary~\ref{cor:hcor} identifies their threshold with \(\bx\).
 
 For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} determine the largest minimum vertex friendliness over all equipartitions. In the notation of their preprint, Theorem~1.3 assumes their numerical Assumption~1.5 and places the threshold at \((\gamma_{\rm crit}/\sqrt2+o(1))\sqrt n\) with high probability. Their defining equation gives \(w(\sqrt2\gamma_{\rm crit})=0\) after the substitution \(z=-\sqrt2\alpha\), so \(\sqrt2\gamma_{\rm crit}=h_*\). They also deduce the existence of balanced gapped states for SK with symmetric \(\pm1\) couplings. Indeed, for even \(n\) and a balanced signing, assigning \(+1\) to an edge and \(-1\) to a nonedge gives signed row sum \(2d_i+1\), where \(d_i\) is vertex \(i\)'s number of neighbors in its own part minus its number in the other part.
 
@@ -479,7 +480,7 @@ The certificate encloses \(.35<h^\star<.352\) and brackets the root of \(e=R(e-h
 Proposition~\ref{prop:endpoint} now gives \(\lim_{q\uparrow1}\mathcal R_b(q,e)>2\Sig(e)=\mathcal R_b(0,e)\). Thus some \(q\in(0,1)\) has strictly larger rate than zero overlap for every \(h\) in this range. Since Eq.~(2.13) restricts \(h<h^\star\), its supremum is \(h^\star\).
 \end{proof}
 
-The shift by \(\log 2\) is independent of overlap. At \(q=0\) the leading constant in their Eq.~(2.6) is \(3\log 2\), whereas Eq.~(C.29) displays \(2\log 2\). Their Eq.~(4.1) also uses a different quadratic coefficient from Eq.~(2.1). Proposition~\ref{prop:dgz} concerns the specified printed equations. Relating the numerical search in their Section~4.1 to our Gaussian edge requires identifying the normalization used in that search.
+The shift by \(\log 2\) is independent of overlap. At \(q=0\) the leading constant in their Eq.~(2.6) is \(3\log 2\), whereas Eq.~(C.29) displays \(2\log 2\). Their Eq.~(4.1) also uses a different quadratic coefficient from Eq.~(2.1). Proposition~\ref{prop:dgz} concerns the specified printed equations. Their numerical values agree instead with the normalization of their Eqs.~(2.4) and (4.1). A floating-point evaluation of our definitions gives \(h_*=0.35131831\), \(\anns(0)=0.790668\), \(\spec(0)=0.672133\) and \(\bx=0.28609369\), against their \(h^\star\approx0.3513\), \(E_{\min}(0)\approx-0.7907\), \(E_{\rm cor}(0)\approx-0.6721\) and \(h_{\rm cor}\approx0.2860\). The printed Eq.~(2.6) agrees with this normalization after \(2h\) is replaced by \(\sqrt2\,h\) in both cutoffs and \(3\log2\) by the \(2\log2\) of their Eq.~(C.29). With the cutoff \(\sqrt2\,h\) and the edge of their Eq.~(4.1), the curvature crossing would lie near \(h\approx0.2583\). Their numerical \(h_{\rm cor}\) is therefore the crossing \(\bx\) of the zero-overlap curvature with the annealed edge. With the consistent coefficients, the supremum in their Eq.~(2.13) equals \(\bx\) by Corollary~\ref{cor:hcor}.
 
 \section{The global overlap estimate at the upper saddle}\label{sec:global}
 
@@ -889,6 +890,62 @@ For even \(n\), the maximum-energy conclusions of Theorem~\ref{thm:edge} for \(0
 The full cube contains every balanced candidate, so the lower bounds transfer. By sign gauge invariance, the expected counts and tilted first moments differ by the factor \(2^n/\binom{n}{n/2}\), which is of order \(\sqrt n\). This relation also holds with the spectral restriction \(T=\{\|A\|\le 2+\eta\}\), since \(T\) is invariant under sign conjugation. The ordinary and spectrally restricted first-moment upper bounds retain their exponential rates. The auxiliary GOE event in Proposition~\ref{prop:cubic-deficit} is also sign-conjugation invariant, and the diagonal coupling holds simultaneously for every candidate. They yield the same probability and mean upper bounds in the indicated ranges. The balanced extinction bound at \(b=h_*\) uses the factor \(n^{-1/2}\) from the size of the balanced slice.
 \end{proof}
 
+\section{Zero overlap throughout the energy band}\label{sec:band}
+
+For \(\bx\le b<h_*\), call the closed set \(\{e:\Sig(e)\ge0\}\) the energy band of \(b\), and write it as \([\elow(b),\anns(b)]\). It is the closure of the interval in Eq.~(2.13) of \cite{DGZ} in the consistent normalization of Section~\ref{sec:dgz}.
+
+\begin{theorem}[Zero overlap maximizes the pair rate on the band]\label{thm:band}
+For every \(\bx\le b<h_*\), every \(e\) in the energy band of \(b\), and every \(0<|q|<1\),
+\[
+\mathcal R_b(q,e)<\mathcal R_b(0,e)=2\Sig(e).
+\]
+\end{theorem}
+
+\begin{corollary}[The correlation threshold]\label{cor:hcor}
+In the consistent normalization, the supremum in Eq.~(2.13) of \cite{DGZ} equals \(\bx\). In the same normalization, their Assumption~1 holds: at \(h=h_*\) and the energy maximizing the one-point exponent, zero is the unique maximizing overlap in \(-1<q<1\).
+\end{corollary}
+
+\begin{proof}
+For \(b<\bx\), Lemma~\ref{lem:curvature} gives \(\partial_q^2\mathcal R_b(0,\anns(b))>0\), and by continuity the curvature stays positive at energies slightly below \(\anns(b)\), which lie in the open band. There zero is a strict local minimum, so the set of maximizers differs from \(\{0\}\). For \(\bx\le b<h_*\), Theorem~\ref{thm:band} shows that zero is the unique maximizer over \(-1<q<1\) at every energy of the band. Eq.~(2.13) of \cite{DGZ} maximizes over this open interval; at the band edges the continuous extension also reaches \(2\Sig(e)=0\) at \(q=\pm1\) by Proposition~\ref{prop:endpoint}. Overlap-independent constants do not change the maximizers, so the supremum is \(\bx\). At \(b=h_*\) the band reduces to one energy and the certified boxes cover that point \(t=t_*\), \(\sigma=0\), so the same strict inequality holds there.
+\end{proof}
+
+\paragraph{Coordinates.}
+Put \(s=R(t)\), \(r=s(t+s)\) and \(G(t)=\log2+\log\Phi(t)+s^2/2\). For \(\sigma\ge0\) with \(G(t)>\sigma\) set
+\[
+e=\sqrt{G(t)-\sigma},\qquad \lambda=e-s,\qquad b=2e-t-s .
+\]
+Then \(c=b-2\lambda=s-t\), \(s\) is the maximizer in \(w(c)\), \(e=F_b'(\lambda)/2\), and \(\Sig(e)=\sigma\). Conversely, every \((b,e)\) with \(\Sig(e)\ge0\) arises from exactly one \((t,\sigma)\), by taking \(\lambda\) with \(F_b'(\lambda)=2e\). Both edges of the band are \(\sigma=0\), and the upper edge is the parametrization \eqref{eq:edge-param}. Let \(K\) be the set of \((t,\sigma)\) with \(\sigma\ge0\) and \(b\ge\bx\).
+
+\begin{lemma}[Range of the coordinates]\label{lem:band-range}
+Every point of \(K\) satisfies \(-.2112\le t\le .771417\), \(|\lambda|\le .45\), \(e>.5>b/2\), and \(2e+V_b(e)-2\le0\), with equality only at \((\tx,0)\).
+\end{lemma}
+
+\begin{proof}
+On the edge, \(\frac{d}{dt}(E-s)=s(1-r)/(2E)+r>0\) and \(\frac{d}{dt}b=(1-r)(s-E)/E\), so the edge margin increases up to \(t_*\) and decreases after it. At fixed \(t\), \(b\) decreases in \(\sigma\). The certificate checks that the edge margin is below \(\bx\) at both ends of the \(t\) range. The bound on \(e\) follows from \(e\ge(\bx+t+s)/2\) and the monotonicity of \(t+s\). Similarly \(\lambda\ge(\bx+t-s)/2\) and \(\lambda\le E(t)-s(t)\), both increasing in \(t\), so the bound on \(\lambda\) is checked at the two ends. At fixed \(t\), \(V=1-r\) does not depend on \(\sigma\) and \(e\le E(t)\), so \(2e+V-2\le2E(t)+V(t)-2\). The right side is negative on \([-.2112,.2783]\) by the certificate, an interval containing \(t_*\), and increasing on \([t_*,\tx]\) by Section~\ref{sec:crossing}, where it vanishes only at \(\tx\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+Since \(\mathcal R_b(q,e)\le\mathcal P_{b,e}(q,\tau)\) for every \(\tau\), it suffices to bound a trial profile. The profile is even, so let \(q>0\). Write \(\beta=(1-q)/2\).
+
+\emph{Central overlaps.} Use the even analytic envelope \(U_{b,e}\) of Appendix~\ref{app:central} with the trial tilt \(\lambda/(1+q^2)\), now with the parameters of a point of \(K\). Its value at zero is \(2\sigma\) and its \(q^2\) coefficient is the curvature of Lemma~\ref{lem:curvature}, which is nonpositive on \(K\) by Lemma~\ref{lem:band-range}. The certificate bounds the remaining coefficients on boxes in \((t,\sigma)\). On boxes with \(t\ge.278\), \(s\le.631\), \(|\lambda|\le.34\), \(|W|\le\log2+.631^2/2\) and the trial-shift coefficients within the ranges of Appendix~\ref{app:central}, the disk of radius \(.3\) and the central range \(q\le.15\) are used unchanged. On the remaining boxes a disk of radius \(.2\) is checked again, with \(s\le.94\), \(|\lambda|\le.45\), \(|W|\le1.1\), shift coefficients at most \(.58\) and \(q^2\) coefficient at most \(-.02\). There the series is carried to order \(60\) and the central range is again \(q\le.15\). On every box the bound is \(\mathcal P-2\sigma\le k_2q^2+k_4q^4\) for \(0<q\le.15\), with \(k_2\le0\) and either \(k_4<0\) or \(k_2+(.15)^2k_4<0\). The bound is used only at points of \(K\), where \(k_2\le0\).
+
+\emph{Intermediate overlaps.} For \(.15\le q\le .9998\) on all of \(K\), the second-order box bound of Appendix~\ref{app:certificate} is applied in \((t,q)\) at each fixed \(\sigma\), with the \(\sigma\)-dependence enclosed by interval arithmetic. The baseline is \(2\sigma\). Every box gives \(\mathcal P_{b,e}(q,\lambda/(1+q^2))-2\sigma<0\).
+
+\emph{Endpoint.} Let \(\beta\le10^{-4}\) and take \(\tau=\lambda/2\). The tilt term is at most \(-W\) and the small block is nonpositive. In the large block the cutoff argument at the trial shift \(z=s\) is \(y_0=t+\delta\) with \(0\le\delta\le2|\lambda|\beta\), where for \(\lambda\ge0\) the cutoff has been relaxed to \(\delta=0\). Concavity of \(\log\Phi\) and Plackett's bounds give
+\[
+\mathcal P_{b,e}(q,\lambda/2)\le\sigma+H(\beta)+\beta A+\tfrac12C^2\beta-c(1-\beta)\sqrt\beta,
+\]
+with \(A=-\log\Phi(t)+2|\lambda|R(t)\), with \(c\) the minimum of \(\sqrt{1-\beta}\,e^{-y^2/(2(1-\beta))}/(\pi\Phi(y))\) over the range of \(y_0\), from the lower Plackett bound \(\Phi(y)-p_\beta\ge\sqrt{\beta(1-\beta)}\,e^{-y^2/(2(1-\beta))}/\pi\), and with \(|g_z(s)|\le C\sqrt\beta\). The last bound follows from \(R(y_0)\le R(t)=s\), \(R(y_0)\ge s-\delta\), \(|\Phi(x)-\tfrac12|\le.4|x|\) and the bounds on \(p_\beta\). Since \(H(\beta)\le\beta(1-\log\beta)\) and \(\sqrt\beta(1-\log\beta)\) increases for \(\beta<e^{-1}\), the certificate checks the bracket at \(\beta=10^{-4}\) on a cover of the \(t\) range. It gives \(\mathcal P_{b,e}(q,\lambda/2)\le\sigma-.19\sqrt\beta<2\sigma\).
+\end{proof}
+
+\begin{corollary}[Typical counts throughout the band]\label{cor:band-counts}
+For each \(\bx\le b<h_*\) and each nonempty open interval \(I\) whose closure lies in the open band, the conclusions of Theorem~\ref{thm:counts} and Corollary~\ref{cor:typical-overlap} hold.
+\end{corollary}
+
+\begin{proof}
+At an interior energy, \(\sigma>0\) and the curvature is strictly negative by Lemma~\ref{lem:band-range}. Theorem~\ref{thm:band} gives the strict pair gap for \(0<q\le1-2\cdot10^{-4}\), and its endpoint bound gives the hypothesis of Lemma~\ref{lem:gate} with \(10^{-4}\) in place of \(.001\) and \(.19\) in place of \(.007\). The completion argument of Section~\ref{sec:lower} then applies unchanged.
+\end{proof}
+
 \section{Geometry of the low-margin windows}\label{sec:geometry}
 
 Let \(d_H\) be Hamming distance on the full cube. A state of positive margin is surrounded by a neighborhood of lower energy. Huang and Sellke \cite[Proposition~2.2]{HS} bound the operator norm on small coordinate sets, and Sellke \cite[Lemma~2.4]{Sellke} derives an energy barrier around a gapped state. Here a union bound over signed supports gives an explicit radius and controls each distance up to that radius.
@@ -1093,6 +1150,7 @@ File & Bounds checked\\
 \texttt{spectral\_numbers.py} & Scalar spectral and annealed enclosures, including the gap-side window and the bounds in Proposition~\ref{prop:dgz}.\\
 \texttt{positive\_example.py} & Single and pair estimates in Examples~\ref{thm:example} and~\ref{ex:low-overlap}, and entropy bounds for Theorem~\ref{thm:slow}.\\
 \texttt{spectral\_curve.py} & Uniform bounds and scalar transition energy in Corollary~\ref{cor:spectral-arc}.\\
+\texttt{global\_band.py} & Coordinate range, central series, intermediate boxes and endpoint bound in Theorem~\ref{thm:band}.\\
 \texttt{variance\_witness.py} & Weighted denominator in Example~\ref{thm:example}.\\
 \texttt{overlap\_tail.py} & Unweighted pair numerator in Example~\ref{thm:example}.\\
 \texttt{spherical\_pairs.py} & Spectrally restricted pair numerator in \eqref{eq:spherical-pairs}.\\

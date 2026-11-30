@@ -15,6 +15,7 @@ def main():
     from overlap_tail import verify_overlap_tail
     from variance_witness import verify_variance_witness
     from spherical_pairs import verify_spherical_pairs
+    from global_band import verify_global_band
 
     stages = (
         ("Upper frontier and overlap bounds", verify_frontier),
@@ -24,6 +25,7 @@ def main():
         ("Quadratic field tilt in the strict-gap window", verify_variance_witness),
         ("Pair tails in the strict-gap window", verify_overlap_tail),
         ("Spectral bounds for pairs in the strict-gap window", verify_spherical_pairs),
+        ("Zero overlap throughout the band", verify_global_band),
     )
     for title, check in stages:
         start = perf_counter()
