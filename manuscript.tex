@@ -139,7 +139,7 @@ h_{\rm cor}
 \end{aligned}\\
 2\anns(\bx)+V_{\bx}(\anns(\bx))=2.
 \end{gather*}
-Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). Proposition~\ref{prop:dgz} compares the two variational formulas directly. Using the coefficients in their Eqs.~(2.1), (2.4) and (2.5)--(2.7) as printed in version 2, the supremum in Eq.~(2.13) equals \(h^\star\). Their Section~4 uses a different one-point formula, Eq.~(4.1),, and their numerical values agree with \(\bx\) in that normalization (end of Section~\ref{sec:dgz}). For \(b\ge\bx\), Theorem~\ref{thm:band} locates the maximizing overlap throughout the Gaussian energy band, and Corollary~\ref{cor:hcor} identifies their threshold with \(\bx\) in the consistent normalization.
+Here \(W_{\rm DGZ}\) denotes their two-configuration rate function. Their Section~4.1 estimates \(h_{\rm cor}\simeq0.2860\) by the intersection of two energy boundaries. Under \(e=-H/n\) for the same normalized quadratic form, the lower Hamiltonian edge becomes the upper \(e\)-edge. Theorem~\ref{thm:edge} concerns that edge and imposes the local-field bound at every vertex. The threshold \(h_*\simeq0.35131831\) is their \(h^\star\), which they estimate numerically as \(h^\star\approx0.3513\). Proposition~\ref{prop:dgz} compares the two variational formulas directly. Using the coefficients in their Eqs.~(2.1), (2.4) and (2.5)--(2.7) as printed in version 2, the supremum in Eq.~(2.13) equals \(h^\star\). Their Section~4 uses a different one-point formula, Eq.~(4.1), and their numerical values agree with \(\bx\) in that normalization (end of Section~\ref{sec:dgz}). For \(b\ge\bx\), Theorem~\ref{thm:band} locates the maximizing overlap throughout the Gaussian energy band, and Corollary~\ref{cor:hcor} identifies their threshold with \(\bx\) in the consistent normalization.
 
 For \(G(n,1/2)\), Minzer, Sah, and Sawhney \cite{MSS} determine the largest minimum vertex friendliness over all equipartitions. In the notation of their preprint, Theorem~1.3 assumes their numerical Assumption~1.5 and places the threshold at \((\gamma_{\rm crit}/\sqrt2+o(1))\sqrt n\) with high probability. Their defining equation gives \(w(\sqrt2\gamma_{\rm crit})=0\) after the substitution \(z=-\sqrt2\alpha\), so \(\sqrt2\gamma_{\rm crit}=h_*\). They also deduce the existence of balanced gapped states for SK with symmetric \(\pm1\) couplings. Indeed, for even \(n\) and a balanced signing, assigning \(+1\) to an edge and \(-1\) to a nonedge gives signed row sum \(2d_i+1\), where \(d_i\) is vertex \(i\)'s number of neighbors in its own part minus its number in the other part.
 
@@ -860,7 +860,7 @@ The constants in the energy deficit near the crossing can now be bounded explici
 and every sufficiently small fixed \(d>0\), we have \(kd^3\le\anns(b)-M_n(b)\le Cd^2\) with high probability. Indeed, at \(L=\anns(b)-kd^3\) the spherical upper exponent is \([2\lambda_\times k-\kappa^3/(6V_\times^3)]d^3+O(d^4)\). At \(L=\anns(b)-Cd^2\) the critical-spread count exponent is \([2\lambda_\times C-\kappa^2/(2K_\times)]d^2+O(d^3)\). The two signs give the respective claims. Differentiation gives \(\kappa=s''/V+(s/\lambda)(1+s''/V)\) at the crossing. The truncated normal moments and the scalar enclosure for \(t_\times\) give \(\kappa^3/(12\lambda_\times V_\times^3)>15.01470\) and \(\kappa^2/(4\lambda_\times K_\times)<6.809258\).
 
 \begin{remark}[The power of the deficit]\label{rem:deficit-power}
-The exact power of \(d\) remains open. A natural route to an upper bound of order \(d^3\) would bound the count from below by a second moment restricted to the event that the tilted matrix has no upper outlier, the event controlled in Lemma~\ref{lem:spherical-cost}. We evaluated the corresponding restricted pair exponent in floating point along \(b=\bx-d\) with \(d=.02,.01,.005,.0025\), at energies just above the root of the spherical bound, assuming that the no-outlier cost for the two directions \(x\pm y\) is the sum of the two one-direction costs of Lemma~\ref{lem:spherical-cost}. Lemma~\ref{lem:two-direction} below proves this for pairs gated to common energy and field statistics, as an upper bound and, near the crossing, as an equality. Holding the block means of the two directions fixed would give a spurious positive zero-overlap curvature of about \(.5D\), where \(D=2L+V_b(L)-2\). When the block means vary self-consistently, the convexity of the spectral cost cancels this term: the \(q^2\) coefficient vanishes to numerical precision and the excess is of order \(q^4\). The restricted excess over the squared first moment is still positive, about \(1.4\cdot10^{-6}\) at \(d=.01\) and \(7\cdot10^{-8}\) at \(d=.005\), roughly of order \(d^4\), against an unrestricted excess of order \(d^2\). A positive excess, however small, lets the Paley--Zygmund inequality give only probability \(e^{-n\epsilon}\), and Gaussian concentration then loses a term of order \(d^2\), so this route alone does not give the power \(3\). The marginal behaviour is consistent with the conjecture that the deficit equals \(\kappa^3/(12\lambda_\times V_\times^3)\,d^3(1+o(1))\), that is, that the constant of the lower bound is exact.
+The exact power of \(d\) remains open. A natural route to an upper bound of order \(d^3\) would bound the count from below by a second moment restricted to the event that the tilted matrix has no upper outlier, the event controlled in Lemma~\ref{lem:spherical-cost}. We evaluated the corresponding restricted pair exponent in floating point along \(b=\bx-d\) with \(d=.02,.01,.005,.0025\), at energies just above the root of the spherical bound, assuming that the no-outlier cost for the two directions \(x\pm y\) is the sum of the two one-direction costs of Lemma~\ref{lem:spherical-cost}. Lemma~\ref{lem:two-direction} below proves this for pairs gated to common energy and field statistics with \(|\rho|\) small, as an upper bound on the probability and, near the crossing, as an equality; pairs with \(|\rho|\) not small are not covered. Holding the block means of the two directions fixed would give a spurious positive zero-overlap curvature of about \(.5D\), where \(D=2L+V_b(L)-2\). When the block means vary self-consistently, the convexity of the spectral cost cancels this term: the \(q^2\) coefficient vanishes to numerical precision and the excess is of order \(q^4\). The restricted excess over the squared first moment is still positive, about \(1.4\cdot10^{-6}\) at \(d=.01\) and \(7\cdot10^{-8}\) at \(d=.005\), roughly of order \(d^4\), against an unrestricted excess of order \(d^2\). A positive excess, however small, lets the Paley--Zygmund inequality give only probability \(e^{-n\epsilon}\), and Gaussian concentration then loses a term of order \(d^2\), so this route alone does not give the power \(3\). The marginal behaviour is consistent with the conjecture that the deficit equals \(\kappa^3/(12\lambda_\times V_\times^3)\,d^3(1+o(1))\), that is, that the constant of the lower bound is exact.
 \end{remark}
 
 \begin{remark}[A replica prediction for the power]\label{rem:replica-power}
@@ -918,7 +918,7 @@ Write \(d=\bx-b\), \(A=\kappa^3/(12\lambda_\times V_\times^3)\) and \(L_\epsilon
 \[
 \liminf_{n\to\infty}\Pp\{X_{n,b}([L,\infty))\ge1\}>0 .
 \]
-The margin \(\epsilon d^3\) is all that Theorem~\ref{thm:reduce} uses, and it makes the hypothesis insensitive to corrections of higher order. Without it the statement would be false for the unoptimized choice: in floating point the excess \(U(V_b(L)/a)-U_{\mathrm{opt}}\) lies between \(2.9D^5\) and \(8.3D^5\) at the sampled arc points with \(b\in\{.02,.1,.15,.2,.25\}\) and \(.0002<D<.3\), and on the resulting window of energies Proposition~\ref{prop:cubic-deficit} at the optimal \(x_0\) excludes all states with high probability.
+The margin \(\epsilon d^3\) is all that Theorem~\ref{thm:reduce} uses, and it makes the hypothesis insensitive to corrections of higher order. Without it the statement would be false for the unoptimized choice: in floating point the excess \(U(V_b(L)/a)-U_{\mathrm{opt}}\) lies between about \(2.9D^5\) and \(8D^5\) at the sampled arc points with \(b\in\{.02,.1,.15,.2,.25\}\) and \(.0002<D<.3\), and on the resulting window of energies Proposition~\ref{prop:cubic-deficit} at the optimal \(x_0\) excludes all states with high probability.
 
 \begin{theorem}[Reduction]\label{thm:reduce}
 Hypothesis (S) implies (C), hence Conjecture~\ref{conj:deficit}.
@@ -962,7 +962,7 @@ Condition on \(\xi\) in the event \(\{\|G\|\le2+\eta/2\}\), whose empirical spec
 \[
 B^*=\sup_{y\ge0}\tfrac12\Bigl[\int\log(1+yf)\,d\mathrm{sc}-\log(1+ys)\Bigr]\le J_*(R/a)
 \]
-because \(f\) decreases and \(s\) increases in \(z\), so the value at \(z=2+\eta\) is at most the limit computed in Lemma~\ref{lem:spherical-cost}.
+because \(f\) decreases and \(s\) increases in \(z\), so the value at \(z=2+\eta\) is at most its limit as \(z\downarrow2\), which is \(\sup_{y\ge0}B_y(R/a)\) with \(B_y\) as in the proof of Lemma~\ref{lem:spherical-cost}. For \(x=R/a\in[1,2)\) this supremum is \(J_*(x)\): with \(w=2+y\) and \(r=2-x\), \(2\,\partial_yB_y(x)=\scm(w)-1/(w-r)\), and since \(1/\scm(w)=w-\scm(w)\) this has the sign of \(\scm(w)-r\), which decreases in \(w\). So the trial \(y\) of the lemma, or \(y=0\) when \(x=1\), is the unique maximizer.
 
 For \(\lambda_{\min}(M)\ge-z\), the Schur condition reads \(z+m\ge R\sum_ig_i^2/(z+\xi_i)\big/\sum_ig_i^2\). The maximizing \(y\) is \(O(D^2)\), so under the tilt the right side is \(R+o_D(1)\) with exponentially high probability. Since \(R<1<z+m\), this condition holds for small \(D\).
 
@@ -1008,7 +1008,7 @@ Extend the reduced exponent of Proposition~\ref{prop:triangle} to four replicas,
 \[
 y\sum_{a<b}q_{ab}^4+u_1\!\!\sum_{\text{one shared index}}\!\!q_{ab}^2q_{ac}^2+u_3\!\!\sum_{4\text{-cycles}}\!\!q_{ab}q_{bc}q_{cd}q_{da},
 \]
-with \(y=-.134853\), \(u_1=-.252055\), \(u_3=-.364247\) and \(u_2=0\) for \(\sum q_{ab}^2q_{ac}q_{bc}\). These are values at the saddle with the tilt free. With the tilt fixed, \(y\) and \(u_1\) change but the combination below does not. In the limit of zero replicas, the replicon eigenvalue at the replica-symmetric saddle \(q_*=c_2/c_3\) is \(\Lambda q_*^2+O(q_*^3)\) with \(\Lambda=2(4y-4u_1+u_3)=.209121\). The same computation for the Sherrington--Kirkpatrick model gives \(\Lambda=4/3\), which agrees with the expansion of the de Almeida--Thouless condition below \(T_c\). Under these assumptions the sign indicates that the replica-symmetric saddle behind Remark~\ref{rem:triangle} is unstable, as for the Sherrington--Kirkpatrick model just below its critical temperature; the identification of the zero-replica sign with instability is itself taken from that case. This is compatible with the constant of Remark~\ref{rem:triangle}: in a continuous transition the replicon is of order \(q_*^2\sim d^2\), and the correction to the exponent from breaking replica symmetry is expected to be of higher order than \(d^3\). Heuristically, it also suggests that planting a single replica-symmetric center, as in the approaches of Ding and Sun and of Huang, would leave a positive conditional second-moment excess, so that a proof of (S) along these lines may need a hierarchy of planted centers.
+with \(y=-.134853\), \(u_1=-.252055\), \(u_3=-.364247\) and \(u_2=0\) for \(\sum q_{ab}^2q_{ac}q_{bc}\). These are values at the saddle with the tilt free, and the combination below is evaluated there. In the limit of zero replicas, the replicon eigenvalue at the replica-symmetric saddle \(q_*=c_2/c_3\) is \(\Lambda q_*^2+O(q_*^3)\) with \(\Lambda=2(4y-4u_1+u_3)=.209121\). The same computation for the Sherrington--Kirkpatrick model gives \(\Lambda=4/3\), which agrees with the expansion of the de Almeida--Thouless condition \cite{AT} below \(T_c\). Under these assumptions the sign indicates that the replica-symmetric saddle behind Remark~\ref{rem:triangle} is unstable, as for the Sherrington--Kirkpatrick model just below its critical temperature; the identification of the zero-replica sign with instability is itself taken from that case. This is compatible with the constant of Remark~\ref{rem:triangle}: in a continuous transition the replicon is of order \(q_*^2\sim d^2\), and the correction to the exponent from breaking replica symmetry is expected to be of higher order than \(d^3\). Heuristically, it also suggests that planting a single replica-symmetric center, as in the approaches of Ding and Sun \cite{DS} and of Huang \cite{Hu}, would leave a positive conditional second-moment excess, so that a proof of (S) along these lines may need a hierarchy of planted centers.
 \end{remark}
 
 \paragraph{Why free-energy lower bounds at Gibbs tilts are not enough.} Let \(F_n(\lambda)=n^{-1}\log\sum_{x\ b\text{-stable}}e^{2n\lambda e(x)}\). If no \(b\)-stable configuration has energy at least \(L\), then for \(\lambda_1<\lambda_2\)
@@ -1042,7 +1042,7 @@ predicted \(M\) & \(.722035\) & \(.735434\) & \(.74978\) & \(.76217\)\\
 \hline
 \end{tabular}\par}
 
-\noindent These lie between the proven bounds, and the predicted deficit divided by \(d^3\) increases towards \(A\) as \(b\uparrow\bx\) (\(4.94\) at \(b=.20\), \(8.50\) at \(b=.25\)). For \(b\le.05\) the evaluation is unreliable: the minimizer moves to large tilts and the values are not monotone in \(b\). Replicon stability and full replica symmetry breaking were not examined. Away from the crossing the proven spherical upper bound is weaker than the ground-state bound \(P_*\) for \(b\) below about \(.133\), so a mechanism other than the removal of the outlier also limits the maximum there; the one-step quantities show no feature at that point.
+\noindent These lie between the proven bounds, and the predicted deficit divided by \(d^3\) increases towards \(A\) as \(b\uparrow\bx\) (\(4.94\) at \(b=.20\), \(8.50\) at \(b=.25\)). For \(b\le.05\) the evaluation is unreliable: the minimizer moves to large tilts and the values are not monotone in \(b\). Replicon stability of the one-step solution and full replica symmetry breaking were not examined; Remark~\ref{rem:replicon} concerns the replica-symmetric saddle only. Away from the crossing the proven spherical upper bound is weaker than the ground-state bound \(P_*\) for \(b\) below about \(.133\), so a mechanism other than the removal of the outlier also limits the maximum there; the one-step quantities show no feature at that point.
 \end{remark}
 
 
@@ -1771,6 +1771,12 @@ A. Auffinger and W.-K. Chen.
 \newblock \emph{Annals of Probability}, 45(6B), 4617--4631, 2017.
 \newblock \href{https://doi.org/10.1214/16-AOP1173}{doi:10.1214/16-AOP1173}.
 
+\bibitem{AT}
+J. R. L. de Almeida and D. J. Thouless.
+\newblock Stability of the Sherrington--Kirkpatrick solution of a spin glass model.
+\newblock \emph{Journal of Physics A}, 11, 983--990, 1978.
+\newblock \href{https://doi.org/10.1088/0305-4470/11/5/028}{doi:10.1088/0305-4470/11/5/028}.
+
 \bibitem{BM}
 A. J. Bray and M. A. Moore.
 \newblock Metastable states, internal field distributions and magnetic excitations in spin glasses.
@@ -1794,6 +1800,11 @@ Y. Dandi, D. Gamarnik, and L. Zdeborov\'a.
 \newblock Maximally-stable local optima in random graphs and spin glasses: Phase transitions and universality.
 \newblock \href{https://arxiv.org/abs/2305.03591v2}{arXiv:2305.03591v2}.
 
+\bibitem{DS}
+J. Ding and N. Sun.
+\newblock Capacity lower bound for the Ising perceptron.
+\newblock \href{https://arxiv.org/abs/1809.07742}{arXiv:1809.07742}, 2018.
+
 \bibitem{FGP}
 M. Fathi, N. Gozlan, and M. Prod'homme.
 \newblock A proof of the Caffarelli contraction theorem via entropic regularization.
@@ -1815,6 +1826,11 @@ L.~Foini and J.~Kurchan, Annealed averages in spin and matrix models, SciPost Ph
 B. Huang and M. Sellke.
 \newblock Strong low degree hardness for stable local optima in spin glasses.
 \newblock \href{https://arxiv.org/abs/2501.06427}{arXiv:2501.06427}, 2025.
+
+\bibitem{Hu}
+B. Huang.
+\newblock Capacity threshold for the Ising perceptron.
+\newblock \href{https://arxiv.org/abs/2404.18902}{arXiv:2404.18902}, 2024.
 
 \bibitem{Janson}
 S. Janson.
