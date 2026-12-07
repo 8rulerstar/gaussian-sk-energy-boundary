@@ -2,6 +2,8 @@
 
 Jang Byungkun (장병근)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24935758.svg)](https://doi.org/10.5281/zenodo.24935758)
+
 [Read the manuscript (PDF)](gaussian-sk-energy-boundary.pdf) · [Run the certificate](#run-the-certificate) · [View the reference output](verification.txt)
 
 How large can the energy of a stable bisection be in the Gaussian Sherrington–Kirkpatrick (SK) spin glass? This research draft studies configurations with equally many positive and negative spins. A configuration is $b$-stable if every local field is at least $b$. This tests every single-spin flip in the full hypercube, including flips that break the balance. The repository contains the manuscript and the Python interval arithmetic certificates used in its computer-assisted proof.
