@@ -1,0 +1,75 @@
+diff --git a/stable-counts/energy-checks/upper_boundary.py b/stable-counts/energy-checks/upper_boundary.py
+index 78ac742..5437386 100644
+--- a/stable-counts/energy-checks/upper_boundary.py
++++ b/stable-counts/energy-checks/upper_boundary.py
+@@ -1,5 +1,5 @@
+ """Direct checks of both upper endpoints of every constant-t fiber.
+-The code checks D<=0 wherever the center coefficient is capped by zero.
++The center coefficient is capped above by zero, min(0, c2), and each fiber must give a negative bound.
+ Requires only this directory and the vendored upstream modules.
+ """
+ from concurrent.futures import ProcessPoolExecutor, as_completed
+diff --git a/stable-counts/sk-stable-counts.tex b/stable-counts/sk-stable-counts.tex
+index 54c6f9c..a6fc6c3 100644
+--- a/stable-counts/sk-stable-counts.tex
++++ b/stable-counts/sk-stable-counts.tex
+@@ -73,7 +73,7 @@ For $e>b/2$ let $t$ be the solution of $t+s=2e-b$, with $s=\phi(t)/\Phi(t)$, and
+ Here $\Sig$ always denotes the \emph{annealed} exponent. For $p=2$, after
+ reversing the sign of the Hamiltonian, the decreasing branch of the
+ one-sided gapped-minima exponent of McKenna and Wu
+-\cite[Theorem~6.1 and Lemma~6.2, (70)--(73)]{mw} equals \eqref{eq:pars}
++\cite[Theorem~6.1 and Lemma~6.2, (70)--(73)]{mw} equals $\Sig(e)$ in \eqref{eq:pars}
+ with their $E=e$ and $\gamma=2b$. For $\eta>0$ write
+ $Y_{n,\eta}=n^{-1}\log(1+X_n(b,(e-\eta,e+\eta)))$.
+ A local typical value $a$ means $\lim_{\eta\downarrow0}\limsup_n
+@@ -138,7 +138,8 @@ Their Section 4.1 and Figures 6--8 numerically identify both a loss of
+ zero-overlap curvature and its intersection with the annealed edge, at
+ $E_{\rm cor}(0)\simeq-.6721$ and $h_{\rm cor}\simeq.2860$ in their convention.
+ Their dense-model Theorem 6 permits a positive fraction of unstable sites
+-arbitrarily close to zero.
++arbitrarily close to zero. In their introduction they conjecture that their
++energy results should also apply to exactly stable bisections.
+ \href{https://arxiv.org/pdf/2305.03591v2}{Dandi, Gamarnik and Zdeborov\'a,
+ Theorem 6 and Section 4}.
+ Jang subsequently certified the nonnegative spectral arc, the high-margin
+@@ -532,8 +533,9 @@ give a bounded Gaussian lattice sum at the critical point itself.
+ 
+ \begin{figure}[tb]
+ \centering\includegraphics[width=.92\linewidth]{sk-stable-phase-diagram.pdf}
+-\caption{Full cube, positive annealed complexity. Region assignment is a
+-proof using interval certificates. Curve coordinates in this rendering are
++\caption{Full cube, positive annealed complexity. Apart from the hatching, region
++assignment is a proof using interval certificates. The hatching boundary
++uses the numerical value of $P_{\rm SK}$. Curve coordinates in this rendering are
+ floating-point evaluations. Orange gives a strict upper bound. The hatching marks
+ $e>P_{\rm SK}$, where $P_{\rm SK}\simeq0.76317$ is the Parisi ground-state depth.
+ There $\max_x e(x)\to P_{\rm SK}$ implies that every sufficiently narrow fixed
+diff --git a/stable-counts/sk-stable-extensions.tex b/stable-counts/sk-stable-extensions.tex
+index b038686..820b200 100644
+--- a/stable-counts/sk-stable-extensions.tex
++++ b/stable-counts/sk-stable-extensions.tex
+@@ -42,8 +42,11 @@ distinct indices and $p\ge3$, we derive the annealed profile and a finite-size
+ pair estimate near zero overlap. For each fixed $p\ge20$ this extends
+ to equality of the annealed and typical exponents on a high-complexity
+ energy region. At zero margin this region contains the total-count
+-saddle for every such $p$. The intermediate overlaps at $p=3$ remain
+-uncontrolled.
++saddle for every such $p$. The bounds of this note leave intermediate overlaps
++at $p=3$ uncontrolled. The zero-margin total count for every fixed $p\ge3$
++is treated separately in the companion note \emph{Typical counts of
++one-spin-flip stable configurations in Gaussian pure Ising spin glasses}
++(pure-p-spin-total-p3.pdf in the same folder).
+ \end{abstract}
+ 
+ \paragraph{Inputs and conventions.}
+@@ -641,6 +644,9 @@ exponent at $b=0$ equals its annealed value for every fixed $p\ge20$.
+ The threshold $20$ and the cutoff $h_{1/4}$ are sufficient for this
+ proof; they are not asserted to be sharp. In particular at $p=3$ the
+ central and endpoint bounds leave a compact interval of intermediate
+-signed overlaps uncontrolled. These results do not determine a complete
++signed overlaps uncontrolled. For the zero-margin total count with no energy
++constraint, the companion note pure-p-spin-total-p3.pdf in the same folder
++controls these overlaps for every fixed $p\ge3$, using a directed interval
++calculation for $3\le p\le19$. These results do not determine a complete
+ pure-$p$ quenched phase diagram. The decimal witness is interval-certified; the sufficient large-order bounds are analytic.
+ \end{document}

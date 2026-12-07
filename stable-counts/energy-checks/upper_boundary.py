@@ -1,5 +1,5 @@
 """Direct checks of both upper endpoints of every constant-t fiber.
-The code checks D<=0 wherever the center coefficient is capped by zero.
+The center coefficient is capped above by zero, min(0, c2), and each fiber must give a negative bound.
 Requires only this directory and the vendored upstream modules.
 """
 from concurrent.futures import ProcessPoolExecutor, as_completed
