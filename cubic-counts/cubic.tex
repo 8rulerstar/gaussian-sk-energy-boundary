@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,top=0.83in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\def\toprule{\hline}\def\midrule{\hline}\def\bottomrule{\hline}
+\hypersetup{hidelinks,pdftitle={Counts of majority-stable spin configurations on random cubic graphs}}
+\def\ev#1{\textnormal{\small[#1]}}
+\def\pr{\ev{Proof}}\def\cert{\ev{Interval certificate}}\def\num{\ev{Numerical}}
+\def\E{\mathbb E}\def\Prob{\mathbb P}\def\tr{\operatorname{tr}}
+\def\dd{\mathrm d}\def\diag{\operatorname{diag}}
+\def\pathcode#1{{\normalfont\small\detokenize{#1}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\emergencystretch=2em\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counts of majority-stable spin configurations\\[3pt]
+on random cubic graphs}\\[8pt]
+{\large The unrestricted spin count}\\[5pt]
+Byungkun Jang\\[3pt]
+Revision 2, research draft for review \(\cdot\) 7 December 2026
+\end{center}
+
+\textbf{Abstract.} On a uniform simple regular graph, count the configurations of Ising spins for which each vertex agrees with a strict majority of its neighbors, or disagrees with a strict majority. At degree three we obtain the same typical and annealed exponential rate for the two counts. The proof keeps both magnetizations free. An interval calculation isolates the product maximum of the two-configuration entropy. Its local Gaussian prefactor equals the variance contribution of short cycles. We compute joint cycle moments under both count-biased laws, condition on simplicity, and apply small subgraph conditioning to a truncated count. The resulting second moment ratios on simple graphs exceed one. \pr\ \cert
+
+\section{Statement and comparison}
+Let \(d=3\), \(n>d\) even, and \(G_n\) uniform among labelled simple \(d\)-regular graphs. Fix \(g=+1\) (ferromagnetic, F) or \(g=-1\) (antiferromagnetic, AF). For \(\sigma\in\{\pm1\}^n\) call an edge \(ij\) satisfied if \(\sigma_i\sigma_j=g\). Let \(Y\) count configurations with at least \((d+1)/2\) satisfied edges at every vertex. Both global spin orientations are counted. All logarithms are natural. Set
+\[
+ k=(d-1)/2,\qquad W_{m,j}(t)=\sum_{a=0}^{j}{m\choose a}t^a,\qquad
+ t W_{d-1,k}(t)=W_{d-1,k-1}(t),\quad t>0.
+\]
+\textbf{Theorem 1.} \pr\ \cert\ For either sign,
+\begin{align}
+ \frac1n\log Y&\longrightarrow s_d \quad\text{in probability and in }L^1,
+ &\frac1n\log\E Y&\longrightarrow s_d, \label{eq:main}\\
+ s_d&=(1-d/2)\log2+\log W_{d,k}(t)-(d/2)\log(1+t^2).\notag
+\end{align}
+There is one positive \(t\). The limiting ratio \(L_g=\lim\E Y^2/(\E Y)^2\) is given by \eqref{eq:simple}. The decimals are rounded \num.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+\(d\)&\(t\)&\(s_d\)&\(L_{+1}\)&\(L_{-1}\)\\\midrule
+3&0.500000000&0.235001815&1.075182985&1.061931913\\\bottomrule
+\end{tabular}
+\end{center}
+For \(d=3\), \(s_3=\tfrac12\log(8/5)\). The two ratios in that row are
+\(256 e^{-17/64}/\sqrt{33327}\) and \(256 e^{-65/64}/\sqrt{7623}\), respectively.
+
+\textbf{Relation to earlier work.} Lef\`evre and Dean~\cite[p.~7 of the preprint]{lefevre} compute the cubic ferromagnetic annealed entropy. They compare the symmetric saddle of value \(\frac12\log(8/5)\) with a subdominant asymmetric saddle of value \(\frac12\log(8/7)\). Behrens et al.~\cite[Table 2]{behrens} obtain \(0.23500\) by belief propagation for balanced assortative partitions. Their Conjecture 1 concerns equality of balanced assortative and disassortative entropies at \(H_{\rm dis}=1+d-H_{\rm ass}\). Here \(d=3\), \(H_{\rm ass}=H_{\rm dis}=2\); their disassortative threshold uses strictly fewer than \(H_{\rm dis}\) equal-spin neighbors. At degree three the unrestricted rate in Theorem 1 matches their BP value. The cubic case of their balanced Conjecture 1 at these thresholds follows by a separate lattice-slice argument in the companion manuscript \emph{Counts of majority-stable spin configurations on random regular graphs}, Theorem 2 (exactly balanced spins). The unconstrained count alone provides no lower bound for this slice.
+
+For existence of internal partitions, Linial and Louis~\cite[Corollary 2.5]{ll} treat random graphs of even degree, Cs\'oka et al.~\cite[Theorem 1.4]{csoka} random graphs of degree five, and Lin and Zeng~\cite[Theorem 1.2]{lz} all \(5\)- and \(8\)-regular graphs with at least \(10^7\) vertices. Cubic existence apart from small exceptional graphs is recorded in~\cite{ll}. Anastos, Cooley, Kang and Kwan~\cite[Theorem 1.5]{ackk} prove existence of almost-internal and almost-external bisections in sparse Erd\H{o}s--R\'enyi graphs. Here the constraint holds at every vertex of a cubic regular graph. The positive-weight framework of Coja-Oghlan et al.~\cite[Definition 2.1 and Section 2.4]{chart} requires local weights in \((0,2)\). A violated majority star has weight zero.
+
+\section{One and two configurations in the pairing model}
+\pr\ Give each vertex \(d\) labelled sockets and match the \(dn\) sockets uniformly. At a loop we check the condition on both sockets. Conditioning this model on simplicity gives the graph in Theorem 1. For \(r=1,2\) configurations there are \(c=2^r\) possible center colors. A type \(u=(i,\mathbf a)\) specifies center color \(i\) and numbers \(a_j\) of neighbors of each color, with \(\sum_j a_j=d\). Keep exactly those types satisfying all \(r\) majority constraints. Define \(b_u=d!/\prod_j a_j!\), \(B_{ij,u}=\mathbf1_{\{\mathrm{center}(u)=i\}}a_j\). For a type table \(N=(N_u)_u\), put \(m=BN\). Feasibility means \(\sum_uN_u=n\), \(m=m^\mathsf{T}\), and \(m_{ii}\) even. Its exact contribution to \(\E_0Y^r\), with 0 denoting the pairing law, is
+\begin{equation}
+ \frac{n!\prod_u b_u^{N_u}}{\prod_u N_u!}\,
+ \frac{\prod_{i<j}m_{ij}!\prod_i(m_{ii}-1)!!}{(dn-1)!!}. \label{eq:count}
+\end{equation}
+Indeed the two factors assign stars to labelled vertices and match compatible sockets. For \(x=N/n,\ h=Bx,\ Q=h/d\), the exponent is continuous on the compact feasible simplex and equals
+\begin{equation}
+ f(x)=-\sum_u x_u\log(x_u/b_u)+\frac d2\sum_{ij} Q_{ij}\log Q_{ij}. \label{eq:f}
+\end{equation}
+There are polynomially many tables for fixed \(d\). We address the lattice near the maximum in Section~\ref{sec:det}.
+
+\textbf{The one-configuration maximum.} \pr\ Write \(x\) temporarily for the positive spin fraction, \(v\) for crossing edges per vertex, and \(H(x)=-x\log x-(1-x)\log(1-x)\). If \(K\) is the set of allowed crossing degrees, put \(W(z)=\sum_{a\in K}{d\choose a}z^a\), \(D(m)=\inf_{z>0}(\log W(z)-m\log z)\), and \(\ell(u)=u\log u\), \(\ell(0)=0\). Grouping \eqref{eq:count} by \((x,v)\) gives
+\begin{align*}
+ H(x)+xD(v/x)+(1-x)D(v/(1-x))+\ell(v)\\
+ {}+\tfrac12\{\ell(dx-v)+\ell(d(1-x)-v)-\ell(d)\}.
+\end{align*}
+The optimizing tilt has mean \(m=zW'/W\), variance \(V\), and \(D''=-1/V\). Here \(V\le m(1-m/d)\): condition independent Bernoulli sockets on their sum belonging to \(K\). For two distinguished sockets the masses of the remaining binomial sum falling in \(K-j\), \(j=0,1,2\), are log-concave in \(j\) (convolution of two log-concave sequences without internal zeros, by the two-by-two minor formula for their Toeplitz matrices). The conditional covariance of the two indicators is nonpositive. Summing variances proves the bound. Substitution gives strict concavity in \(v\) in the interior. For AF, \(m\ge(d+1)/2\). At fixed \(v\), the second derivative contribution from each \(y=x,1-x\) is at most \(y^{-1}[-1+d(d/2-m)/(d-m)]<0\). Symmetry gives \(x=1/2\).
+
+For F take \(K=\{0,\ldots,k\}\), \(\mu(z)=zW'/W,\ \nu(z)=d-\mu(z)\), and \(K_0(z)=zW_{d-1,k}(z)/W_{d-1,k-1}(z)\). At \(0<x\le1/2\) the derivative in \(v\) has opposite infinite signs at the two ends. At its zero the two spin tilts \(z,u\) obey \(K_0(z)K_0(u)=1\), \(x=\mu(u)/(\mu(z)+\mu(u))\). The ratio \(z^k/W_{d-1,k-1}\) is strictly increasing, so \(K_0'\ge1\) and \(K_0(t)=1\) has a unique root. As \(z\) increases from \(t\) to infinity, \(x\) decreases to zero. The derivative of the optimized profile in \(x\) is \(G(z)-G(u)\), where
+\[
+ G(z)=\log W(z)+(1-d/2)\log\mu(z)+(d/2)\log\nu(z).
+\]
+\cert\ The companion \pathcode{checks/one_spin.py} certifies \(G'>0\) near \(t\). On the rest up to \(z=100\) it excludes an equally high stationary value by enclosing the derivative or the height. Past 100 the spin entropy bound \(H(x(100))<s_d\) suffices. A height lowered by \(10^{-4}\) fails on a nonbalanced witness. Thus the unique one-state type is balanced for either sign. Substitution of \(\mu(t)=dt^2/(1+t^2)\) into the entropy gives \eqref{eq:main}. In both signs the one-state star has uniform center spin and has defect multiplicity \(a\) with probability \({d\choose a}t^a/W_{d,k}(t)\), uniformly over the defect positions.
+
+\section{Global comparison of the two-configuration entropy}
+\pr\ A vertex has a two-bit color \(i\). Set \(h_0=0\) in F and \(h_0=3\) in AF, and use bitwise addition \(\oplus\). Its core neighbor \(\phi(i)=i\oplus h_0\) satisfies both replicas. The two strict majorities intersect, so \(\phi(i)\) is active whenever \(i\) is. Taking two independent one-state stars on the same labelled positions gives a feasible positive table \(x_*\) with \(f(x_*)=2s_d\).
+
+\textbf{Boundary.} At a maximum, any star occurring in a feasible table using only the current edge support must have positive mass: mixing in that table yields a positive \(\epsilon\log(1/\epsilon)\) gain if the star is absent. In particular all-core stars are available at each active color (use a core pair in AF). To insert a missing \(i,j\) edge with active ends, add mass \(\epsilon\) to a star with \(d-1\) core sockets and a \(j\) socket, and subtract \((d-1)\epsilon/d\) from the all-core star. Perform the reverse change at the opposite end, once only for a diagonal edge. The flow is symmetric. After normalization the gain per added star has leading coefficient \(1-1/2>0\) in units of \(\epsilon\log(1/\epsilon)\). Thus the edge support is complete on the active colors.
+
+With at most two colors the pair is determined by a single stable configuration and a bounded choice: either one spin is constant or the two configurations coincide up to a sign. Its exponent is at most \(s_d\). Three colors are impossible in AF. For three colors in F let \(l\) be missing. Insert mass \(\epsilon\) at an \(l\)-star with one \(l\) socket and \(k\) sockets of each color \(l\oplus1,l\oplus2\). At each of the latter colors insert \(k\epsilon\) of a one-\(l\)-socket star and remove enough of its all-core star to keep the old directed sockets unchanged. The leading gain is \(1+2k-(d+2k)/2=1/2\). Finally mix \(x_*\) into a four-color complete-support maximizer. The same entropy argument forces every allowed star to have positive mass.
+
+\textbf{Interior equations.} Write \(P(y)=\sum_u b_u\prod_j y_{ij}^{a_j}\), with \(i\) the center of \(u\). At an interior maximum the Lagrange equations for \eqref{eq:f} have Gibbs weights \(x_u=b_u\prod_j y_{ij}^{a_j}/P(y)\), with \(y_{ij}=\sqrt{Q_{ij}}\exp(v_{ij})\), \(v_{ij}=-v_{ji}\). Indeed differentiating the edge term contributes \(\tfrac12\sum_j a_j\log Q_{ij}\) up to a constant, and the antisymmetric terms impose flow symmetry. Thus \(y_{ij}\partial_{ij}P/P=dQ_{ij}\). Homogeneity and \(\sum Q_{ij}=1\) give, for \(X=y/P(y)^{1/(d-2)}\),
+\begin{equation}
+ X_{ji}=\partial_{ij}P(X)/d,\qquad S=\sum_{ij}X_{ij}X_{ji},\qquad
+ f=-\tfrac{d-2}{2}\log S . \label{eq:X}
+\end{equation}
+Order row \(i\) by \(j=i\oplus h_0\oplus r\), \(r=0,1,2,3\). The product solution has each row \((a,at,at,at^2)\), \(a=W_{d-1,k}(t)^{-2/(d-2)}\), with \(S_*=4a^2(1+t^2)^2\).
+
+\textbf{Finite comparison lemma.} \cert\ For each sign the product is the sole positive solution of \eqref{eq:X} with \(S\le S_*\). The following describes the two independent finite checks on closed boxes. The row polynomial in core and defect order is \(P_i=A_i^3+3A_i^2(B_i+C_i+D_i)+6A_iB_iC_i\). The product row is \((1/4,1/8,1/8,1/16)\), \(S_*=25/64\).
+
+Write \(A_i,B_i,C_i,D_i\) for the row entries. Reservation inclusion gives an upper bound on every reverse entry by its row's reverse core. Since \(A_{\phi(i)}\ge A_i^{d-1}\), every message is in \([0,1]\). For \(M=\max A_i>0\), \(M\le W_{d-1,k}(1)^2M^{d-1}\). Global spin flips and exchange of replicas permit \(A_0=M,\ A_1\ge A_2\). For the cubic polynomials the reverse \(D\) equals \(A_i^2\), and the reverse \(B,C\) are \(A_i^2+2A_iC_i,A_i^2+2A_iB_i\). Put \(u=i\oplus h_0\oplus1,\ j=i\oplus3,\ L_i=A_u^2+2A_uA_j^2,\ K_i=4A_uA_j\). Then \(B_i=(L_i+K_iL_j)/(1-16\prod A_i)\); exchanging bits gives \(C_i\). In F, \(S\ge\sum A_i^2\), and in AF, \(S\ge2(A_0A_3+A_1A_2)\). Both imply \(\prod A_i\le(25/256)^2\). For completeness \(M\ge1/4\). If \(M<1/4\), the reverse equations give \(\max(B,C)\le y=M^2/(1-2M)\) and \(\max D\le M^2\). The core equation forces \(M\le M^2+2M(2y+M^2)+2y^2\). After division by \(M\) the right side is strictly increasing and equals one at \(M=1/4\), a contradiction. The denominators thus have positive lower bounds and the four remaining core equations can be enclosed at rational corners. The implementation independently working with all sixteen messages skips this algebraic elimination.
+
+\cert\ On a box \(I\), let \(F\) be the reverse-message residual, \(m\) a midpoint and \([J]\) a directed enclosure of its derivative. For any rational preconditioner \(L\), each zero in the box belongs to
+\[
+ I\ \cap\ \{m-LF(m)+(I_{\rm id}-L[J])(I-m)\}.
+\]
+Polynomial ranges, transposed-row bounds and lower bounds for \(S\) tighten the cover. An inconclusive box is bisected with shared boundary. The central product has a separate exact enclosure; there \(\|I_{\rm id}-L[J]\|_\infty<1\) gives uniqueness by integration along the segment joining two purported zeros. The implementation chooses its preconditioner approximately and carries out the inclusion tests with integer or rational bounds. The stored terminal lists have no unclassified box.
+
+\cert\ The four-variable check visited 1,923 F boxes and 363 AF boxes. Exactly eight F leaves and three AF leaves pass to the local proof. Both verifiers read a shared radius \(1/1024\), and each accepted terminal is checked for containment in that box. Inside radius \(1/1024\) the upper row-sum bounds are \(0.159473\) and \(0.130357\), respectively. The separate sixteen-message calculation starts with the unreduced reverse polynomial equations, constructs its own derivative enclosure and central inverse, and closes both full boxes. With a larger threshold, the sixteen-message search retains a terminal containing its verified exact solution and rejects the claimed lower bound there. A trial central radius \(1/16\) fails the directed contraction check; a separate change to the outer radius fails the containment check. The log identifies the rejecting assertions.
+
+\textbf{Quadratic saddle.} \pr\ Put \(D_x=\diag x,\ D_h=\diag(Bx)\) at either optimum. The negative Hessian is \(\mathcal H=D_x^{-1}-B^\mathsf TD_h^{-1}B/2\) restricted to mass-zero symmetric-flow variations. All entries are rational at \(t=1/2\). The code \pathcode{checks/lattice.py} enumerates the four or twenty star types, forms a rational basis for this kernel and checks positive definiteness of the restricted matrix for both signs. The respective tangent dimensions are 2 and 13.
+
+\section{The lattice prefactor and its cycle expansion}\label{sec:det}
+\pr\ Here \(x\) denotes the one- or two-state maximizing table. Put \(b=c(c-1)/2\). The rows of \(A\) are the constant vector and the \(b\) flux differences \(B_{ij}-B_{ji}\); the rows of \(D\) are \(B_{ii}\). The augmented integer image of \(\left(\begin{smallmatrix}A&0\\D&2I_c\end{smallmatrix}\right)\) has index two. Indeed its coordinates \((n,y_{ij},a_i)\) satisfy \(dn\equiv\sum a_i+\sum_{i<j}y_{ij}\pmod2\). Differences of allowed one-socket alterations from the all-core star generate arbitrary neighbor changes within one center row. They set the fluxes by single units. Combining a change with its reverse toggles any two diagonal parities without changing flux. The auxiliary columns shift any diagonal by two. A star column changes \(n\) by one. These generate the stated parity class.
+
+The table difference lattice has covolume \(2^c\sqrt{\det AA^\mathsf T}/2\) in \(\ker A\): the integer kernel of \(A\) has covolume \(\sqrt{\det AA^\mathsf T}/[\mathbb Z^{1+b}:A\mathbb Z^{\#u}]\), and projection of the augmented image to the \(A\) coordinates supplies the remaining parity factor. Thus for every even \(n\) there is an admissible lattice point within bounded distance of \(nx\). The positive coordinates stay positive there. Off a fixed neighborhood of \(x\), compactness gives exponential loss. Within that neighborhood strict quadratic decay suppresses deviations larger than \(n^{-1/2}\log n\) of \(N/n\). Stirling's formula in \eqref{eq:count} and the Gaussian integral on the translated lattice give \(\E_0Y^r\sim C_c\exp(nrs_d)\), with
+\begin{equation}
+ C_c^2=\frac{2^{c-1}\prod_{i<j}h_{ij}}{\prod_u x_u}
+ \frac{4}{2^{2c}\left|\det\left(\begin{smallmatrix}\mathcal H&A^\mathsf T\\A&0\end{smallmatrix}\right)\right|}.
+ \label{eq:border}
+\end{equation}
+The three Stirling prefactors, for the table, the off-diagonal pools and the double factorials, are respectively
+\[
+ (2\pi n)^{(1-\#u)/2}/\sqrt{\prod_u x_u},\qquad
+ (2\pi n)^{b/2}\sqrt{\prod_{i<j}h_{ij}},\qquad 2^{(c-1)/2}.
+\]
+The Gaussian lattice integral supplies the complementary powers and the reciprocal covolume. The bordered determinant has absolute value \(\det(AA^\mathsf T)\det(\mathcal H|_{\ker A})\).
+
+We record the exact evaluation to make the prefactor check reproducible. Let \(M_g\) follow one incoming socket to a different outgoing socket at the same vertex and then to the next vertex. The defect transition is \(Q'=\left(\begin{smallmatrix}3/4&1/4\\1&0\end{smallmatrix}\right)\): the probabilities of zero and one defect at a vertex are \(2/5\) and \(3/5\). Conditional on arrival spin \(z\) and incoming defect bit \(a\), the next state is \((gz(-1)^b,b)\) with probability \(Q'_{ab}\). In the subspaces even and odd in \(z\) the matrix has blocks \(Q'\) and \(gQ'\diag(1,-1)\). Its nonconstant part \(U\) has one eigenvalue \(-1/4\); the two eigenvalues of the signed block are conjugates of modulus \(1/2\). Thus \(2\rho(U)^2=1/2\). Set \(\lambda_j=2^j/(2j)\) and \(\delta_j=\tr M_g^j-1\).
+
+\pr\ Applying \eqref{eq:border} over the rationals, \(C_2^2=4/3\) in F and \(4/21\) in AF. The squared ratios \((C_4/C_2^2)^2\) are \(65536/33327\) and \(65536/7623\). Independently inserting \(U=\diag(-1/4,gQ'\diag(1,-1))\) into the determinant below gives the same two rational squares. The script \pathcode{checks/lattice.py} computes both sides separately, including the Hermite index and Hessian. Running the same determinant verifier with a cycle target multiplied by \(1.000001\) rejects the asserted equality. The convergent trace-log series therefore gives
+\begin{equation}
+ C_4/C_2^2 = \det(I-2 U\otimes U)^{-1/2}
+ =\exp\!\left(\sum_{j\ge1}\lambda_j\delta_j^2\right). \label{eq:cycles}
+\end{equation}
+The triangle terms are \(-5/32\) in F and \(1/8\) in AF.
+
+\section{Two biased pairing laws and conditioning on simplicity}
+\pr\ Let \(\Prob_r\) have density \(Y^r/\E_0Y^r\) relative to \(\Prob_0\), \(r=1,2\). Equivalently count pairings together with \(r\) ordered stable spin vectors by \eqref{eq:count}, then project onto the graph. Write \(C_1\) for the number of loops, \(C_2\) for the number of unordered pairs of distinct parallel edges, and \(C_j\), \(j\ge3\), for unoriented cycles on \(j\) distinct vertices, with edges distinguished. Write \((x)_a=x(x-1)\cdots (x-a+1)\). For every finite sequence of nonnegative integers \(a_1,\ldots,a_J\),
+\begin{equation}
+ \E_r\prod_{j=1}^J(C_j)_{a_j}\ \longrightarrow\
+ \prod_{j=1}^J\mu_{r,j}^{a_j},\qquad
+ \mu_{r,j}=\lambda_j(\tr M_g^j)^r,\quad \mu_{0,j}=\lambda_j .\label{eq:fac}
+\end{equation}
+To prove this under the double bias, condition on the table and on the neighbor-color assignment of every socket. The weight of a table before conditioning is exactly its term in \eqref{eq:count} divided by \(\E_0Y^2\). The matching inside each diagonal pool is uniform, and the matching across each off-diagonal pool is a uniform bijection. Different unordered color pairs are independent. Outside any fixed neighborhood of \(x_*\) the total mass is exponentially small by Section 3. Inside a sufficiently small closed neighborhood every pool is of size at least a fixed positive multiple of \(n\).
+
+For a cycle entering a vertex of color \(i\) from \(j\) and leaving toward \(l\), the row kernel at \(x\) is
+\[
+ K_{(j,i),(i,l)}(x)=
+ \frac{\sum_{u:\,\mathrm{center}(u)=i}x_u\,a_j(a_l-\mathbf1_{j=l})}
+ {(d-1)\sum_{u:\,\mathrm{center}(u)=i} x_u\,a_j}.
+\]
+It counts distinct incoming and outgoing socket choices. Prescribing a compatible pair across a pool of size \(m\) has conditional probability \(1/(m-O(1))\) after finitely many prescriptions; a diagonal pool excludes its socket itself as well. For one rooted oriented \(j\)-cycle, summing vertex choices supplies \(n\) times each row numerator. Matching supplies inverses of the pool sizes around the cycle. Canceling gives \((d-1)^j\tr K(x)^j\) up to additive \(O(1/n)\), uniformly on the stated neighborhood. Divide by \(2j\): a loop has two socket orientations; a parallel pair has two starting vertices and two choices of the initial edge. For a fixed collection using disjoint vertices the same calculation gives the product of these factors with additive \(O(1/n)\). Coincidences excluded in selecting vertices change only this error.
+
+In an overlapping collection at least one connected component contains two distinct circuits and hence has \(e\ge v+1\) for its edges and vertices. Every other component has \(e\ge v\). Repetitions of the identical cycle are excluded by the falling factorial. Two parallel pairs sharing an edge and a loop meeting a longer cycle satisfy the same excess bound. Each of the finitely many possible union patterns contributes \(O(n^v)n^{-e}=O(1/n)\): degrees are fixed and each required pair has conditional probability \(O(1/n)\). Off the neighborhood the statistic is bounded by a fixed polynomial of \(n\). On it the row kernel is continuous, and the tables concentrate at \(x_*\). At this type, conditioning on both incoming colors, the two outgoing colors at a distinct socket are independent by the product law on the ordered positions. Hence \(K\) is \(M_g\otimes M_g\) up to relabelling. This proves \eqref{eq:fac} for \(r=2\). For \(r=1\) the unique table has kernel \(M_g\); for \(r=0\) the uncolored kernel is \((1)\). This proves \eqref{eq:fac} for the three laws. All ordinary joint moments follow by factorial expansion and determine the joint independent Poisson law, including possible zero means.
+
+Set \(D=\{C_1+C_2=0\}\), exactly simplicity, and \(T=\prod_{j=3}^J(C_j)_{a_j}\). Multiply the lower and upper Bonferroni sums of orders \(2m+1,2m\) for \(\mathbf1_D\) by \(T\ge0\). The term of order \(a\) uses
+\(\binom{C_1+C_2}{a}=\sum_{i=0}^a (C_1)_i(C_2)_{a-i}/[i!(a-i)!]\).
+Apply \eqref{eq:fac} at fixed \(m\), then send \(m\) to infinity in the two exponential series. This gives
+\begin{equation}
+ \E_r[T\mathbf1_D]\longrightarrow
+ e^{-\mu_{r,1}-\mu_{r,2}}\prod_{j=3}^J\mu_{r,j}^{a_j},\qquad
+ \Prob_r(D)\longrightarrow e^{-\mu_{r,1}-\mu_{r,2}}>0. \label{eq:bon}
+\end{equation}
+Uniform integrability can also be verified directly. Since \((x)_a(x)_b=\sum_i {a\choose i}{b\choose i}i!(x)_{a+b-i}\), \(T^4\) has a finite nonnegative factorial expansion. Equation \eqref{eq:fac} bounds \(\sup_n\E_rT^4\), and \(\E_r[T^2\mathbf1_{\{T^2>L\}}]\le\sup_n\E_rT^4/L\). The positive denominators in \eqref{eq:bon} preserve this bound after conditioning for all sufficiently large \(n\).
+
+Under the simple-graph law \(\Prob_{\rm s}=\Prob_0(\cdot\mid D)\), \(\E_{\rm s}Y/\E_0Y=\Prob_1(D)/\Prob_0(D)\) has a finite positive limit. The second moment ratio acquires the factor \(\Prob_2(D)\Prob_0(D)/\Prob_1(D)^2\). Using \eqref{eq:bon} and \eqref{eq:cycles} gives
+\begin{equation}
+ L_g=\lim_n\frac{\E_{\rm s}Y^2}{(\E_{\rm s}Y)^2}
+ =\exp\!\left(\sum_{j\ge3}\lambda_j\delta_j^2\right)>1. \label{eq:simple}
+\end{equation}
+The strict inequality follows from the triangle term. In degree three \(\delta_2=1/8\) and \(\delta_1\) is \(1/2\) in F and \(-1\) in AF. The vanishing AF loop mean under the biased law is allowed by \eqref{eq:bon}.
+
+\section{From the moments to a typical exponential count}
+\pr\ Fix \(\epsilon>0\), \(b_n=e^{n(s_d-\epsilon)}\), \(Z=Y\mathbf1_{\{Y\ge b_n\}}\), and \(m_n=\E_{\rm s}Y=e^{ns_d+o(n)}\). We apply Janson and Wormald~\cite[Theorem 3.1]{jw} to \(Z\) and the cycles of lengths \(j\ge3\). Condition (i), independent Poisson limits and convergence of the means, follows from \eqref{eq:bon} with \(r=0\). For condition (ii) equation \eqref{eq:bon} gives \(\E_{\rm s}[YT]/m_n=\E_1[T\mid D]\to\prod_{j\ge3}\mu_{1,j}^{a_j}\). Moreover,
+\[
+ 0\le 1-\E_{\rm s}Z/m_n\le b_n/m_n,\qquad
+ 0\le \E_{\rm s}[(Y-Z)T]/m_n\le(b_n/m_n)\E_{\rm s}T\longrightarrow0.
+\]
+Thus the mixed factorial limit holds with numerator \(ZT\) and denominator \(\E_{\rm s}Z\). This checks condition (ii) for the actual truncated variable. Condition (iii) follows from the spectral bound preceding \eqref{eq:fac}. Condition (iv) follows from \(Z\le Y\), \(\E_{\rm s}Z/m_n\to1\) and \eqref{eq:simple}. Every \(1+\delta_j\) with \(j\ge3\) is positive: F supports an all-satisfied cycle, AF supports that pattern at even length, and at odd length one defect surrounded by satisfied edges. Each uses positive transitions \(Q'_{00},Q'_{01},Q'_{10}\). The cited theorem gives \(\Prob_{\rm s}(Z>0)\to1\), hence \(Y\ge b_n\) with high probability. Markov's inequality gives the upper bound in \eqref{eq:main}. A constant spin vector in F and a maximum cut in AF show \(1\le Y\le2^n\), so boundedness also gives \(L^1\) convergence. \rule{.6em}{.6em}
+
+\section{Reproducibility}
+The source archive is self-contained. From the directory containing this file, run
+\pathcode{python3 -B replay.py}. Python 3.10 or later and SymPy are required for the exact matrix check. Verify the stored files with \pathcode{shasum -a 256 -c SHA256SUMS}. The output of the included run is in \pathcode{replay.log}. The manuscript uses standard TeX fonts and builds with \pathcode{tectonic cubic.tex}. Install the matrix dependency with \pathcode{python3 -m pip install sympy}. Supply a writable temporary directory via \pathcode{TMPDIR} when the source tree is read-only. The launcher runs six isolated changes and requires a particular mathematical assertion for each rejection.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+File in \pathcode{checks/}& Mathematical role\\\midrule
+\pathcode{one_spin.py}, \pathcode{interval_normal.py}& F profile on the entire spin-density interval\\
+\pathcode{four_core.py}, \pathcode{local_box.py}& Four-variable cover and exact local uniqueness\\
+\pathcode{sixteen.py}& Independent unreduced sixteen-message proof\\
+\pathcode{lattice.py}& Tangent Hessian, parity lattice and two prefactors\\
+\pathcode{contracts.py}& Shared radius and exact terminal counts\\\bottomrule
+\end{tabular}
+\end{center}
+The analytic dependencies are \eqref{eq:count}, the boundary argument and both global checks, \eqref{eq:border}, \eqref{eq:fac}, and then \eqref{eq:bon} and \eqref{eq:simple}. Wormald~\cite[Theorems 2.5, 2.6, 4.1 and Lemma 4.4]{wormald} gives the baseline cycle laws and the general conditioning argument. Equation~\eqref{eq:bon} computes the simplicity factor for the second moment directly from the three biased probabilities. Sections 5 and 6 verify the hypotheses for the present truncated spin count. Theorems 3 and 4 of \cite{bgt} concern optimal objectives and finite-activity partition functions for the models specified there.
+
+\begin{thebibliography}{9}\small
+\bibitem{behrens} F. Behrens, G. Arpino, Y. Kivva and L. Zdeborov\'a.
+\emph{(Dis)assortative partitions on random regular graphs}. Table 2 and Conjecture 1.
+\href{https://arxiv.org/abs/2202.10379}{arXiv:2202.10379}.
+\bibitem{lefevre} A. Lef\`evre and D. S. Dean.
+\emph{Metastable states of a ferromagnet on random thin graphs}. Eur. Phys. J. B 21 (2001), 121--128.
+\href{https://arxiv.org/abs/cond-mat/0011265}{arXiv:cond-mat/0011265}.
+\bibitem{jw} S. Janson and N. C. Wormald.
+\emph{Rainbow Hamilton cycles in random regular graphs}. Theorem 3.1.
+\href{https://arxiv.org/abs/math/0508145}{arXiv:math/0508145}.
+\bibitem{wormald} N. C. Wormald.
+\emph{Models of random regular graphs}. Surveys in Combinatorics, 1999.
+\href{https://users.monash.edu/~nwormald/papers/regsurvey.pdf}{Author's manuscript}.
+\bibitem{bgt} M. Bayati, D. Gamarnik and P. Tetali.
+\emph{Combinatorial approach to the interpolation method and scaling limits in sparse random graphs}.
+\href{https://arxiv.org/abs/0912.2444}{arXiv:0912.2444}.
+\bibitem{ll} N. Linial and S. Louis. \emph{Asymptotically almost every \(2r\)-regular graph has an internal partition}. \href{https://arxiv.org/abs/1708.04162}{arXiv:1708.04162}.
+\bibitem{csoka} E. Cs\'oka, P. T. Fekete, Z. L. Nagy and L. Szemer\'edi \emph{Bisection width, max-cut and internal partitions of 5-regular graphs}. \href{https://arxiv.org/abs/2509.08531}{arXiv:2509.08531}.
+\bibitem{lz} S. Lin and Q. Zeng. \emph{Internal partitions of 5-regular and 8-regular graphs}. \href{https://arxiv.org/abs/2610.19014}{arXiv:2610.19014}.
+\bibitem{ackk} M. Anastos, O. Cooley, M. Kang and M. Kwan. \emph{Partitioning problems via random processes}. Theorem 1.5. \href{https://arxiv.org/abs/2307.06453}{arXiv:2307.06453}.
+\bibitem{chart} A. Coja-Oghlan et al. \emph{Charting the replica symmetric phase}. \href{https://arxiv.org/abs/1704.01043}{arXiv:1704.01043}.
+\end{thebibliography}
+\end{document}

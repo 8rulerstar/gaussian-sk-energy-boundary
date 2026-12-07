@@ -10,6 +10,8 @@ How large can the energy of a stable bisection be in the Gaussian Sherrington–
 
 **v0.3.0 addition:** [stable-counts/](stable-counts/README.md) contains separate proof drafts on the typical number of one-spin-flip stable states (Gaussian SK full cube, Bernoulli couplings, pure Ising p-spin). They await external review, and no claim of priority is made.
 
+**v0.4.0 addition:** [cubic-counts/](cubic-counts/README.md) contains a separate proof draft on the typical number of majority-stable spin configurations on uniform random cubic graphs (ferromagnetic and antiferromagnetic), with limiting rate (1/2)log(8/5) and interval certificates. It awaits external review, and no claim of priority is made.
+
 ## Main result
 
 The expected number of stable bisections gives an asymptotic upper bound on their maximum energy per spin. Let $h_*\simeq0.35131831$ be the threshold for existence of a stable bisection. For each fixed $0\le b<h_*$, the maximum converges in probability to the first-moment upper bound precisely when $b\ge b_\times$, where $b_\times\simeq0.28609368628$. Below $b_\times$, the maximum stays a positive distance below that bound with high probability. For small fixed $d=b_\times-b>0$, its deficit from the bound lies between $15.01470\,d^3$ and $6.809258\,d^2$ with high probability. The exact power remains open. In a floating-point model the second moment restricted to the no-outlier event is marginal at zero overlap with a small positive excess, so that route alone does not give $d^3$, but its behaviour is consistent with the lower-bound constant being exact (Remark 7.11; an earlier version of that remark reported a spurious positive curvature).

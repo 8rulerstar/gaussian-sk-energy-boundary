@@ -1,0 +1,23 @@
+[Baseline] one_spin.py
+[Interval certificate] 3 1 14 0.235001814622867776825468515574171032350444 0.235001814622867776825468515574171032350456 tail 0.00146800427440320829357594292765198023943611 FAIL bound reduced by .0001; positive excess lower 0.000099800332803094733903182717375928676832
+[Baseline] four_core.py
+[Interval certificate] h= 0 boxes 1923 leaves in local box 8
+[Interval certificate] h= 3 boxes 363 leaves in local box 3
+[Baseline] local_box.py
+[Interval certificate] h= 0 row-sum upper < 159473/1000000 and below requested threshold 1
+[Interval certificate] h= 3 row-sum upper < 130357/1000000 and below requested threshold 1
+[Baseline] sixteen.py
+[Interval certificate] 0 Counter({'open': 1831, 'infeasible': 1625, 'energy': 166, 'central': 34, 'central_with_solution': 7}) local full-message contraction 5189/123648
+[Interval certificate] 3 Counter({'open': 284, 'infeasible': 240, 'energy': 36, 'central': 8, 'central_with_solution': 1}) local full-message contraction 25/768
+[Interval certificate] complete lower-bound check passed at budget 25/64
+[Baseline] lattice.py
+[Proof] d=3 F: types=4,20 tangent=2,13 augmented indices=2,2 C1^2=4/3 C2^2=1048576/299943 local ratio squared=65536/33327 cycle budget squared=65536/33327 match=True
+[Proof] d=3 AF: types=4,20 tangent=2,13 augmented indices=2,2 C1^2=4/21 C2^2=1048576/3361743 local ratio squared=65536/7623 cycle budget squared=65536/7623 match=True
+[Mutation checks]
+[Expected rejection] four-variable equation | AssertionError: central leaf count mismatch: sign=0, counted=0, expected=8
+[Expected rejection] outer radius 1/16 | AssertionError: handoff exceeds certified central box
+[Expected rejection] local radius 1/16 | AssertionError: central Jacobian enclosure exceeds requested bound: sign=0, bound=13.2165801, requested=1
+[Expected rejection] local row-sum threshold | AssertionError: central Jacobian enclosure exceeds requested bound: sign=0, bound=0.159472714, requested=0.15
+[Expected rejection] sixteen-message height | AssertionError: central solution in retained box violates claimed lower bound
+[Expected rejection] cycle budget factor | AssertionError: cycle-to-lattice budget mismatch: sign=F, lattice=65536/33327, requested=1024001024/520734375
+[Interval certificate] all baseline checks and six expected rejections passed

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this material, please cite it using the metadata below."
 type: software
-title: "Stable states in the Gaussian SK model: the first-moment energy boundary for stable bisections and typical counts of one-spin-flip stable states (manuscripts and interval-arithmetic certificates)"
+title: "One-spin-flip stable states: the first-moment energy boundary for stable bisections in the Gaussian SK model, typical counts in SK and on random cubic graphs (manuscripts and interval-arithmetic certificates)"
 doi: 10.5281/zenodo.24935758
 authors:
   - family-names: Jang
