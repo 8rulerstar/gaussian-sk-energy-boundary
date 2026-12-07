@@ -1,0 +1,183 @@
+\subsection*{Interval proof on the zero-margin axis}
+
+Write $s=\phi(t)/\Phi(t)$, $r=s(t+s)$, $V=1-r$, $e=(t+s)/2$,
+$\lambda=e-s$, $W=e^2-s^2$ and
+$\Sigma=\log(2\Phi(t))+s^2/2-e^2$. Let $D=2e+V-2$.
+Here $\Phi_2(y,y;u)$ is the probability that both coordinates of a
+standard bivariate normal of correlation $u$ are at most $y$.
+For $w=(1+u)/2$ set
+\[
+ g(z,u)=-z^2/2+w\log\Phi_2(y,y;u),\qquad
+ y=z+2\lambda(1+u)/(1+u^2).
+\]
+For $|q|<1$ put
+\[
+ P(q)=\log 2+H((1+q)/2)-2W/(1+q^2)
+       +\sum_{u\in\{q,-q\}}\sup_z g(z,u),
+\]
+where the sum counts its two terms also at zero. This is the pair upper
+bound at tilt $\lambda/(1+q^2)$. Since $g_{zz}\le-1$, any real trial
+$z$ gives $\sup_v g(v,u)\le g(z,u)+g_z(z,u)^2/2$. This inequality
+allows the computer verification to use arbitrary shifts.
+
+Directed arithmetic gives the enclosures
+\[
+\begin{array}{c|c|c}
+ & t & e \\ \hline
+ \Sigma=0\text{ (lower edge)}
+ &[-.782277802,-.782277801]&[.28569774028,.28569774223]\\
+ D=0 &[1.088166367,1.088166368]&[.67213297563,.67213297632]
+\end{array}
+\]
+The script \texttt{axis\_ends.py} tests the defining signs on both sides.
+Indeed $\Sigma'=(s-e)V$, $(e-s)'=(1+r)/2>0$, and $e-s<0$ at the
+first root. Also $D=(t+s)(1-s)-1$, which is negative for $s\ge1$ and
+strictly increasing where $s<1$. These facts justify the interval
+endpoints used below.
+
+\paragraph{Central overlaps.}
+Let $z(u)=s+Au+Bu^2$. Determine $A,B$ by setting the linear and
+quadratic Taylor coefficients of $g_z(z(u),u)$ equal to zero.
+The constant term already vanishes and $g_{zz}(s,0)=-1-r<0$, so the
+definition is unique. For example $A=[s(1-r)-2\lambda r]/(1+r)$.
+Replace each optimized block in $P$ by $g+g_z^2/2$ at this trial,
+and call the resulting even analytic upper bound $U$. Then
+$U(0)=2\Sigma$ and
+\[
+ c_2=[q^2]U(q)=\frac{V[4e^2-(2-V)^2]}{2(2-V)}.
+\]
+Conditional on $D\le0$, the output gives the following upward-rounded bounds.
+\[
+\begin{array}{ccrrr}
+ t &0<|q|\le Q &\text{Taylor degree }N&
+ \text{accepted }t\text{-intervals}&(U(q)-2\Sigma)/q^4\ \le\\ \hline
+ [-.783,.8] &.02&32&39&-11.31252\\
+ {[.8,1.089]} &.15&36&12&-.02860249
+\end{array}
+\]
+For clarity, here are the recurrences and remainder used in the check.
+With $F=\Phi_2(y,y;u)$, the diagonal and correlation derivatives are
+\[
+ F_y=2\phi(y)\Phi(y\sqrt{(1-u)/(1+u)}),\qquad
+ F_u=\frac{\exp(-y^2/(1+u))}{2\pi\sqrt{1-u^2}} .
+\]
+Integrating $F_y y'(u)+F_u$ from $F(0)=\Phi(t)^2$ computes the
+coefficients of $F$ and hence those of $g$ and $g_z$ by truncated power
+series arithmetic. Here $F(0)$ denotes evaluation along the trial.
+On a complex disk $|u|\le R$ with $Q<R<1$, define
+\begin{align*}
+ m&=|A|R+|B|R^2,& h&=m+2|\lambda|R/(1-R),&p&=\inf\Phi(t),\\
+ a&=.4h\exp(h^2/2),& k&=\frac{.16R}{\sqrt{1-R^2}}\exp\!\left(\frac{h^2}{1-R}\right).
+\end{align*}
+The infimum and all magnitude bounds here are over the current real
+$t$-interval. We have $|y-t|\le h$, $|\Phi(y)-\Phi(t)|\le a$, and
+$|F-\Phi(y)^2|\le k$ by integrating $F_u$ at fixed $y$. For the last
+estimate use $\operatorname{Re}(y^2/(1+u))\ge-(\operatorname{Im}y)^2/(1-R)$,
+which follows by completing the square in $\operatorname{Re}y$.
+The code requires $p>a$ and $M=(p-a)^2-k>0$.
+Factoring $F=\Phi(t)^2[\Phi(y)/\Phi(t)]^2[F/\Phi(y)^2]$ and expanding
+the logarithms about one bounds $|\log F|$ by
+\[
+ L=-2\log p-2\log(1-a/p)-\log(1-k/(p-a)^2).
+\]
+Set $X=\sup s+m$, $Y=(\sup |t|+h)\sqrt{(1+R)/(1-R)}$, and
+$J=.8e^{h^2/2}(.5+.4Y e^{Y^2/2})/M$. Then $|F_y/F|\le J$ and $|U|$
+on the disk is bounded by
+\[
+ K=2\log 2-(1+R)\log(1-R)+2\sup|W|/(1-R^2)
+             +X^2+(1+R)L+[X+(1+R)J/2]^2 .
+\]
+After order $N$, Cauchy's inequality bounds the remaining even powers,
+after division by $q^4$, by
+$K(Q/R)^{N+2}/[Q^4(1-(Q/R)^2)]$.
+Use the signed fourth coefficient, the magnitudes of all later retained
+coefficients, and $\min(0,\sup c_2)/Q^2$ for the quadratic contribution
+to $(U-2\Sigma)/q^4$. The cap at zero uses $D\le0$.
+The verifier tries disk radii down to $.035$ in the first row and $.24$
+in the second row, subdividing the real $t$-interval if necessary.
+
+\paragraph{Intermediate overlaps.}
+On the full rectangle
+$[-.782277802,1.088166368]\times[.02,.9998]$ in $(t,q)$, the
+directed interval run covers 5,808 closed rectangles and gives
+\[
+                   P(q)-2\Sigma\le-2.82070\,10^{-10}.
+\]
+The unrounded maximum is in \texttt{axis-middle.csv}. For a rectangle
+of half-widths $(h_t,h_q)$, fix each trial shift at a numerical guess
+rounded to a decimal at its center. Write $B$ for the trial value
+of $P-2\Sigma$ and $d_\sigma$ for the corresponding shift gradients.
+A rigorous upper bound is the sum of the three expressions
+\begin{align*}
+ &B_c+h_t|B_{t,c}|+h_q|B_{q,c}|,\\
+ &\tfrac12\{h_t^2\max(0,\sup B_{tt})+
+       2h_th_q\sup|B_{tq}|+h_q^2\max(0,\sup B_{qq})\},\\
+ &\tfrac12\sum_\sigma
+  (|d_{\sigma,c}|+h_t\sup|\partial_t d_\sigma|+
+                          h_q\sup|\partial_q d_\sigma|)^2 .
+\end{align*}
+The subscript $c$ denotes the center and suprema run over the rectangle.
+For high positive overlap the minority-block probability can also be
+bounded using its Gaussian sum coordinate, or by one. In particular,
+for positive cutoff $c$, its optimized block is at most $-c^2/4$,
+obtained from
+$\Phi_2(z-c,z-c;u)\le\Phi((z-c)/\sqrt{w})$ and
+$\Phi(-a)\le\exp(-a^2/2)$ for $a\ge0$.
+The program accepts the first upper bound with a strictly negative
+right-hand side. It subdivides any rectangle for which all bounds fail.
+
+The arithmetic uses 42-digit outward-rounded decimal endpoints.
+At a real point $\Phi$ is evaluated by integrating the exponential
+series with its explicit Taylor remainder. For the bivariate CDF
+one uses
+\[
+ \Phi_2(y,y;u)=\Phi(y)-\frac1\pi
+ \int_0^{\sqrt{(1-u)/(1+u)}}\frac{e^{-y^2(1+v^2)/2}}{1+v^2}\,dv.
+\]
+The quadrature has 13 closed Newton--Cotes nodes, is exact through degree
+13 and uses panels of width at most $1/4$. On the disk of radius $.8$
+about each panel midpoint the integrand has modulus at most $25/9$.
+Thus its Taylor remainder on a panel of width $h$ is bounded by
+$(25/9)(h/1.6)^{14}/(1-h/1.6)$. Multiplying by the integration
+length and by one plus the sum of absolute normalized weights bounds the
+quadrature error. Floating-point guesses choose the shifts. The error bounds and the
+rectangle inequalities use interval arithmetic.
+
+The self-contained verifiers are \texttt{axis\_ends.py},
+\texttt{axis\_central.py} and \texttt{axis\_middle.py}.
+Their supporting \texttt{upstream/} modules are unmodified from commit
+\texttt{5287eb67}
+of the Gaussian SK energy-boundary repository. The supplement lists the full hash.
+
+\paragraph{Direct checks at the other ends of the fibers.}
+Let $G=\log(2\Phi(t))+s^2/2$. For fixed $t$ the endpoints above the
+axis have energies $e_A=\sqrt G$ or $e_S=(1+r)/2$.
+On the enclosing range from $t_L$ to $t_C$, 512 real intervals give
+$s''>.10469944$, $G>0$ and $r<1$. Thus $e_A'=s(1-r)/(2e_A)>0$ and
+$e_S'=-s''/2<0$. They exchange order at
+$.771416314493<t_\times<.771416314496$.
+The endpoint energy is $e_A$ below that root and $e_S$ above it.
+For these two curves replace $e$ in the central and intermediate
+formulae by $e_A(t)$ or $e_S(t)$ and use $b=2e-t-s$. Accordingly,
+the general shifted threshold is $y=z-b+2\lambda(1+u)/(1+u^2)$.
+On both curves $y(0)=t$ at the central trial and
+$|y(u)-t|$ obeys the same disk bound. For the rectangle proof at
+each variable $b$, differentiate both $b(t)$ and $e(t)$.
+The upper bounds obtained by \texttt{upper\_boundary.py} are
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{0<|q|\le .02}&
+   \multicolumn{2}{c}{.02\le |q|\le.9998}\\
+ &\#\text{ intervals}&(U-2\Sigma)/q^4\le&
+   \#\text{ rectangles}&P-2\Sigma\le\\ \hline
+ e_A&62&-.03908199&21889&-1.45996\,10^{-9}\\
+ e_S&76&-.00070209&21138&-1.53946\,10^{-12}
+\end{array}
+\]
+Both Taylor truncations have degree 32. The covering domains are
+$[-.782277802,.771416315]$ and $[.771416314,1.088166368]$.
+For the central bound the condition $D\le0$ is imposed, including on
+the tiny extensions of the annealed interval past its physical endpoints.
+Combined with the uniform near-diagonal certificate, these two
+direct checks give strictness at every upper fiber endpoint without
+using a previously certified interior band.

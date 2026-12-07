@@ -1,0 +1,47 @@
+Gaussian pure Ising p-spin: total one-spin-flip stable count
+==========================================================
+
+The included English manuscript is self-contained LaTeX. Its theorem is
+for each fixed p >= 3, on the full cube, at zero field and zero margin.
+The p-spin couplings index unordered sets of distinct vertices.
+All scripts use the Python standard library. Run from the p-spin-checks/
+directory with Python 3.10 or later, with assertions enabled.
+
+1. Reproduce both middle-overlap certificates and the scalar checks.
+
+       python3 replay.py
+
+   The common-shift calculation rebuilds 342 closed boxes using an
+   interval Riemann sum in correlation. It reproduces both tables in
+   reference/, checks that adjacent boxes meet, and checks the directed
+   lower/upper scalar comparisons needed for the endpoint bounds.
+   The second calculation replays 426 boxes at rational fixed trials
+   using a different orthant-probability integral. The two verifiers
+   share the elementary interval and one-dimensional normal routines.
+   The run also validates 27 exact rational finite-size covariance cases.
+
+2. Inspect the floating-point data independently of the certificates.
+
+       python3 numeric/sweep.py 2000
+       python3 numeric/validate.py
+
+   The first command recreates numeric/pair-grid.csv (67,966 rows) and
+   numeric/pair-summary.csv. The second recreates signed-sweep-summary.csv
+   and independently evaluates 238 test points. Those two commands
+   regenerate the included numerical data in place. The proof of strict
+   negativity has no dependency on the floating-point saddle solve.
+
+   The paper's Table 1 gives a signed summary for each of p=3,...,19.
+   Signed maxima there are grid maxima. All 17 true punctured-interval
+   suprema are zero and none is attained. Exact decimal endpoints for
+   the scalar exponent and directed upper bounds by box are in reference/.
+
+3. Typeset the single LaTeX source with a normal LaTeX installation
+   (for example, tectonic ../pure-p-spin-total-p3.tex). The main text proves
+   small- and large-overlap estimates and the high-probability upgrade.
+   The appendix gives the alternative interval certificate.
+
+interval_normal.py is distributed with its original MIT license in
+cert/upstream/. It comes from 8rulerstar/gaussian-sk-energy-boundary,
+commit 5287eb678613f5226db8f742e1a61c8999e90964. The numerical comparison
+is to Table 1 of McKenna and Wu, arXiv:2611.08374v1, p. 14.

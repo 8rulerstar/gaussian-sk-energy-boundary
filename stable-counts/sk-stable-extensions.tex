@@ -1,0 +1,646 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[letterpaper,left=.96in,right=.96in,top=.85in,bottom=.9in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\ifdefined\XeTeXversion
+\IfFileExists{Times New Roman.ttf}{%
+\DeclareFontFamily{TU}{countserif}{}%
+\DeclareFontShape{TU}{countserif}{m}{n}{<-> "[Times New Roman.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{m}{it}{<-> "[Times New Roman Italic.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{bx}{n}{<-> "[Times New Roman Bold.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{bx}{it}{<-> "[Times New Roman Bold Italic.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{b}{n}{<-> "[Times New Roman Bold.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{b}{it}{<-> "[Times New Roman Bold Italic.ttf]:mapping=tex-text"}{}%
+\renewcommand{\rmdefault}{countserif}}{}
+\fi
+\newcommand{\toprule}{\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf1}\newcommand{\bx}{b_\times}\newcommand{\Sig}{\Sigma_b}
+\newcommand{\ProofTag}{\textit{Proof}}\newcommand{\Cert}{\textit{Interval certificate}}
+\newcommand{\Num}{\textit{Numerical only}}
+\newcommand{\pin}{https://github.com/8rulerstar/gaussian-sk-energy-boundary/blob/5287eb678613f5226db8f742e1a61c8999e90964/manuscript.tex}
+\setlength{\emergencystretch}{2em}
+
+\title{Bernoulli couplings and pure higher-order interactions\\in single-spin stability counts}
+\author{Research supplement}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For symmetric Bernoulli couplings, we transfer the Gaussian annealed
+energy profile at fixed margins. For zero-margin weak single-flip stability
+we give a two-way comparison with the Gaussian model. Subject to the counting
+theorem in the companion research draft, this gives the same typical
+exponent throughout the uncorrelated energy interval, and the same strict
+upper bound on the correlated side. The argument repairs approximately
+stable states by maximizing on a small Hamming ball and bounds the
+multiplicity of the repair. For Gaussian pure $p$-spin interactions with
+distinct indices and $p\ge3$, we derive the annealed profile and a finite-size
+pair estimate near zero overlap. For each fixed $p\ge20$ this extends
+to equality of the annealed and typical exponents on a high-complexity
+energy region. At zero margin this region contains the total-count
+saddle for every such $p$. The intermediate overlaps at $p=3$ remain
+uncontrolled.
+\end{abstract}
+
+\paragraph{Inputs and conventions.}
+All logarithms are natural. In the quadratic model write
+$H(x)=\sum_{i<j}A_{ij}x_ix_j$, $e(x)=H(x)/n$ and
+$h_i=x_i(Ax)_i$ for a spin $x\in\{-1,1\}^n$. Write
+$\phi,\Phi$ for the standard normal density and distribution function,
+$w(b)=\log 2+\sup_z[-z^2/2+\log\Phi(z-b)]$, and
+$F_b(\lambda)=\lambda^2+w(b-2\lambda)$. For $e>b/2$ use
+\[
+ t+s=2e-b,\quad s=\phi(t)/\Phi(t),\quad
+ V=1-s(t+s),\quad D=2e+V-2,\quad
+ \Sigma_b(e)=\log(2\Phi(t))+s^2/2-e^2.
+\]
+A typical local exponent refers to $n^{-1}\log(1+X_n(b,(e-\eta,e+\eta)))$
+in probability as $n\to\infty$ then $\eta\downarrow0$; convergence in
+mean has the same order of limits. The Gaussian inputs are Theorem 1.2
+and the fixed-energy spectral bound (6) in the accompanying manuscript
+\emph{Typical counts of one-spin-flip stable states in the Gaussian
+Sherrington--Kirkpatrick model}. For $D>0$, put
+$\theta=e+\sqrt{e^2-(1-V)}$ and $\Delta_b(e)=\theta+1/\theta-2$.
+The comparisons below are analytic proofs in a research draft. The
+Gaussian input uses interval certificates and awaits external review.
+Section 2 uses the distinct-index normalization stated there.
+\section{Symmetric Bernoulli disorder}\label{sec:bernoulli}
+Let $A_{ij}=A_{ji}=\xi_{ij}/\sqrt n$ above a zero diagonal, with independent
+unbiased signs $\xi_{ij}$. Keep the full cube, $H(x)=ne(x)$ and $h_i$ as
+in the Gaussian model. Use $\ge b$ for stability, including ties.
+Write $X_n^B(b,I)$ for the count. The formulas for $F_b,\Sigma_b,D$
+in the following statements are the Gaussian formulas.
+
+\paragraph{Proposition (proof).}
+For every fixed $b,\lambda\in\mathbb R$ the Bernoulli hard annealed pressure
+equals $F_b(\lambda)$ in the limit. For every $e>b/2$ the local annealed
+exponent is $\Sigma_b(e)$ in the successive limits $n\to\infty$ and window
+width tending to zero. At $b=0$, throughout $\Sigma_0(e)>0$, $D(0,e)\le0$,
+the Bernoulli \emph{quenched} local count has typical exponent
+$\Sigma_0(e)$, with the same two-limit interpretation and convergence in
+mean as in the Gaussian model. At $b=0$, $D(0,e)>0$, the upper typical exponent is at most $\max(0,\Sigma_0(e)-\Delta_0(e)^2/4)$, where $2+\Delta_0(e)$ is the Gaussian tilted outlier location. In particular the logarithm of the total
+number of weak one-flip maxima divided by $n$ converges in probability and
+in mean to $w(0)$. The quenched assertion uses the Gaussian counting result
+for small positive margins as an input.
+
+\paragraph{Smooth replacement.}
+For a fixed spin vector, its one-candidate weight has the form
+\[
+ B_x=\exp\!\left(\lambda\sum_i h_i(x)+\sum_i v(h_i(x))+n u(e(x))\right),
+\]
+where $u,v$ and their first three derivatives are bounded, and $u,v$ can
+depend on the fixed parameters. Vary a single unscaled disorder variable
+$z=\xi_{ij}$ (or its Gaussian counterpart). Only two row arguments change,
+each with slope $\pm n^{-1/2}$, and the energy slope is $\pm n^{-3/2}$.
+The first three derivatives of $\log B_x$ are bounded in absolute value by
+$C_k n^{-k/2}$ for $k=1,2,3$. The same bounds hold for derivatives of
+$\log\sum_x B_x$: differentiate the logarithm to get Gibbs averages,
+the covariance of the first and second derivatives and the third centered
+moment of the first derivative. In particular, for the quenched pressure
+$n^{-1}\mathbb E\log\sum_x B_x$, replacement of one variable changes
+its value by at most $C n^{-5/2}$. Taylor expansion at zero cancels the
+first two moments and both third absolute moments are finite. Summing the
+$\binom n2$ errors gives $O(n^{-1/2})$. For Bernoulli input, changing
+one sign changes the normalized log partition function by at most
+$2 C_1 n^{-3/2}$. Revealing signs one by one gives variance $O(1/n)$
+by the sum of squared martingale differences.
+
+For the annealed comparison, $|B_x'''(z)|\le C n^{-3/2} B_x(z)$ and
+$B_x(z)\le B_x(0)\exp(C_1|z|/\sqrt n)$. Conditional on all other
+variables, Taylor's formula thus bounds the difference of the Bernoulli
+and Gaussian expectations by $C'n^{-3/2}B_x(0)$. Either conditional
+expectation is at least $B_x(0)\mathbb E\exp(-C_1|z|/\sqrt n)$,
+uniformly comparable to $B_x(0)$. The ratio is $1+O(n^{-3/2})$,
+uniformly in the other variables and the candidate. Integrate the other
+variables and sum over the candidates before taking the logarithm.
+Telescoping gives $O(n^{-1/2})$ for the difference of the normalized
+annealed log pressures. All constants here may depend on the smoothing
+parameters, which are held fixed while $n\to\infty$.
+
+\paragraph{Removing the cutoff smoothing for the annealed law.}
+Choose $0<r<1$ and a smooth function $w$ between $r$ and $1$, equal to
+$r$ on $(-\infty,b-\eta]$ and to $1$ on $[b,\infty)$. Apply the preceding
+argument to $v=\log w$, $u=0$. Gauge conjugation makes the one-state
+probability independent of the candidate. Tilting by
+$\exp(\lambda\sum_i h_i)$ leaves independent edges under the gauge
+$x=\mathbf1$. The events $A_i=\{h_i\ge b-\eta\}$ are increasing in
+these edges. For a product law any two increasing nonnegative functions
+have nonnegative covariance: in dimension one use the independent-copy
+identity, then condition on all but one variable and induct. In particular,
+writing $p_n=\mathbb P_\lambda(A_i)$, for each subset $S$ one has
+\[
+ \mathbb P_\lambda\Big(\bigcap_{i\in S} A_i\Big)
+ \le p_n^{-|S^c|}\,
+       \mathbb P_\lambda\Big(\bigcap_{i=1}^n A_i\Big).
+\]
+In the Bernoulli case each tilted edge has mean
+$\tanh(2\lambda/\sqrt n)$ and variance tending to one. The one-row sum
+has limiting distribution $N(2\lambda,1)$, as follows by expanding the
+log characteristic function of its $n-1$ bounded independent summands to
+second order. In the Gaussian case this limit follows from the exact
+shift. Hence $p_n\to\Phi(2\lambda-b+\eta)>0$. From
+$\mathbf1_{h_i\ge b}\le w(h_i)\le\mathbf1_{A_i}+r$ and expansion of the
+product, the normalized smooth pressure lies between the hard pressure at
+$b$ and the hard pressure at $b-\eta$ plus $\log(1+r/p_n)$. The scalar
+edge-tilt normalizing constants cancel in these inequalities. Use the
+comparison of smooth pressures in both directions, also with cutoff
+$b+\eta$. After $n\to\infty$, let $r\downarrow0$ and then $\eta\downarrow0$.
+Continuity of the Gaussian $F_b(\lambda)$ in $b$ proves the canonical
+annealed identity. There is no parity restriction at this step.
+
+For fixed $\lambda$ with $F_b'(\lambda)=2e$, ratios of the hard annealed
+canonical partition functions at $\lambda$ and $\lambda\pm v$ give
+exponentially small probabilities of $|e(x)-e|>\epsilon$ under the
+tilted one-state law: for either tail choose $v$ of small magnitude
+using differentiability. Undoing the tilt inside the window costs at
+most $2n|\lambda|\epsilon$ in addition to $2n\lambda e$. This proves
+the local hard annealed result, including negative exponents.
+Markov's inequality gives the corresponding upper typical bound wherever
+$\Sigma_b(e)>0$.
+
+\paragraph{A deterministic repair at zero margin.}
+Fix $\kappa>0$. There exists a deterministic
+constant $\rho=\rho(\kappa)>0$ such that, with probability tending to one, $\|A\|_{\rm op}\le8$ and,
+simultaneously for every $x$ and $|S|\le\rho n$,
+\[
+ |W_x(S)|\le\kappa |S|/8,\qquad
+ W_x(S)=\sum_{i<j\in S}A_{ij}x_i x_j .
+\]
+Indeed each fixed sum is sub-Gaussian with variance proxy
+$|S|(|S|-1)/(2n)$ by $\cosh t\le e^{t^2/2}$. The two-sided failure
+probability at $|S|\ge2$ is at most $2e^{-\kappa^2 n/64}$.
+Choose $H_2(\rho)+\rho\log2<\kappa^2/64$, with $H_2$ the binary entropy
+in nats and $\rho<1/2$, and union bound over supports and their internal
+signs. For the operator norm, the same moment bound for $v^{\mathsf T}Av$
+at a fixed unit vector has variance proxy at most $2/n$. On a $1/4$-net
+of size at most $9^n$, all absolute values are at most $4$ except with
+probability $2\exp[-(4-\log9)n]$. The net inequality gives the stated norm.
+
+Let $0<p<\rho$, and choose $\delta>0$ sufficiently small that
+$2\kappa\delta+16\sqrt\delta<\kappa p$. Suppose $h_i(x)\ge\kappa$
+except at at most $\delta n$ sites. The norm bound gives
+$\sum_i h_i(x)^2\le64n$. For $|S|=\lfloor pn\rfloor$, the state $x^S$
+obtained by flipping $S$ satisfies
+\[
+ H(x^S)-H(x)
+ =-2\sum_{i\in S}h_i(x)+4W_x(S)
+ \le-\tfrac32\kappa|S|+2\kappa\delta n+16n\sqrt\delta<0
+\]
+for large $n$. A maximizer $y$ of $H$ on this Hamming ball lies strictly
+in its interior and therefore has $h_i(y)\ge0$ for all $i$. Moreover
+$|e(y)-e(x)|\le16\sqrt p$ by the norm bound and
+$\|y-x\|_2\le2\sqrt{pn}$. Assign each starting state any such maximizer.
+Each image has at most $\exp(nH_2(p)+o(n))$ preimages, by the volume
+of its Hamming ball. The same disorder realization thus contains
+exponentially many weakly stable states whenever the approximate family
+has an exponent greater than $H_2(p)$.
+
+\paragraph{Transferring enough starting states.}
+Fix a target $e$ at $b=0$ with $D\le0$ and $\Sigma_0(e)>0$, an open
+window about $e$, and $0<a<\Sigma_0(e)$. Choose an interior $e'$ in this
+window with $D(0,e')<0$ and $\Sigma_0(e')>a$; at the transition use a
+slightly smaller energy. By continuity, choose $\kappa>0$ so that
+$D(2\kappa,e')<0$ and $\Sigma_{2\kappa}(e')>a+4\zeta$ for some
+$\zeta>0$. Fix two concentric smaller windows $\overline{I_0}\subset I_1$ about
+$e'$ with $\overline{I_1}$ inside the target window. Make $I_0$ sufficiently
+small that the Gaussian model has, with probability tending to one,
+at least $\exp(n(a+3\zeta))$ states of margin $2\kappa$ in $I_0$.
+This follows from the Gaussian gated counting theorem at strict $D<0$.
+Equivalently, the failure probability for any fixed $I_0$ is bounded
+by that for every smaller concentric gate; take the limsup in $n$ and
+then shrink the smaller gate.
+Choose $p<\rho$ so small that $H_2(p)<\zeta$ and
+$16\sqrt p$ is smaller than the distance from $I_1$ to the exterior of
+the target window. Choose $\delta$ as in the repair argument.
+
+Take smooth functions $0\le f,g\le1$ with $f=1$ on $(-\infty,\kappa]$,
+$f=0$ on $[2\kappa,\infty)$, $g=0$ on $I_0$ and $g=1$ off $I_1$.
+Use the smooth partition function with $v=-Kf$, $u=-Kg$, $\lambda=0$,
+where $K\min(\delta,1)>\log2+1$.
+Its normalized log is bounded between $\log2-2K$ and $\log2$. Each
+of the Gaussian hard-gate states has weight one, so the liminf of the
+Gaussian mean is at least $a+3\zeta$. Smooth replacement and the
+Bernoulli variance bound give a Bernoulli partition sum at least
+$\exp(n(a+2\zeta))$ with probability tending to one. The total
+contribution of states outside $I_1$ or with more than $\delta n$ rows
+below $\kappa$ is at most $2^n\exp[-Kn\min(\delta,1)]$. Each of the
+remaining states has weight at most one. Apply the deterministic repair
+and its multiplicity bound to get at least $\exp(na)$ weakly stable
+states in the target window, with probability tending to one. This proves
+the lower typical bound. The annealed result gives the matching upper
+bound in the local limit. Boundedness of the normalized log of one
+plus the count gives the two-limit mean assertion.
+
+At the maximum of the annealed energy profile for $b=0$ one has
+$\lambda=0$, $e=s=t$, and $D=2s-1-2s^2<0$. The local lower bound there
+and the canonical upper bound at $\lambda=0$ prove the total count
+claim. A global maximizer always exists, so the total count is positive.
+
+\paragraph{The strict-gap side at zero margin.}
+For $b=0$ one can run an upper comparison in the opposite direction, using a
+small \emph{negative} target margin in the Gaussian disorder. Fix
+$k>0$ and suppose a starting state $x$ has $h_i(x)\ge-k/2$ off at most
+$\delta n$ sites. Maximize
+\[
+       H_x^{(k)}(y)=H(y)+k\sum_i x_i y_i
+\]
+in a Hamming ball of radius $\lfloor pn\rfloor$ about $x$. At its boundary
+$H_x^{(k)}(x^S)-H_x^{(k)}(x)=-2\sum_{i\in S}(h_i(x)+k)+4W_x(S)$.
+The adjusted starting fields on the good sites are at least $k/2$.
+On the bad set the sum of their negative parts is at most $8n\sqrt\delta$
+under the norm event used above, since $k>0$. Apply the same sparse
+bound with $\kappa=k/2$ and choose $\delta$ small relative to $k,p$.
+Then the boundary lies strictly below the center. An interior maximum
+satisfies $h_i(y)+k x_i y_i\ge0$, hence $h_i(y)\ge-k$ for every site.
+The energy displacement for the original $H$ and the multiplicity bound
+are unchanged. Both sparse and norm bounds used here hold with the same
+proof for Gaussian disorder because its scalar moment generating function
+equals the sub-Gaussian upper bound.
+
+Let $I_0$ and $I_1$ be windows about $e$ of radii $\epsilon$ and
+$2\epsilon$. In the smooth partition function take a row weight equal
+to one for $h\ge0$ and $e^{-K}$ for $h\le-k/2$, and an energy weight
+equal to one on $I_0$ and $e^{-nK}$ off $I_1$. Choose smooth profiles
+between these values as in the lower comparison. Add a constant term
+one to each partition function, corresponding to an extra index of fixed
+weight; this leaves the smooth comparison and variance estimates valid.
+The Bernoulli hard count plus one in $I_0$ is bounded by this smooth
+partition function. On the Gaussian good-matrix event, with $K$
+as above, the latter is at most
+\[
+ 1+e^{-n}+\exp(n H_2(p)+o(n))\,
+ X_n^G\bigl(-k,(e-2\epsilon-16\sqrt p,e+2\epsilon+16\sqrt p)\bigr).
+\]
+Indeed each approximate state repairs to a hard configuration counted on
+the right, and the sum of the defective weights is at most $e^{-n}$.
+On the exceptional matrix event the normalized log is bounded by
+$n^{-1}\log(1+2^n)$. Thus the same lower-margin hard upper bound, plus
+$H_2(p)$, bounds the limsup of the soft quenched mean. The Bernoulli
+variance bound gives the corresponding upper estimate in probability.
+
+For $D(0,e)>0$, continuity gives $D(-k,e)>0$ for all sufficiently
+small $k$. The Gaussian outlier calculation in Section 5 of the companion
+manuscript applies to this slightly negative cutoff as well: a halfspace
+constraint remains convex, the gauge-fixed one-state tilt and
+conditional Gaussian matrix calculations are identical, and the outlier
+test uses only $2e+V_{-k}(e)>2$. Let $n\to\infty$, then shrink
+$\epsilon$ and $p$, with $k$ fixed; $K$ and $\delta$ are chosen for each
+fixed $p$ before $n\to\infty$. The Gaussian narrow-window upper bound
+and $H_2(p)\to0$ give $\max(0,\Sigma_{-k}(e)-\Delta_{-k}(e)^2/4)$.
+Finally let $k\downarrow0$ and use continuity of both scalar quantities.
+This proves the claimed strict upper bound at zero margin for Bernoulli
+disorder. It also identifies the failure of a typical annealed count
+there without a Bernoulli conditional matrix decomposition.
+
+\paragraph{Scope of the transfer.}
+At even $n$ every unscaled row sum is odd, so all these zero-margin
+maxima are strict. At odd $n$ all row sums are even and a site can be
+neutral. The ball argument proves weak stability at such sizes.
+For $b>0$ it still yields a zero-margin maximum; a local maximum on
+a Hamming ball need not have a positive prescribed margin. At positive margins this proof establishes the exact annealed profile. The corresponding Bernoulli quenched phase diagram remains undetermined.
+\section{Pure Ising interactions of order three and higher}
+\label{sec:pure-p}
+
+\paragraph{Model.}
+Fix an integer $p\ge3$, take $n>p$, and let $g_S$ be independent
+standard normals indexed by the $p$-element subsets of $[n]$. Put
+\[
+ a_n=\binom{n-1}{p-1}^{-1/2},\qquad
+ H(x)=a_n\sum_{|S|=p}g_S\prod_{i\in S}x_i,\qquad
+ h_i(x)=\tfrac12(H(x)-H(x^{(i)})).
+\]
+The energy per site is $e(x)=H(x)/n$, and $\sum_i h_i(x)=pH(x)$ exactly.
+This normalization gives unit field variance and $\operatorname{Var}H=n/p$.
+Let $X_p(b,I)$ count $x$ in the full cube with every $h_i(x)\ge b$
+and $e(x)\in I$. The total annealed rate below agrees, after rescaling the
+fields, with McKenna and Wu, Theorem~3.1 and Corollary~3.2. Jang's
+Lemma~11.1, Theorem~11.2, and Proposition~11.3 give the mixed-model
+covariance, balanced first moment, and reduced overlap curvature in a
+Gaussian process specified by its overlap covariance.
+Theorems~11.6 and~11.8 there give the pair representation under their
+overlap and tilt hypotheses. The distinct-index model here permits a
+finite-size likelihood comparison directly on the full cube.
+\href{https://arxiv.org/pdf/2611.08374}{McKenna and Wu, Sec.~3}.
+\href{https://github.com/8rulerstar/gaussian-sk-energy-boundary/blob/5287eb678613f5226db8f742e1a61c8999e90964/manuscript.tex\#L1372-L1588}{Jang, Sec.~11}.
+
+Overlap-resolved second moments for spherical critical-point counts were
+developed by \href{https://doi.org/10.1214/16-AOP1139}{Subag (2017)}
+for the pure spherical model, by \href{https://arxiv.org/abs/2109.03163}{Subag and Zeitouni}
+for all energy cutoffs at sufficiently high order, and by
+\href{https://arxiv.org/abs/2107.13138}{Kivim\"ae} for the bipartite spherical model.
+
+\paragraph{Annealed energy profile [proof].}
+For $e>b/p$ there is a unique $t$ with $t+s=pe-b$, where
+$s=\phi(t)/\Phi(t)$. Then
+\[
+ \lim_{\eta\downarrow0}\lim_{n\to\infty}n^{-1}
+ \log{\mathbb E}X_p(b,(e-\eta,e+\eta))
+     =\log(2\Phi(t))+\tfrac12s^2-\tfrac p2 e^2 .
+\]
+McKenna and Wu, \href{https://arxiv.org/pdf/2611.08374\#page=37}{Theorem~6.1 and Lemma~6.2, (70)--(73)},
+give the one-sided annealed exponent for gapped minima at $H_N/N\le-E$.
+After reversing the Hamiltonian, put $k=\sqrt{(p-1)!}$, the limiting
+Hamiltonian scale factor, $E=e/k$ and $\gamma=2b/k$. On their decreasing
+branch $E>E_\infty(p,\gamma)$, their $x=t$ and their expression
+$\log(2\Phi(x))+s^2/2-p!E^2/2$ gives the displayed rate since $p!E^2=pe^2$.
+Their cumulative exponent is constant up to $E_\infty$; the tilt below
+gives the shrinking-window profile on both sides.
+The local rate is $-\infty$ for $e\le b/p$. The total annealed rate is
+\[
+ \log 2+\sup_z\left\{\log\Phi(z-b)-\frac{z^2}{2(p-1)}\right\}.
+\]
+Indeed the covariance of the one-state field vector is
+$A=(1-c_n)I+c_n\mathbf1\mathbf1^{\mathsf T}$, where
+$c_n=(p-1)/(n-1)$. This follows by counting the tuples containing
+a fixed pair of sites. The common Gaussian shift has variance $c_n$,
+and the remaining independent noises have variance $1-c_n$.
+Weighting by $\exp(\alpha H)$ shifts every field mean by $\alpha$
+and multiplies the mass by $\exp(n\alpha^2/(2p))$.
+The resulting one-dimensional Gaussian integral, times $2^n$,
+has limiting log pressure per site
+\[
+ F(\alpha)=\log 2+\alpha^2/(2p)+
+ \sup_z\left\{\log\Phi(\alpha+z-b)-z^2/[2(p-1)]\right\}.
+\]
+Laplace's estimate follows from compact convergence of the log integrand
+and the uniform negative quadratic tail. The shift objective is strongly
+concave and its unique maximizer is $z=(p-1)s$, $t=\alpha+z-b$.
+Differentiation gives $F'(\alpha)=\alpha/p+s$. The map
+$t\mapsto t+s$ is strictly increasing from $0$ to infinity, since its
+derivative is the positive variance $1-s(t+s)$ of a truncated normal.
+At $F'(\alpha)=e$ one has $\alpha=p(e-s)$. Under the normalized tilt the
+probability of $|e(x)-e|>\eta$ is exponentially small by applying the
+exponential Markov bound with $F(\alpha\pm u)$ and small $u>0$.
+Undoing the tilt gives the displayed Legendre value $F(\alpha)-\alpha e$
+in shrinking windows. For a fixed window compactly contained in
+$(b/p,\infty)$, a finite covering by smaller windows and lower bounds
+at interior points give the supremum of this continuous rate over the
+window. Below $b/p$ there are no states. At $e=b/p$, first use any
+negative tilt, then let $\alpha\to-\infty$. The normal tail expansion
+gives $\log\Phi(t)+s^2/2=-\log|t|+O(1)$ and
+$|\alpha|(t+s)=O(1)$, so the limiting upper bound is $-\infty$.
+
+\paragraph{The central-overlap estimate [proof].}
+Let $I$ be a bounded energy interval with positive one-state probability,
+let $Z=X_p(b,I)$, and let $Y_q$ count its ordered pairs at attainable
+signed overlap $q$. There are $\delta_p>0$ and $C<\infty$ such that,
+for all sufficiently large $n$ and $|q|\le\delta_p$,
+\begin{equation}\label{eq:pcentral}
+ \left|\log\frac{\mathbb E Y_q}{(\mathbb E Z)^2}
+       -\log\!\left[2^{-n}\binom{n}{n(1+q)/2}\right]\right|
+       \le C\bigl(1+n|q|^p\bigr).
+\end{equation}
+The constant $C$ is uniform over all such gates in a fixed compact energy
+range. In particular the small-overlap exponent relative to the independent
+count has quadratic coefficient $-1/2$ on both sides of zero. This
+assertion holds for upper and lower limiting rates and needs no assumption
+of smoothness of a global pair formula.
+
+Gauge the first spin to $\mathbf1$ and put $\varepsilon_i=x_i y_i$.
+The cross-covariance of the two field vectors is symmetric, with
+\[
+ B_{ij}=a_n^2\sum_{S\supseteq\{i,j\},\ |S|=p}\prod_{k\in S}\varepsilon_k,
+ \qquad B\mathbf1=p\,\operatorname{diag}(B),
+\]
+where $\operatorname{diag}(B)$ denotes the vector of diagonal entries.
+Set $T=A^{-1/2}BA^{-1/2}$. With constants depending only on $p$,
+\begin{align*}
+ \|T\|_{\rm op}&\le C_p(|q|^{p-2}+1/n),\\
+ \operatorname{tr}T^2+\|T\mathbf1\|^2
+        &\le C_p(1+n|q|^{2p-2}),&
+ |\mathbf1^{\mathsf T}T\mathbf1|&\le C_p(1+n|q|^p).
+\end{align*}
+Indeed a fixed $k$-fold product sampled without replacement, omitting
+at most two specified sites, has mean $q^k+O(1/n)$. Sampling independently
+from all sites has collision or omission probability $O(1/n)$.
+Thus $|B_{ii}|\le C_p(|q|^{p-1}+1/n)$ and
+$|B_{ij}|\le (C_p/n)(|q|^{p-2}+1/n)$ for $i\ne j$.
+Row sums in absolute value and squared entries give the operator and
+Frobenius bounds. Also $\mathbf1^{\mathsf T}B\mathbf1
+=p^2 a_n^2\sum_{|S|=p}\prod_{i\in S}\varepsilon_i$.
+Use $A\mathbf1=p\mathbf1$ and $\|A^{-1/2}\|_{\rm op}=O(1)$ to obtain
+all three estimates. For $p=3$ the off-diagonal cross-covariance is
+$O(|q|/n+1/n^2)$. Bounding every direction by the operator norm would
+lose the quadratic coefficient.
+
+Under the independent two-state reference law let $U,V$ be the fields
+multiplied by $A^{-1/2}$ and conditioned on their respective one-state
+gates. They are independent standard Gaussian vectors conditioned on
+the same convex set. Each has mean $m=\kappa\mathbf1$ by permutation
+invariance, with $|\kappa|\le\sqrt p\sup_{a\in I}|a|$ by the energy
+identity. Each centered vector is $1$-subgaussian in every direction.
+Indeed, for standard Gaussian $G$ and a convex set $K$, the function
+$v\mapsto\log\mathbb P(G+v\in K)$ is concave by Pr\'ekopa's marginal
+theorem (Theorem~6 of \emph{On logarithmic concave measures and
+functions}, 1973). Its tangent at zero has slope
+$\mathbb E[G\mid G\in K]$. Completing the square gives
+$\mathbb E\exp(v^{\mathsf T}(U-m))\le\exp(\|v\|^2/2)$
+and $v^{\mathsf T}\operatorname{Cov}(U)v\le \|v\|^2\ \text{for all }v$. The symbol $I$ in a matrix
+formula denotes the identity.
+
+Take $\delta_p$ small enough that $\|T\|_{\rm op}\le1/4$.
+The ratio of the joint two-state gate probability to the product of
+the one-state probabilities is the expectation under the reference law of
+\[
+ L=\det(I-T^2)^{-1/2}\exp\bigl(
+ U^{\mathsf T}DV-\tfrac12 U^{\mathsf T}TD U
+                -\tfrac12 V^{\mathsf T}TD V\bigr),\qquad
+ D=T(I-T^2)^{-1}.
+\]
+This follows by inverting the standardized block covariance with identity
+diagonal blocks and off-diagonal blocks $T$. The matrix $TD$ is positive
+semidefinite. Jensen's inequality and the covariance bound give
+$\log\mathbb E L\ge m^{\mathsf T}Dm-\operatorname{tr}(TD)-m^{\mathsf T}TDm$.
+For the upper bound discard the two nonpositive quadratic terms.
+First integrate the subgaussian bound over $V$ at fixed $U$. Represent
+$\exp(\|DU\|^2/2)$ as $\mathbb E_G\exp(G^{\mathsf T}DU)$ with an
+independent standard Gaussian $G$, then apply the subgaussian bound
+to $U$. The remaining Gaussian integral gives
+\[
+ \log\mathbb E\exp(U^{\mathsf T}DV)\le
+ m^{\mathsf T}Dm+\tfrac12\|Dm\|^2-\tfrac12\log\det(I-D^2)
+ +\tfrac12 v^{\mathsf T}(I-D^2)^{-1}v,\qquad v=(D+D^2)m .
+\]
+Both log determinants are bounded in absolute value by
+$C\operatorname{tr}T^2$ since $\|T\|_{\rm op}\le1/4$.
+Also $D-T=T^3(I-T^2)^{-1}$, so replacing $m^{\mathsf T}Dm$ by
+$m^{\mathsf T}Tm$ costs at most $C\|Tm\|^2$.
+The remaining quadratic costs are bounded by
+$C(\operatorname{tr}T^2+\|Tm\|^2)$.
+This proves $|\log\mathbb E L|\le C(1+n|q|^p)$. Multiplication by
+the exact ordered-pair multiplicity proves \eqref{eq:pcentral}.
+
+Stirling's formula gives the relative exponent
+$-q^2/2+O(|q|^p+q^4)$ as $q\to0$, since the binary entropy has
+quadratic coefficient $-1/2$. After decreasing $\delta_p$ if necessary
+for the given compact energy range, the sum over $|q|\le\delta_p$ of
+$\mathbb E Y_q/(\mathbb E Z)^2$ is bounded uniformly in $n$:
+the binomial mass is at most $C n^{-1/2}\exp(-nq^2/2)$ there.
+No spin-reversal symmetry was used. For odd $p$, $H(-x)=-H(x)$ and
+the signed fields reverse under $x\mapsto-x$, so the two outer overlap
+ranges require separate consideration.
+
+\paragraph{Endpoints at positive complexity [proof].}
+If $\liminf_n n^{-1}\log\mathbb E Z=\sigma>0$, choose
+$0<\beta<1/2$ with $-\beta\log\beta-(1-\beta)\log(1-\beta)<\sigma$.
+Each first spin has at most $2\sum_{k\le\beta n}\binom nk$ partners
+at $|q|\ge1-2\beta$, whether or not the partners are admissible.
+Thus these overlaps contribute exponentially little to
+$\mathbb E Z^2/(\mathbb E Z)^2$. This estimate covers both endpoints
+also for odd $p$, without identifying their exact pair laws.
+
+\paragraph{Amplification with slack [proof].}
+For a gate $(L,U)$ let $T_m$ be the $m$-th largest, over the cube,
+of $\min\{\min_i(h_i(x)-b),e(x)-L,U-e(x)\}$. It is Lipschitz
+and piecewise affine. Outside finitely many hyperplanes of ties between
+distinct affine forms, its gradient equals either a single row gradient
+or an energy gradient. Row supports distinguish their sites and the
+joint law is invariant under site permutations. The derivative in the
+coordinate $g_S$ contributed by an active row has magnitude at most
+$a_n$ and is nonzero with probability at most $p/n$. The energy
+contribution has magnitude at most $a_n/n$. By the Gaussian
+Ornstein--Uhlenbeck variance identity and hypercontractivity, in any
+dimension $\operatorname{Var}(F)\le\int_0^1\sum_S
+\|\partial_S F\|_{1+u}^2\,du$; this follows by integrating
+$-d\|P_v F\|_2^2/dv=2e^{-2v}\sum_S\|P_v\partial_SF\|_2^2$
+and using $\|P_v g\|_2\le\|g\|_{1+e^{-2v}}$.
+Both Gaussian identities were proved in Lemma 3.1 of the companion manuscript.
+Thus splitting the two gradient contributions gives
+\[
+ \operatorname{Var}(T_m)\le 2\binom np a_n^2
+ \left[\int_0^1(p/n)^{2/(1+u)}\,du+n^{-2}\right]
+ \le \frac{4}{\log(n/p)}+\frac{2}{pn}.
+\]
+Indeed $\binom np a_n^2=n/p$ and
+$(1-u)/(1+u)\ge(1-u)/2$. These bounds are uniform in $m,b,L,U$.
+Consequently $\liminf_n\mathbb P(T_{m_n}\ge d)>0$ for a fixed $d>0$
+implies that $\mathbb P(T_{m_n}>0)\to1$, by applying Chebyshev first
+to the mean and then to the probability of $T_{m_n}\le0$.
+
+\paragraph{A region of quenched--annealed equality for large $p$ [proof].}
+Write $\sigma_p(b,e)$ for the annealed profile above, and put
+$h_{1/4}=-\tfrac14\log(\tfrac14)-\tfrac34\log(\tfrac34)$.
+For every fixed integer $p\ge20$, $b\ge0$, and $b/p<e<1$ with
+$\sigma_p(b,e)>h_{1/4}$, the local typical value equals
+$\sigma_p(b,e)$. Precisely, $n^{-1}\log(1+X_p(b,(e-\eta,e+\eta)))$
+converges in probability and in $L^1$ to this value in successive
+limits $n\to\infty$, $\eta\downarrow0$.
+
+Here is a uniform estimate of the intermediate overlaps needed for
+this assertion. For this paragraph $O_p(1)$ means a deterministic
+constant depending only on the fixed integer $p$, uniformly in $q,n$
+and in energy gates contained in $[-1,1]$. Sampling distinct sites in
+the covariance calculation above gives
+\[
+ B_{ii}=\varepsilon_i q^{p-1}+O_p(1/n),\qquad
+ B_{ij}=\frac{p-1}{n-1}\varepsilon_i\varepsilon_j
+           \bigl(q^{p-2}+O_p(1/n)\bigr)\quad(i\ne j).
+\]
+For $n\ge2p$ we have $\|A^{-1/2}\|_{\rm op}^2\le2$.
+The absolute row sum bound gives
+$\|T\|_{\rm op}\le 2p|q|^{p-2}+O_p(1/n)$.
+The squared diagonal entries of $B$ sum to
+$n|q|^{2p-2}+O_p(1)$, and its squared off-diagonal entries sum to
+$O_p(1)$. From $B\mathbf1=p\operatorname{diag}(B)$ and
+$\mathbf1^{\mathsf T}T\mathbf1
+=n\binom np^{-1}\sum_{|S|=p}\prod_{i\in S}\varepsilon_i$, it follows that
+\[
+ \operatorname{tr}T^2\le 4n|q|^{2p-2}+O_p(1),\quad
+ \|T\mathbf1\|^2\le2pn|q|^{2p-2}+O_p(1),\quad
+ |\mathbf1^{\mathsf T}T\mathbf1|\le n|q|^p+O_p(1).
+\]
+For $p\ge20$ and $|q|\le1/2$ the operator norm is at most $1/4$ for
+all sufficiently large $n$. The preceding Gaussian integral gives the
+explicit upper bound
+\[
+ \log\mathbb E L\le |m^{\mathsf T}Tm|+
+          3\operatorname{tr}T^2+3\|Tm\|^2 .
+\]
+Indeed $\|D\|\le4/15$, $\|Dm\|\le(16/15)\|Tm\|$,
+$|m^{\mathsf T}(D-T)m|\le(4/15)\|Tm\|^2$, and the two occurrences
+of $-\log\det(I-K^2)$ are bounded by
+$\operatorname{tr}(K^2)/(1-\|K\|^2)$ for $K=T,D$.
+Using $|\kappa|^2\le p$ bounds the log ratio by
+\[
+ n\left[p|q|^p+(12+6p^2)|q|^{2p-2}\right]+O_p(1)
+ \ \le\ nq^2/4+O_p(1).
+\]
+For the last inequality it suffices that
+$(p+12+6p^2)2^{2-p}<1/4$. It holds at $p=20$ and its left-hand
+side decreases thereafter. Consequently the binomial mass bound
+gives a bounded sum of normalized pair contributions at
+$|q|\le1/2$. The Hamming estimate with $\beta=1/4$ controls every
+remaining overlap whenever the gate has annealed rate greater than
+$h_{1/4}$.
+
+For a fixed sufficiently small target window around $e$, choose a
+strictly narrower window with the same center and raise $b$ slightly
+to $b'>b$. Continuity of $\sigma_p$ keeps its value at $(b',e)$
+above $h_{1/4}$ and arbitrarily close to $\sigma_p(b,e)$. Both gates
+can be kept inside $[-1,1]$. The first moment of the stricter unweighted
+count has exponential rate at least $\sigma_p(b',e)$. Its normalized
+second moment is bounded by the two estimates just proved.
+Paley--Zygmund therefore gives a positive lower probability of
+at least $\exp(n(\sigma_p(b,e)-\epsilon))$ states for every fixed
+$\epsilon>0$ after choosing $b'$ close enough. The margin increment
+and the difference in the two window radii supply a fixed positive
+slack $d$ for $T_m$, where $m=\lfloor\exp(n(\sigma_p(b,e)-\epsilon))\rfloor$
+for small $\epsilon$. Amplification proves the lower bound with
+probability tending to one. Markov's inequality and continuity of
+the one-state rate prove the upper bound as the target width tends
+to zero. The logarithm divided by $n$ is uniformly bounded.
+
+The same estimates allow the certified complexity cutoff to decrease
+with $p$. For any $p\ge3$ define
+\[
+ \rho_p=\bigl[4(p+12+6p^2)\bigr]^{-1/(p-2)},\qquad
+ \beta_p=(1-\rho_p)/2,\qquad
+ h(\beta)=-\beta\log\beta-(1-\beta)\log(1-\beta).
+\]
+The above proof gives equality at every interior point with
+$\sigma_p(b,e)>h(\beta_p)$. Indeed $2p\rho_p^{p-2}<1/4$ and
+$(p+12+6p^2)\rho_p^{p-2}=1/4$. These inequalities give exactly the
+operator-norm estimate and the absorption of the likelihood cost by
+$nq^2/4$ for every $|q|\le\rho_p$. Stirling's prefactor is uniform
+on this interval for each fixed $p$. The remaining overlaps have
+Hamming cost $h(\beta_p)$. Also a positive annealed rate already
+implies $|e|<1$ because
+$G(t)=\log(2\Phi(t))+s^2/2$ has derivative $s[1-s(t+s)]>0$ and
+limit $\log2$ at infinity. Finally
+$1-\rho_p\le\log[4(p+12+6p^2)]/(p-2)$, hence
+$h(\beta_p)=O((\log p)^2/p)$. Given any fixed $\epsilon>0$,
+once $p$ is large enough every point of annealed complexity at least
+$\epsilon$ satisfies this sufficient condition. This statement always
+takes $n\to\infty$ with $p$ fixed.
+
+In particular, for each fixed $b\ge0$ the \emph{total} count has
+quenched exponent equal to its annealed exponent for every sufficiently
+large fixed $p$ (with $n\to\infty$ first). Indeed its annealed rate
+is at most $\log2$ and tends to $\log2$ as $p\to\infty$ by first using
+any fixed large trial shift $z$ and then letting $z\to\infty$.
+At zero tilt the maximizing energy is $e_*=s(t)$ with
+$b+t=(p-1)s(t)$. Thus $t\to\infty$ and $e_*\to0$ as $p\to\infty$.
+The annealed exponent at $e_*$ equals the total exponent. Eventually
+$e_*<1$ and $\sigma_p(b,e_*)>h_{1/4}$, so the proved local lower
+bound applies; the total first moment gives the matching upper bound.
+
+
+\paragraph{A zero-margin witness [interval certificate].}
+For $p=20$, $b=0$, the trial $z=1.8$ gives
+$\log(2\Phi(1.8))-1.8^2/38>.5712923187$, while
+$h_{1/4}<.5623351447$. These inequalities are checked with directed
+intervals by the accompanying program \textnormal{high\_order\_witness.py}.
+The same trial value increases with $p$. At the zero-tilt saddle,
+$t=(p-1)s(t)>0$ and $0<e_*=s(t)<s(0)<1$, so the global total-count
+exponent at $b=0$ equals its annealed value for every fixed $p\ge20$.
+\paragraph{Unresolved range.}
+The threshold $20$ and the cutoff $h_{1/4}$ are sufficient for this
+proof; they are not asserted to be sharp. In particular at $p=3$ the
+central and endpoint bounds leave a compact interval of intermediate
+signed overlaps uncontrolled. These results do not determine a complete
+pure-$p$ quenched phase diagram. The decimal witness is interval-certified; the sufficient large-order bounds are analytic.
+\end{document}

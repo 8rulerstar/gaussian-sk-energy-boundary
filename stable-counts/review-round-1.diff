@@ -1,0 +1,193 @@
+--- a/sk-stable-counts.tex
++++ b/sk-stable-counts.tex
+@@ -40,8 +40,10 @@
+ and $0.6721329764$. The proof combines full-cube Gaussian concentration,
+ interval bounds for the zero-margin pair rate, and convex interpolation
+ along three directly certified boundary curves. A spectral test supplies the strict
+-upper bound. We distinguish these results from the open problem of
+-evaluating the quenched exponent on the correlated side.
++upper bound. Above the Parisi ground-state depth the count vanishes with
++high probability. The exact exponent in the remaining correlated region
++is unresolved here. At zero margin, De Chirico and Leuzzi give a related
++one-step replica-symmetry-breaking prediction for marginal TAP states.
+ \end{abstract}
+ 
+ \section{The full-cube counting problem}
+@@ -68,7 +70,11 @@
+  u=t+s,\quad V=1-su,\quad G=\log(2\Phi(t))+s^2/2,\quad
+  \Sig(e)=G-e^2,\quad D=2e+V-2,\quad \lambda=e-s .
+ \end{equation}
+-Here $\Sig$ always denotes the \emph{annealed} exponent. For $\eta>0$ write
++Here $\Sig$ always denotes the \emph{annealed} exponent. For $p=2$, after
++reversing the sign of the Hamiltonian, the decreasing branch of the
++one-sided gapped-minima exponent of McKenna and Wu
++\cite[Theorem~6.1 and Lemma~6.2, (70)--(73)]{mw} equals \eqref{eq:pars}
++with their $E=e$ and $\gamma=2b$. For $\eta>0$ write
+ $Y_{n,\eta}=n^{-1}\log(1+X_n(b,(e-\eta,e+\eta)))$.
+ A local typical value $a$ means $\lim_{\eta\downarrow0}\limsup_n
+ \PP(|Y_{n,\eta}-a|>\epsilon)=0$ for each $\epsilon>0$. This definition
+@@ -104,7 +110,8 @@
+ maximum friendliness. Their Lemmas 3.2--3.3 bound the second moment by a
+ constant times the squared first moment there. Their vertex-isoperimetric
+ Theorem 2.2 upgrades positive probability to high probability in their
+-existence Theorem 1.3 \cite{mss}. For an even balanced signing and
++existence Theorem 1.3 \cite{mss}. Their Theorem 1.3 and second-moment
++Lemma 3.3 are conditional on their numerical Assumption 1.5. For an even balanced signing and
+ $J_{ij}=2A^{\rm graph}_{ij}-1$ off the diagonal, the signed local field
+ is $(2F_i+1)/\sqrt N$, where $F_i$ is the number of neighbors on one's
+ own side minus the number across. Their graph model therefore connects
+@@ -168,7 +175,9 @@
+ Undoing the tilt within a gate of radius $\eta$ costs at most
+ $2n|\lambda|\eta$ in addition to $2n\lambda e$. This gives the local
+ annealed exponent, and covering an interval by finitely many small gates
+-gives the maximum of $\Sig$ over its closure. Also $\partial_e\Sig=-2\lambda$.
++gives the maximum of $\Sig$ over its closure. The one-sided exponent
++of \cite[Lemma~6.2, (71)--(73)]{mw} is constant up to $E_\infty(2,2b)$
++and equals this local expression on its decreasing branch. Also $\partial_e\Sig=-2\lambda$.
+ Strict increase of $e$ in $\lambda$ follows from $d\lambda/dt=(2-V)/2$ and
+ $de/dt=V/2$ at fixed $b$. Thus $\Sig$ is strictly concave.
+ 
+@@ -525,8 +534,14 @@
+ \centering\includegraphics[width=.92\linewidth]{sk-stable-phase-diagram.pdf}
+ \caption{Full cube, positive annealed complexity. Region assignment is a
+ proof using interval certificates. Curve coordinates in this rendering are
+-floating-point evaluations. Orange gives a strict upper bound on the local
+-quenched exponent; its value throughout the orange region remains unknown.
++floating-point evaluations. Orange gives a strict upper bound. The hatching marks
++$e>P_{\rm SK}$, where $P_{\rm SK}\simeq0.76317$ is the Parisi ground-state depth.
++There $\max_x e(x)\to P_{\rm SK}$ implies that every sufficiently narrow fixed
++window is empty with high probability, so the local $n^{-1}\log(1+X)$
++has value zero for every $b\ge0$. The hatched part reaches $b\simeq0.161$
++in the plot. The exact exponent in the remaining orange region is
++unresolved here. At $b=0$ a related 1RSB prediction for marginal TAP
++states is given by De Chirico and Leuzzi (Fig.~2 and Table~I).
+ The outer boundary gives the zeros of the annealed exponent.}\label{fig:phase}
+ \end{figure}
+ \paragraph{Reading the phase diagram.}
+@@ -544,7 +559,13 @@
+ since the only possible crossing with $D=0$ is on the upper branch.
+ Here $e_{\rm sp}$ is the unique zero of $2e+V_b(e)-2$ and
+ $\bx$ satisfies $e_{\rm sp}(\bx)=e_+(\bx)$. Figure~\ref{fig:phase}
+-shows these intervals. At $b=0$ the lower zero lies in
++shows these intervals. For the cutoff $P_{\rm SK}$ see
++\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p04.pdf}{Talagrand's Parisi formula, Theorem~1.1}. The
++\href{https://arxiv.org/pdf/1606.05335\#page=3}{ground-state theorem of Auffinger and Chen (Theorem~1)}
++gives the zero-temperature formula directly. For $e>P_{\rm SK}$ take any
++$0<\eta<e-P_{\rm SK}$. The numerical depth and the zero-temperature 1RSB
++prediction are compared in \href{https://arxiv.org/pdf/2609.04006\#page=4}{De Chirico and Leuzzi, Table~I}.
++At $b=0$ the lower zero lies in
+ $[.28569774028,.28569774223]$ and the transition in
+ $[.67213297563,.67213297632]$ (\Cert). The outer upper
+ zero at $b=0$ is about $.790668$, $h_*\simeq .35131831$,
+@@ -1132,6 +1153,6 @@
+ \href{https://arxiv.org/pdf/1712.07775}{Theorem 1}.
+ \bibitem{mw} B. McKenna and Q. Wu, \emph{A simple approach to the complexity
+ of mean field Ising spin glasses}.
+-\href{https://arxiv.org/pdf/2611.08374}{Theorem 3.1 and Corollary 3.2}.
++\href{https://arxiv.org/pdf/2611.08374}{Theorems 3.1 and 6.1, Corollary 3.2 and Lemma 6.2}.
+ \end{thebibliography}
+ \end{document}
+--- a/sk-stable-extensions.tex
++++ b/sk-stable-extensions.tex
+@@ -327,6 +327,12 @@
+ \href{https://arxiv.org/pdf/2611.08374}{McKenna and Wu, Sec.~3}.
+ \href{https://github.com/8rulerstar/gaussian-sk-energy-boundary/blob/5287eb678613f5226db8f742e1a61c8999e90964/manuscript.tex\#L1372-L1588}{Jang, Sec.~11}.
+ 
++Overlap-resolved second moments for spherical critical-point counts were
++developed by \href{https://doi.org/10.1214/16-AOP1139}{Subag (2017)}
++for the pure spherical model, by \href{https://arxiv.org/abs/2109.03163}{Subag and Zeitouni}
++for all energy cutoffs at sufficiently high order, and by
++\href{https://arxiv.org/abs/2107.13138}{Kivim\"ae} for the bipartite spherical model.
++
+ \paragraph{Annealed energy profile [proof].}
+ For $e>b/p$ there is a unique $t$ with $t+s=pe-b$, where
+ $s=\phi(t)/\Phi(t)$. Then
+@@ -335,6 +341,14 @@
+  \log{\mathbb E}X_p(b,(e-\eta,e+\eta))
+      =\log(2\Phi(t))+\tfrac12s^2-\tfrac p2 e^2 .
+ \]
++McKenna and Wu, \href{https://arxiv.org/pdf/2611.08374\#page=37}{Theorem~6.1 and Lemma~6.2, (70)--(73)},
++give the one-sided annealed exponent for gapped minima at $H_N/N\le-E$.
++After reversing the Hamiltonian, put $k=\sqrt{(p-1)!}$, the limiting
++Hamiltonian scale factor, $E=e/k$ and $\gamma=2b/k$. On their decreasing
++branch $E>E_\infty(p,\gamma)$, their $x=t$ and their expression
++$\log(2\Phi(x))+s^2/2-p!E^2/2$ gives the displayed rate since $p!E^2=pe^2$.
++Their cumulative exponent is constant up to $E_\infty$; the tilt below
++gives the shrinking-window profile on both sides.
+ The local rate is $-\infty$ for $e\le b/p$. The total annealed rate is
+ \[
+  \log 2+\sup_z\left\{\log\Phi(z-b)-\frac{z^2}{2(p-1)}\right\}.
+--- a/REPRODUCE-SK.txt
++++ b/REPRODUCE-SK.txt
+@@ -38,7 +38,8 @@
+ the spectral upper bound and earlier certified portions of the phase diagram
+ are credited to Jang (pinned source in the manuscript). The historical
+ comparison distinguishes original abstracts and full-text equations.
+-The limit on the deficient side is an upper bound. No matching value or
+-existence theorem for the quenched limit on that side is claimed here.
++On the correlated side the spectral test gives a strict upper bound.
++Above the Parisi ground-state depth sufficiently narrow windows are empty
++with high probability at every margin, and their regularized exponent is zero.
+ The mathematical assessment and code checks are internal. External review
+ and publication are separate.
+--- a/energy-checks/phase_figure.py
++++ b/energy-checks/phase_figure.py
+@@ -47,6 +47,16 @@
+ green,red='#acd9ce','#eeac87'
+ ax.fill_between(b,l,trans,color=green)
+ ax.fill_between(b,trans,u,color=red)
++# Numerical position of the Parisi depth in the plotted normalization.
++# The washout statement uses e > P_SK strictly.
++parisi_depth = .76317
++empty_from = np.maximum(trans, parisi_depth)
++hatch_color = '#594636'
++ax.fill_between(b, empty_from, u, where=u > empty_from, interpolate=True,
++                facecolor='none', edgecolor=hatch_color, hatch='////', linewidth=0)
++last = np.flatnonzero(u > parisi_depth)[-1]
++b_cut = np.interp(parisi_depth, u[last:last+2][::-1], b[last:last+2][::-1])
++ax.plot([0, b_cut], [parisi_depth, parisi_depth], '--', color=hatch_color, lw=1)
+ ax.plot(b,l,color='#25484b',lw=1.5)
+ ax.plot(b,u,color='#25484b',lw=1.5)
+ ax.plot(b,c,color='#923e26',lw=1.8)
+@@ -63,6 +73,8 @@
+ ax.spines[['top','right']].set_visible(False)
+ ax.legend(handles=[Patch(facecolor=green,label='Quenched = annealed'),
+                    Patch(facecolor=red,label='Quenched upper rate < annealed'),
++                   Patch(facecolor=red,edgecolor=hatch_color,hatch='////',
++                         label=r'No states w.h.p. ($e>P_{\rm SK}\simeq .76317$)'),
+                    Line2D([0],[0],color='#923e26',label=r'$2e+V_b(e)=2$'),
+                    Line2D([0],[0],color='#25484b',label=r'$\Sigma_b(e)=0$')],
+           loc='lower right',frameon=True,framealpha=.97,fontsize=9)
+--- a/p-spin-checks/REPRODUCE.txt
++++ b/p-spin-checks/REPRODUCE.txt
+@@ -4,8 +4,8 @@
+ The included English manuscript is self-contained LaTeX. Its theorem is
+ for each fixed p >= 3, on the full cube, at zero field and zero margin.
+ The p-spin couplings index unordered sets of distinct vertices.
+-All scripts use the Python standard library. Run from the extracted
+-archive directory with Python 3.10 or later, with assertions enabled.
++All scripts use the Python standard library. Run from the p-spin-checks/
++directory with Python 3.10 or later, with assertions enabled.
+ 
+ 1. Reproduce both middle-overlap certificates and the scalar checks.
+ 
+@@ -37,7 +37,7 @@
+    the scalar exponent and directed upper bounds by box are in reference/.
+ 
+ 3. Typeset the single LaTeX source with a normal LaTeX installation
+-   (for example, tectonic pure-p-spin-total-p3.tex). The main text proves
++   (for example, tectonic ../pure-p-spin-total-p3.tex). The main text proves
+    small- and large-overlap estimates and the high-probability upgrade.
+    The appendix gives the alternative interval certificate.
+ 
+--- /dev/null
++++ b/sk-stable-phase-diagram.tex
+@@ -0,0 +1,8 @@
++\documentclass[11pt]{article}
++\usepackage[paperwidth=7.2in,paperheight=4.55in,margin=0pt]{geometry}
++\usepackage{graphicx}
++\pagestyle{empty}
++\begin{document}
++\setlength{\topskip}{0pt}
++\noindent\raisebox{-\height}[0pt][0pt]{\includegraphics[width=\paperwidth,height=\paperheight]{energy-checks/phase-diagram.pdf}}
++\end{document}

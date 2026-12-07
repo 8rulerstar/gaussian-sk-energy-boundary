@@ -1,0 +1,601 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[letterpaper,left=.96in,right=.96in,top=.85in,bottom=.9in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\ifdefined\XeTeXversion
+\IfFileExists{Times New Roman.ttf}{%
+\DeclareFontFamily{TU}{countserif}{}%
+\DeclareFontShape{TU}{countserif}{m}{n}{<-> "[Times New Roman.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{m}{it}{<-> "[Times New Roman Italic.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{bx}{n}{<-> "[Times New Roman Bold.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{bx}{it}{<-> "[Times New Roman Bold Italic.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{b}{n}{<-> "[Times New Roman Bold.ttf]:mapping=tex-text"}{}%
+\DeclareFontShape{TU}{countserif}{b}{it}{<-> "[Times New Roman Bold Italic.ttf]:mapping=tex-text"}{}%
+\renewcommand{\rmdefault}{countserif}}{}
+\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\setlength{\emergencystretch}{2em}
+
+
+\title{Typical counts of one-spin-flip stable configurations\\in Gaussian pure Ising spin glasses}
+\author{Research draft for verification}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed integer $p\ge3$ we give a computer-assisted proof that the
+logarithmic number per spin of one-spin-flip stable configurations in the
+zero-field Gaussian pure Ising $p$-spin model converges in probability and
+in mean to its annealed exponent. The count is over the full cube at zero
+margin, with no energy constraint. An exact computation of the signed
+pair exponent reduces the correlated fields to four Gaussian means.
+The bounds around zero and near both endpoints are analytic. For
+$p=3,\ldots,19$, a directed interval calculation verifies the intermediate
+overlaps using a single common shift for both vertex classes. We give the
+constant-factor finite-size estimate needed for the second-moment argument and a
+separate concentration argument for convergence in probability. Files
+accompanying the draft allow the numerical inequalities to be replayed.
+\end{abstract}
+
+\section{Model and result}
+For $x\in\{-1,1\}^n$ and independent standard real Gaussians $g_S$ indexed
+by the $p$-element subsets of $\{1,\ldots,n\}$, set
+\[
+ H_n(x)=a_n\sum_{|S|=p}g_S\prod_{i\in S}x_i,\qquad
+ a_n=\binom{n-1}{p-1}^{-1/2},\qquad
+ h_i(x)=\tfrac12[H_n(x)-H_n(x^{(i)})].
+\]
+Here $x^{(i)}$ flips coordinate $i$. Let $X_n(b)$ count configurations
+with $\min_i h_i(x)\ge b$. All logarithms are natural. Write $\Phi$ and
+$\phi$ for the standard normal distribution function and density. For $a=p-1$ define
+\begin{equation}
+ w_p(b)=\max_{z\in\mathbb R}
+ \left\{\log(2\Phi(z-b))-z^2/(2a)\right\},\qquad
+ z_b=a\,\phi(z_b-b)/\Phi(z_b-b).\label{eq:one}
+\end{equation}
+The maximizer is unique by strict concavity. The following statement is
+for fixed $p$ as $n\to\infty$.
+\begin{theorem}\label{thm:main}
+For each integer $p\ge3$,
+\[
+ n^{-1}\log X_n(0)\longrightarrow w_p(0)
+ \quad\text{in probability and in }L^1,\qquad
+ n^{-1}\log \mathbb E X_n(0)\longrightarrow w_p(0).
+\]
+If $R_{p,0}(q)$ denotes the exponential rate for ordered pairs of stable
+states at signed overlap $q=n^{-1}\sum_i x_i y_i$, then $R_{p,0}(0)=2w_p(0)$ and
+$R_{p,0}(q)<2w_p(0)$ for every $0<|q|<1$.
+\end{theorem}
+The statement for local minima follows in law from $g\mapsto-g$.
+Every state and spin has a nondegenerate Gaussian field, so strict and
+weak one-flip stability agree almost surely at zero margin.
+McKenna and Wu, Corollary 3.2 and equation (36), give the annealed
+exponent. Their model in equations (17)--(19) also uses distinct sites.
+A deterministic positive rescaling of the pure Hamiltonian has no
+effect on the zero-margin count. Their Table 1 prints $p=2,\ldots,6$;
+Section~\ref{sec:numbers} checks the four overlapping entries. See
+\href{https://arxiv.org/pdf/2611.08374}{McKenna and Wu (2026)}.
+The present result concerns the total over all energies.
+
+
+\paragraph{One-state exponent and prefactor [proof].}
+For each fixed spin vector, sign-gauging its interacting tuples preserves
+the law. The $n$ fields have covariance $(1-c_n)I+c_n{\bf1}{\bf1}^{\mathsf T}$,
+where $c_n=(p-1)/(n-1)$, because the ratio of the numbers of tuples
+containing a prescribed pair and a prescribed site is $c_n$. For $n>p$,
+the fields therefore have the law of independent $N(0,1-c_n)$
+variables plus a common $N(0,c_n)$ variable. Hence
+\[
+ \mathbb E X_n(b)=\frac{2^n}{\sqrt{2\pi c_n}}\int_{\mathbb R}
+ e^{-z^2/(2c_n)}
+ \Phi\!\left(\frac{z-b}{\sqrt{1-c_n}}\right)^n\,dz
+ \asymp_{p,b} \exp(nw_p(b)).
+\]
+The limiting objective has second derivative at most
+$-1/(p-1)$ by log-concavity of $\Phi$ and has a unique maximizer
+$z=(p-1)\phi(z-b)/\Phi(z-b)$. On a fixed compact containing the
+maximizer the exponent in the integral differs from $n$ times the
+limiting objective by $O(1)$, and the limiting objective has bounded
+second derivative there. Integrating on a neighborhood of radius
+$n^{-1/2}$ supplies the lower bound. Strong concavity gives the upper
+Gaussian integral there and on the rest of the compact. Beyond a
+sufficiently large compact the quadratic Gaussian tail alone is
+exponentially negligible. The normalization is of order $\sqrt n$.
+These estimates hold locally uniformly in $b$ for fixed $p$; in
+particular $w_p(b)$ is continuous.
+
+
+
+\section{An exact four-mean computation for the total count}\label{sec:newpair}
+Use the distinct-index Gaussian pure model, with the normalization
+$a_n=\binom{n-1}{p-1}^{-1/2}$ and field variance one. Write
+$Y_n(q,b)$ for the number of ordered pairs with all fields at least $b$
+in both configurations at signed overlap $q$. Let
+$w_\sigma=(1+\sigma q)/2,\ \rho_\sigma=\sigma q^{p-1},\ r=q^{p-2}$,
+and put $J_\sigma(z)=\log\Phi_2(z-b,z-b;\rho_\sigma)$, where $\Phi_2$
+is the standard bivariate Gaussian distribution function. For arbitrary
+real trial values $z_+,z_-$ put $g_\sigma=J_\sigma'(z_\sigma)$,
+$g_0=\sum_\sigma w_\sigma g_\sigma$ and $g_1=\sum_\sigma \sigma w_\sigma g_\sigma$.
+The limiting exponent $R_{p,b}(q)$ along any attainable sequence tending
+to $q\in(-1,1)$ exists. It is bounded by
+\begin{align}
+ U_{p,b}(q,z)={}&\log2+H_2(w_+)
+  +\sum_\sigma w_\sigma[J_\sigma(z_\sigma)-z_\sigma g_\sigma]
+  +(p-1)(g_0^2+r g_1^2)/4 . \label{eq:newtrial}
+\end{align}
+It equals this bound at the unique solution of
+\[
+ z_\sigma=(p-1)(g_0+\sigma r g_1)/2 .
+\]
+Here $H_2$ is binary entropy in nats. The derivative used in the trial
+formula, with $y=z-b$, is
+$2\phi(y)\Phi(y\sqrt{(1-\rho_\sigma)/(1+\rho_\sigma)})/
+\Phi_2(y,y;\rho_\sigma)$. The bound is valid for either sign of $r$.
+
+\paragraph{Gaussian block means.}
+Gauge $x$ to the all-plus state and write $\varepsilon_i=x_i y_i$.
+The vectors $A_i=(h_i(x)+h_i(y))/2$ and $B_i=(h_i(x)-h_i(y))/2$
+are independent as they use disjoint sets of tuples, with even and odd
+numbers of minus vertices respectively. The local constraint is
+$C=\{(a,d):a\ge b+|d|\}$. The matrices are block-exchangeable under
+permutations of the two vertex types. Write $\delta=+,-$ for $A,B$.
+On the within-type zero-sum subspace, the covariance of type $\sigma$
+is the scalar $k^\delta_{\sigma,n}$ equal to the diagonal entry less the
+off-diagonal entry of that type. All these residual subspaces are
+independent, mutually and of the four group means. The limiting residual
+variances and the limiting covariance matrix for the group means multiplied
+by $\sqrt n$ are
+\[
+ k^\delta_\sigma=(1+\delta\rho_\sigma)/2,\qquad
+ L^\delta_{\sigma\sigma'}=
+    {\bf1}_{\sigma=\sigma'}k^\delta_\sigma/w_\sigma
+       +(p-1)(1+\delta \sigma\sigma' r)/2,\qquad L=L^+\oplus L^- .
+\]
+Indeed, to obtain entries, the product of the remaining signs after
+fixing a vertex or an edge is averaged over $p-1$ or $p-2$ distinct
+vertices. Sampling with replacement from all vertices gives
+$q^{p-1}$ or $q^{p-2}$, with probability $O_p(1/n)$ of a repeated or
+forbidden vertex. Off-diagonal entries have the additional factor
+$(p-1)/(n-1)$. This proves entrywise errors $O_p(1/n)$ for $k,L$
+at the actual overlap on compact subintervals. Both $L^\delta$ are
+positive definite on the interior. A tuple with $j$ minus vertices
+contributes in direction $((p-j)/w_+,j/w_-)$ to the group means.
+Every $j=0,\dots,p$ has positive limiting frequency at interior $q$.
+For the even and odd tuples respectively $j=0,2$ and $j=1,3$ give
+linearly independent contributions. Here $p\ge3$ is essential.
+
+\paragraph{The finite-dimensional saddle.}
+Under a reference law make all rows independent, with covariance
+$K_{\sigma,n}=\operatorname{diag}(k^+_{\sigma,n},k^-_{\sigma,n})$
+in type $\sigma$. Its residuals have exactly the true law. Let
+$D_n$ be the diagonal covariance of the rescaled reference group means,
+with entries $k^\delta_{\sigma,n}/w_\sigma$, and $L_n$ the corresponding
+true covariance. For large $n$ uniformly in a compact overlap interval
+all matrices are nonsingular, with operator norms and inverse norms
+bounded. With $m$ the four-vector of means and $M=D_n^{-1}-L_n^{-1}$,
+the density ratio true/reference equals
+$\sqrt{\det D_n/\det L_n}\exp(n m^{\mathsf T}M m/2)$ exactly.
+Use the unnormalized row pressure and dual
+\[
+ \Lambda_\sigma(\alpha)=\log\mathbb E[e^{\alpha\cdot X}{\bf1}_C(X)],
+ \qquad I_\sigma(v)=\sup_\alpha(\alpha\cdot v-\Lambda_\sigma(\alpha)),
+ \qquad X\sim N(0,K_{\sigma,n}).
+\]
+By Gaussian translation and \href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{Pr\'ekopa's marginal theorem (1973, Theorem 6)}, $\Lambda_\sigma(\alpha)-\alpha^{\mathsf T}K_{\sigma,n}\alpha/2$
+is concave. The Hessian of $\Lambda_\sigma$ is strictly positive
+definite since the tilted gate has interior support. Every interior
+row mean is attained at a unique tilt: taking finitely many small
+balls inside $C$ in directions surrounding that mean proves coercivity
+of $\Lambda_\sigma(\alpha)-\alpha\cdot v$. For a mean on the boundary,
+a tilt normal to a supporting gate face gives $I_\sigma=\infty$
+by dominated convergence; outside the gate use strict separation.
+Thus $I_\sigma''\ge K_{\sigma,n}^{-1}$ in the positive semidefinite
+order in the interior. Equivalently for $v_0=\nabla\Lambda_\sigma(\alpha)$
+the explicit quadratic bound is
+\[
+ I_\sigma(v)\ge\alpha\cdot v-\Lambda_\sigma(\alpha)
+     +(v-v_0)^{\mathsf T}K_{\sigma,n}^{-1}(v-v_0)/2 .
+\]
+This follows by optimizing the quadratic upper tangent estimate for
+$\Lambda_\sigma$ over an additional tilt.
+The objective
+\[
+ B_n(m)=-\sum_\sigma w_\sigma I_\sigma(m_\sigma)
+                       +m^{\mathsf T} M m/2
+\]
+is upper semicontinuous and bounded above by a strictly negative
+quadratic plus an affine function. Its Hessian is at most $-L_n^{-1}$.
+Thus it has a unique interior maximizer $m_*$. Symmetry under simultaneous
+$B\mapsto-B$ forces both antisymmetric row means to vanish. The row
+tilts $\alpha_\sigma$ realizing $m_{*,\sigma}$ have vanishing $B$
+component and obey $(w_\sigma\alpha_\sigma)_\sigma=M m_*$.
+
+\paragraph{Uniform finite-size prefactor.}
+Under the independent row laws tilted by these $\alpha_\sigma$ on the
+gate, the vector $Z=D_n^{-1/2}\sqrt n(m-m_*)$ is centered and satisfies
+$\mathbb E e^{v^{\mathsf T} Z}\le e^{\|v\|^2/2}$, by the same tangent
+estimate and independence. The true probability of the pair's joint
+gate is exactly
+\[
+ \sqrt{\det D_n/\det L_n}\ e^{n B_n(m_*)}
+ \mathbb E\exp(Z^{\mathsf T}TZ/2),
+ \qquad T=I-D_n^{1/2} L_n^{-1}D_n^{1/2}.
+\]
+This follows by undoing the row tilts in the Gaussian density ratio.
+The linear term cancels by stationarity, including at zero overlap.
+Let $T_+$ be the positive spectral part. On every compact interior
+overlap range, $\|T_+\|\le1-c$ and $\|T\|$ is bounded.
+The Gaussian identity $\exp(\|v\|^2/2)=\mathbb E_G\exp(G^{\mathsf T}v)$
+and subgaussianity give an upper bound
+$\det(I-T_+)^{-1/2}$. Jensen gives the lower bound $\exp(-2\|T\|)$
+since $\mathbb E\|Z\|^2\le4$. Both are constants uniformly in $q,n$.
+Multiplying by $2^n\binom n{nw_+}$ shows that the expected pair
+count has prefactor of order $n^{-1/2}$ relative to the finite-$n$
+entropy and saddle exponent on every such compact interval.
+
+\paragraph{Taking the limit and a certificate at arbitrary trials.}
+The construction also applies to the limiting $K_\sigma,L,D$. The
+maximized value $B_*$ depends smoothly on these matrices, the weights
+and $b$ on their open domains. Indeed tilted means, their unique tilts
+and their cumulants are smooth by Gaussian domination and positive
+definite row covariance under the tilt. The strictly negative Hessian
+of $B$ allows the implicit function theorem at its interior saddle,
+which remains the global maximizer by strict concavity. By compactness
+the resulting $O_p(1/n)$ variation in the value is uniform for limiting
+$|q|\le q_0<1$ and $b$ in a fixed compact set. It follows from the
+constant-factor bounds that, locally uniformly in $q,b$,
+\[
+ \mathbb E Y_n(q,b)\asymp n^{-1/2}\exp(n R_{p,b}(q)),\qquad
+ R_{p,b}(q)=\log2+H_2(w_+)+B_* .
+\]
+To bound $B_*$ at arbitrary $z_\sigma$, take the limiting row trial
+$\alpha=(z_\sigma/k^+_\sigma,0)$. Its mean and log pressure are
+$(z_\sigma+k^+_\sigma g_\sigma,0)$ and
+$\Lambda_\sigma(\alpha)=z_\sigma^2/(2k^+_\sigma)+J_\sigma(z_\sigma)$.
+Inserting the quadratic minorant for $I_\sigma$ yields a quadratic
+majorant of $B$ in $m$: the linear vector has $A$ components
+$w_\sigma g_\sigma$ and $B$ components zero, and the quadratic part
+is $-m^{\mathsf T}L^{-1}m/2$. Maximizing in all four coordinates,
+the diagonal contribution from $L$ cancels
+$-\sum_\sigma w_\sigma k_\sigma^+g_\sigma^2/2$. The remaining terms
+give \eqref{eq:newtrial}. At the true maximizer the mean realizes the
+row trial tilt for some $z$; it also realizes the optimum of the
+quadratic majorant by stationarity. Equating these two expressions for
+the maximizing mean gives exactly
+$z_\sigma=(p-1)(g_0+\sigma r g_1)/2$. Conversely at any solution
+the row-tilted means coincide with the optimum of the quadratic majorant, so both inequalities are equalities. Uniqueness of the maximizing means and
+of their row tilts gives uniqueness of $z$. The same derivation applies to odd $p$ and negative $q$.
+
+
+\section{Bounding the signed overlap exponent}\label{sec:overlaps}
+\paragraph{Proof at zero and at small overlap.}
+Use $a=p-1$, $v=|q|$, $u=q^{p-1}$ and $r=q^{p-2}$.
+Choose the common trial $z_+=z_-=z_b$ in \eqref{eq:newtrial}, put
+$t=z_b-b$, and write
+\[
+ \ell(c)=\log\Phi_2(t,t;c),\qquad j(c)=\partial_t\log\Phi_2(t,t;c),
+ \qquad j_* = j(0)=2z_b/a .
+\]
+At $q=0$ this is the exact saddle, so $R_{p,b}(0)=2w_p(b)$.
+Completing the square for general $q$ gives
+\begin{align}
+ R_{p,b}(q)-2w_p(b)\ \le\ &H_2(w_+)-\log2+
+   \sum_\sigma w_\sigma[\ell(\sigma u)-\ell(0)] \notag\\
+ &+\tfrac a4\big[(g_0-j_*)^2+r g_1^2\big] .\label{eq:center}
+\end{align}
+By continuity $t\ge0$ for all sufficiently small $b\ge0$ at each fixed $p$.
+For $t\ge0$ and $|c|\le.001$ the elementary bounds
+\[
+ |\ell'(c)|\le1,\qquad |\ell''(c)|\le20,\qquad
+ |\partial_c j(c)|\le10,\qquad j(0)\le1.6
+\]
+hold uniformly. Indeed, for $P=\Phi_2(t,t;c)$, differentiating the
+Gaussian integral (or using $\partial_c\phi_2=\partial_x\partial_y\phi_2$)
+gives $P_c=e^{-t^2/(1+c)}/(2\pi\sqrt{1-c^2})$ and
+$P_t=2\phi(t)\Phi(t\sqrt{(1-c)/(1+c)})$.
+Thus $P\ge1/4-.001/(2\pi\sqrt{1-.001^2})>.249$,
+$P_t/P<3.21$, and $\ell'\le .65\exp(-t^2/1.001)$.
+Differentiation gives
+\[
+ \ell''=\ell'\big[c/(1-c^2)+t^2/(1+c)^2-\ell'\big],\qquad
+ \partial_c j=\ell'[-2t/(1+c)-j].
+\]
+The displayed estimates follow from $t^k e^{-t^2/1.001}\le1$ for
+$k=1,2$ and $j(0)=2\phi(t)/\Phi(t)\le 2\sqrt{2/\pi}$.
+
+Taylor's bound for $\ell$ gives a weighted increment at most
+$|qu|+10u^2$. The mean value theorem gives $|g_0-j_*|\le10|u|$
+and $|g_1|\le1.6v+10|u|$. Using
+$H_2((1+q)/2)-\log2\le-q^2/2$ (its second derivative is
+$-1/(1-q^2)$), equation~\eqref{eq:center} yields for $v>0$,
+\begin{equation}
+ \frac{R_{p,b}(q)-2w_p(b)}{v^2}
+ \le-\tfrac12+v^{p-2}+(10+25a)v^{2p-4}
+ +\tfrac a4 v^{p-2}(1.6+10v^{p-2})^2 .\label{eq:small}
+\end{equation}
+For $3\le p\le19$ and $v\le.01$ the right side is at most
+$-.5+.01+.046+18(.01)(1.7)^2/4=-.31395$.
+For $p\ge20$ and $v\le.5$ it is less than $-.49$, since
+$2^{2-p}$ and $(p-1)2^{2-p}$ decrease there. Both ranges have
+$|u|\le.001$. Strictness around zero is therefore quadratic and
+persists at the slightly positive margins used below.
+
+\paragraph{Interval certificate in the middle.}
+At $b=0$, $3\le p\le19$, we verified \eqref{eq:center} on both signs of
+$.01\le |q|\le.84$. The common trial $z_0$ is enclosed by 75 bisections
+of $z\Phi(z)-a\phi(z)$ on $[0,4]$, keeping endpoints of certified opposite
+sign. The function is increasing on this interval and is negative at
+zero and positive at four for these $p$. For a box of correlations $c$,
+the joint mass is enclosed by
+\[
+ P(t,c)=\Phi(t)^2+
+ c\int_0^1\frac{\exp[-t^2/(1+cs)]}{2\pi\sqrt{1-c^2s^2}}\,ds .
+\]
+Divide $[0,1]$ into 12 equal panels and evaluate the integrand on the
+entire panel by interval operations. The average of these 12 intervals
+contains the integral. Compute $\ell(c)-\ell(0)$ as
+$\log(P(t,c)/\Phi(t)^2)$, $j(c)=P_t/P$, and $j_*=2z_0/a$.
+The weighted expressions use
+$2g_0=j(u)+j(-u)+q(j(u)-j(-u))$ and
+$2g_1=j(u)-j(-u)+q(j(u)+j(-u))$.
+Use $-q^2/2$ for the entropy difference and retain the sign of $r$ in
+\eqref{eq:center}. All interval calculations use 42-digit directed
+decimal arithmetic. For $\exp,\log,\sqrt{\phantom a}$, both endpoints are
+extended by one representable value after a correctly rounded evaluation.
+The single normal CDF is evaluated by integrating the power series
+of $e^{-s^2/2}$ with its absolute first omitted term as a remainder;
+$\pi$ is enclosed using Machin's arctangent identity and alternating series.
+
+The 342 closed boxes cover both intervals for each $p$ and have largest
+outward upper bound less than $-0.00002452907087$.
+The supplement contains the partition, the bounds at full precision and
+a second complete check using different trials and a different bivariate
+Gaussian integral (426 boxes). Both use the same elementary decimal
+and univariate Gaussian primitives. Finitely many boxes, continuity of
+the common-trial bound and continuity of $w_p(b)$ give a strictly
+negative middle gap at every sufficiently small positive $b$ for fixed $p$.
+
+\paragraph{Proof near the endpoints.}
+If $|q|\ge1-2\delta$, each stable first configuration has at most
+$2\sum_{j\le\lfloor\delta n\rfloor}\binom nj$ candidate partners.
+This bounds their expected ordered-pair count by $\mathbb E X_n(b)$
+times $2e^{nH_2(\delta)}$ for $\delta\le1/2$.
+For $3\le p\le19$ take $\delta=.08$. Directed arithmetic gives
+$H_2(.08)<.278770<.295637<w_3(0)$.
+For $p\ge20$ take $\delta=.25$; the one-state trial $z=1.8$ gives
+$w_{20}(0)>.571292> .562336>H_2(.25)$.
+The value $w_p(0)$ increases in $p$ by \eqref{eq:one}. These strict
+bounds persist for each fixed $p$ and small $b\ge0$. Thus the endpoints,
+including $q=\pm1$, make an exponentially small contribution relative
+to $(\mathbb E X_n(b))^2$. For each interior $q$ in this endpoint
+range the single-overlap exponential rate also has a strict gap
+by the same bound (or directly $R_{p,b}(q)\le w_p(b)+H_2(w_+)$).
+Together with \eqref{eq:small} and the middle certificates this proves
+strictness at every punctured overlap. Continuity at $q=0$ gives
+$\sup_{0<|q|<1}(R_{p,0}(q)-R_{p,0}(0))=0$ for every $p$. There is no
+maximizing nonzero overlap.
+
+\paragraph{Where the earlier large-$p$ proof stops.}
+In the preceding extension draft, the sufficient central comparison on
+$|q|\le1/2$ is $(p+12+6p^2)2^{2-p}<1/4$ (lines 555--563).
+At $p=3$ its left side is $34.5$. The previous Hamming bound starting at
+$|q|=1/2$ also requires $w_p(0)>H_2(1/4)$ and fails at $p=3$.
+Here we move the Hamming bound to $|q|=.84$, prove a quadratic bound up
+to $.01$, and certify the intervening region directly for each sign.
+
+
+\section{Concentration and the zero-margin count}
+
+\paragraph{Second moment [proof].}
+Fix a sufficiently small $b\ge0$ as in Section~\ref{sec:overlaps}.
+Put $(\epsilon_p,\beta)=(.01,.08)$ for $3\le p\le19$, and
+$(\epsilon_p,\beta)=(.5,.25)$ otherwise. The first moment and the compact-interval pair
+prefactor of Section~\ref{sec:newpair} give a bounded normalized
+contribution from $|q|\le\epsilon_p$, by
+\[
+ n^{-1/2}\sum_{q:\,|q|\le\epsilon_p}\exp(-n q^2/4)=O(1),
+ \qquad q=-1+2j/n .
+\]
+The compact middle range contains at most $n+1$ terms with a uniform
+strict exponential loss. The Hamming estimate bounds the endpoint
+contribution relative to the square of the mean by
+$\exp(n[H_2(\beta)-w_p(b)+o(1)])$. Thus
+$\mathbb E[X_n(b)^2]\le C_{p,b}(\mathbb E X_n(b))^2$ for large $n$.
+Cauchy--Schwarz on $\{X_n(b)\ge\mathbb E X_n(b)/2\}$ gives probability
+at least $1/(4C_{p,b})$ for this event.
+
+\paragraph{Full-cube order-statistic concentration [proof].}
+Let $T_m$ be the $m$-th largest of $\min_i h_i(x)$ over all spins,
+including multiplicities. It is a Lipschitz piecewise linear function
+of all $\binom np$ independent Gaussian inputs. Outside the finite union
+of hyperplanes of equality for \emph{distinct} row linear forms, it
+agrees locally with one distinct row form. There can be many spins
+representing that identical form, including spin reversals when $p$ is
+even. Its support in the tuple variables is exactly the family of all
+$p$-sets containing the active site. For $n>p$ this support identifies
+the site uniquely. Thus the active site is permutation equivariant
+away from a null set regardless of ties between identical forms; no
+rule for selecting a spin among tied configurations is required.
+Every site is equally likely. Consequently, for every tuple $S$ the
+gradient coordinate has magnitude at most $a_n$ and is nonzero with
+probability $p/n$.
+
+Here is the required dimension-independent Gaussian estimate. For
+standard Gaussian law $\gamma$ and its Mehler semigroup $P_t$ write
+$P_t f(x)=\int f(e^{-t}x+\sqrt{1-e^{-2t}}\,y)\,d\gamma(y)$.
+Gaussian integration by parts and $\nabla P_t=e^{-t}P_t\nabla$ give
+\[
+ \operatorname{Var}_\gamma(F)=\int_0^\infty e^{-t}
+       \sum_S\|P_{t/2}\partial_S F\|_2^2\,dt.
+\]
+To check the identity, differentiate $\int(P_v F)^2\,d\gamma$,
+integrate from zero to infinity and put $t=2v$. Mehler's formula gives
+convergence of $P_v F$ to its mean, first for bounded continuous $F$ and
+then in $L^2$ by approximation and contraction. For positive smooth $f$
+bounded above and away from zero, the same integration by parts gives
+\[
+ \operatorname{Ent}_\gamma(f)=
+ \int_0^\infty\!\int\frac{|\nabla P_v f|^2}{P_v f}\,d\gamma\,dv
+ \le \frac12\int |\nabla f|^2/f\,d\gamma
+\]
+by Cauchy--Schwarz in the Mehler kernel and stationarity. For
+$a_0>1$, $a(v)=1+(a_0-1)e^{2v}$, $k=P_vf$, differentiate
+$\log\|k\|_{a(v)}$. Its derivative is
+\[
+ \frac{a'}{a^2}\frac{\operatorname{Ent}_\gamma(k^a)}{\int k^a}
+ -(a-1)\frac{\int k^{a-2}|\nabla k|^2}{\int k^a}\le0
+\]
+by the entropy estimate just proved. Taking $v=t/2$ gives
+$\|P_{t/2}g\|_2\le\|g\|_{1+e^{-t}}$. For signed inputs use positivity
+of the kernel, and then approximation in $L^{1+e^{-t}}$. The variance
+identity extends to our statistic by cutting off and mollifying its
+piecewise linear function; it has linear growth and bounded weak
+derivatives, with all boundaries of linear regions of Gaussian measure
+zero. Thus the functions and gradients converge in Gaussian $L^2$.
+With $u=e^{-t}$ these inequalities and $\binom np a_n^2=n/p$ yield
+\[
+ \operatorname{Var}(T_m)\le\frac np\int_0^1(p/n)^{2/(1+u)}\,du
+ \le\int_0^1\exp[-(1-u)\log(n/p)/2]\,du
+ \le\frac2{\log(n/p)} .
+\]
+This estimate holds for every $m$ and every $n>p$.
+
+\paragraph{Conclusion.}
+Fix $0<\alpha<w_p(0)$ and choose a small $b'>0$ in the margin
+neighborhood above with $w_p(b')>\alpha$. For
+$m_n=\lfloor e^{n\alpha}\rfloor$ the positive-probability second
+moment estimate at $b'$ gives $\liminf_n\mathbb P(T_{m_n}\ge b')>0$.
+The variance estimate forces $\mathbb E T_{m_n}>b'/2$ eventually;
+otherwise the positive event contradicts vanishing variance along a
+subsequence. Chebyshev's inequality gives $\mathbb P(T_{m_n}>0)\to1$.
+Thus the zero-margin count is at least $m_n$ with high probability.
+The matching upper bound follows from its first moment and Markov's
+inequality. There is always a full-cube global maximum and hence
+$X_n(0)\ge1$ even for odd $p$. Since $0\le n^{-1}\log X_n(0)\le\log2$,
+the convergence to $w_p(0)$ also holds in $L^1$.
+
+
+\clearpage
+\section{Numerical comparison}\label{sec:numbers}
+
+\paragraph{Signed-overlap scan [numerical only].}
+Write $\Delta_p(q)=R_{p,0}(q)-R_{p,0}(0)$ and
+$\mathcal G=\{\pm k/2000:1\le k\le1999\}$. The two restricted grid
+maxima in Table~\ref{tab:small-p-signed} use the negative and positive
+subsets of $\mathcal G$ with $.01\le |q|\le .99$, respectively.
+For each $p$ the restricted grid maxima occur at $q=-.01$ and $+.01$. On the full sampled grid
+all 67,966 values were negative. For each $p$ the largest sampled value
+is approximately $-1.25\,10^{-7}$ and occurs at $|q|=.0005$.
+The pointwise theorem and continuity give
+$\sup_{0<|q|<1}\Delta_p(q)=0$, with no maximizing overlap.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\makeatletter\def\@captype{table}\makeatother
+\centering
+\caption{Annealed exponents and signed pair excesses. The column headed
+MW gives the four-decimal values in McKenna and Wu,
+\href{https://arxiv.org/pdf/2611.08374\#page=14}{Table 1, p.~14}.
+Dashes indicate orders beyond their table. Columns $G,G_-,G_+$ are
+numerical maxima on the entire sampled grid and on its two restricted
+signed halves, respectively (scalings in header). Column $B$ is a directed
+upper bound on the continuous range $.01\le |q|\le.84$, rounded upward
+from the common-shift certificate. Point values in the last two columns
+are numerical. The supplement gives certified brackets for $w_p(0)$.}
+\label{tab:small-p-signed}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r r r r r r r r r}
+\hline
+$p$ & $w_p(0)$ & MW & $10^7G$ & $10^5G_-$ & $10^5G_+$ & $10^5 B$
+& $\Delta_p(-.5)$ & $\Delta_p(.5)$\\
+\hline
+3 & $.29563768$ & $.2956$ & $-1.24945$ & $-5.044494$ & $-4.956637$ & $-2.45290$ & $-.230968$ & $-.093238$\\
+4 & $.35519969$ & $.3552$ & $-1.25000$ & $-4.999694$ & $-4.999694$ & $-4.95971$ & $-.111923$ & $-.111923$\\
+5 & $.39654417$ & $.3965$ & $-1.25000$ & $-5.000087$ & $-5.000080$ & $-4.99935$ & $-.143973$ & $-.121379$\\
+6 & $.42731108$ & $.4273$ & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99998$ & $-.126192$ & $-.126192$\\
+7 & $.45129918$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.133276$ & $-.128584$\\
+8 & $.47064013$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.129747$ & $-.129747$\\
+9 & $.48663477$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.131334$ & $-.130305$\\
+10 & $.50012764$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130571$ & $-.130571$\\
+11 & $.51169387$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130928$ & $-.130697$\\
+12 & $.52174026$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130757$ & $-.130757$\\
+13 & $.53056362$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130838$ & $-.130786$\\
+14 & $.53838615$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130799$ & $-.130799$\\
+15 & $.54537790$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130818$ & $-.130806$\\
+16 & $.55167143$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130809$ & $-.130809$\\
+17 & $.55737176$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130813$ & $-.130811$\\
+18 & $.56256333$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130811$ & $-.130811$\\
+19 & $.56731483$ & --- & $-1.25000$ & $-5.000083$ & $-5.000083$ & $-4.99999$ & $-.130812$ & $-.130812$\\
+\hline
+\end{tabular}
+\end{minipage}
+\par\medskip
+At the far ends of the grid, $\Delta_3(-.9995)\simeq-4.32312926$
+and $\Delta_3(.9995)\simeq-.30120976$. Two independent integrations of
+the Gaussian orthant probability, one in correlation angle and one in
+the common cutoff, agreed within $1.02\,10^{-9}$ in the pair excess on
+238 signed test points. The archive supplies both integrals, the raw
+grid and the signed summaries.
+
+
+\clearpage\appendix
+
+\section{Second certificate for intermediate overlaps}
+For $3\le p\le19$ put $r=p-1$, $c=q^{p-1}$, $a=q^{p-2}$ and
+$w_\sigma=(1+\sigma q)/2$, $\sigma=\pm1$. For arbitrary real trials
+$t_\sigma$, set
+\[
+ F_\sigma=\Phi_2(t_\sigma,t_\sigma;\sigma c),\qquad
+ j_\sigma=\frac{2\phi(t_\sigma)
+       \Phi(t_\sigma\sqrt{(1-\sigma c)/(1+\sigma c)})}{F_\sigma}.
+\]
+Using the any-trial upper bound proved above, an upper bound for
+$R_{p,0}(q)-2w_p(0)$ is
+\begin{multline*}
+ \log2+H_2(w_+)+\sum_{\sigma=\pm}w_\sigma(\log F_\sigma-t_\sigma j_\sigma)\\
+ +\frac r4\left[\left(\sum_\sigma w_\sigma j_\sigma\right)^2
+       +a\left(\sum_\sigma \sigma w_\sigma j_\sigma\right)^2\right]
+ -2\left(\log(2\Phi(t_*))-\frac{t_*^2}{2r}\right),
+\end{multline*}
+where $t_*$ is any one-state trial. All three trials are kept fixed
+throughout each closed overlap interval. The last parenthesis is a lower
+bound for $w_p(0)$, so rounding or failure to find a maximizing trial
+cannot invalidate a negative certificate. When $q<0$ and $p$ is odd
+the factor $a$ is negative and is retained with its sign.
+
+For each box the code encloses $c$ by interval multiplication. At its
+midpoint $c_0$ it computes $\Phi_2(t,t;\sigma c_0)$ by the integral
+\[
+ \Phi_2(t,t;u)=\Phi(t)-\frac1\pi
+ \int_0^{\sqrt{(1-u)/(1+u)}}\frac{e^{-t^2(1+v^2)/2}}{1+v^2}\,dv .
+\]
+It extends the enclosure to $\sigma c$ by the mean-value theorem
+using $\partial_u\Phi_2(t,t;u)
+=e^{-t^2/(1+u)}/(2\pi\sqrt{1-u^2})$. The entropy is bounded above
+at the endpoint closest to zero. For interval operands $x,y$ the weighted
+sum $w_+x+w_-y$ is evaluated as $[(x+y)+q(x-y)]/2$.
+The primitive Gaussian routines use 42-digit outward-rounded decimal
+endpoints. Each panel of width $h\le1/4$ uses the 13-node closed
+Newton--Cotes formula exact through degree 13. On a complex disk
+of radius $.8$ about its midpoint the integrand has modulus at most
+$25/9$, because $\operatorname{Re}(1+v^2)\ge1-.8^2$.
+The Taylor remainder is bounded by
+$(25/9)(h/1.6)^{14}/(1-h/1.6)$. Multiplying by the panel width
+and by one plus the sum of absolute normalized weights gives the
+certified quadrature error.
+
+All 34 signed domains $[-.84,-.01]$ and $[.01,.84]$ pass. For $p=3$
+there are 15 negative and 25 positive boxes, with respective upper
+bounds $-8.11752\cdot 10^{-6}$ and $-6.22200\cdot 10^{-6}$. For
+$p=4$ there are 13 on each side. For each $5\le p\le19$ there are
+12 on each side. Thus 426 boxes suffice. The actual least negative
+directed upper bound is
+$-0.000006222000416945160837767193460695713829$.
+Each inequality holds on its entire closed interval.
+The accompanying \textnormal{frozen-trials.csv} records each interval,
+all three rational trials, and its outward upper bound.
+With \textnormal{verify\_frozen.py} the entire partition can be replayed
+using directed decimal arithmetic and the stored rational trials.
+
+
+\end{document}

@@ -1,0 +1,59 @@
+Review round 1, v0.3.0 candidate — 7 December 2026
+
+Manuscript edits and source scope
+---------------------------------
+The source patch compares the two TeX manuscripts, the figure generator,
+and the reproduction notes with the previously supplied review archives.
+It also includes the new standalone figure TeX file. The former SK archive
+README is named REPRODUCE-SK.txt here, and p-spin reproduction instructions
+are under p-spin-checks/. With those paths the patch was applied to the
+old sources in a fresh directory and reproduced the delivered sources
+byte for byte. The release README, this record, and the manifest are new.
+
+Both reference archives were inventoried. Every previous verifier, data
+table, reference transcript and upstream license is present. The only
+changes in those files are the figure generator, its rendered images and
+the paths/scope in the reproduction notes. The detachable SK axis-certificate
+TeX from the original figure workspace is also supplied. The p-spin
+manuscript, PDF and results table match the previous delivery byte for byte.
+
+Primary-source checks
+---------------------
+McKenna and Wu, arXiv:2611.08374v1, PDF pp. 37--38, Theorem 6.1 and
+Lemma 6.2, equations (70)--(73): a one-sided count, constant up to E_inf,
+with a closed form on the decreasing branch. In the SK normalization the
+mapping is E=e and gamma=2b. For the pure model it is E=e/k, gamma=2b/k
+with k=sqrt((p-1)!) the limiting change of scale. These statements apply
+to the annealed count.
+
+Talagrand, Theorem 1.1, and Auffinger--Chen, Theorem 1, identify the
+limiting SK energy via the Parisi formula. The value 0.76317 used for the
+drawing is rounded. De Chirico--Leuzzi, arXiv:2609.04006v2, Fig. 2 and
+Table I, compare the zero-temperature marginal TAP 1RSB prediction with
+the Parisi equilibrium value at zero hard margin. The shaded exclusion
+uses the strict inequality e>P_SK.
+
+The figure was regenerated. The 284 plotting coordinates (header excluded)
+are identical to the previous phase-coordinates.csv. Adjacent sampled
+margins bracketing the intersection with the rounded depth are 0.1604546600
+and 0.1619683832. Linear interpolation at the plotted depth 0.76317 gives
+b=0.1609647731. These are plotting numbers.
+
+Release replays
+---------------
+The SK total-count interval verifier was rerun. Its output matches
+checks/total.log. SK axis endpoints and the p=20 scalar witness were also
+rerun. verify_transcripts.py rechecked the tilings and signs for the
+archived 5,808, 21,889 and 21,138 intermediate rectangles. Those three
+stored runs were checked at the transcript level for this release.
+
+The separate p-spin replay recomputed the common-shift certificate on
+342 closed boxes, the frozen-trial certificate on 426 closed boxes, and
+27 finite-size covariance checks. Both verifiers use the same elementary
+directed-arithmetic library. This replay is internal. Independent external
+proof and reproducibility review are pending.
+
+All three revised TeX sources were typeset. The rendered outputs were
+inspected (main text 16 pages, extensions 8, phase diagram 1). Original
+review files were preserved. SHA256SUMS covers every file in this folder
+except the checksum list itself.

@@ -1,0 +1,45 @@
+Typical counts of one-spin-flip stable states in the Gaussian SK model
+Research draft, 7 December 2026
+
+Read sk-stable-counts.pdf. The single LaTeX source sk-stable-counts.tex
+requires the adjacent vector figure sk-stable-phase-diagram.pdf. Compile
+with a standard LaTeX distribution (e.g. tectonic sk-stable-counts.tex).
+The separate sk-stable-extensions.pdf and .tex treat symmetric Bernoulli
+couplings and pure distinct-index Gaussian p-spin interactions.
+
+Reproducing the proof certificates
+---------------------------------
+Use Python 3 with assertions enabled. No external Python packages are
+required for the checks. From the top of the unzipped archive, run
+
+    python3 checks/audit_pair.py
+    python3 checks/axis_endpoint.py
+    python3 checks/high_order_witness.py
+    python3 energy-checks/axis_ends.py
+    python3 energy-checks/margin_slices.py
+    python3 energy-checks/axis_central.py
+    python3 energy-checks/axis_middle.py --workers 4
+    python3 energy-checks/upper_boundary.py --workers 4
+    python3 energy-checks/all_endpoint.py
+
+The corresponding reference transcripts are adjacent to the scripts. A
+different order of job rows in the two parallel CSV outputs is expected.
+All bounds cover continua with directed intervals and analytic remainders.
+Run python3 verify_transcripts.py for a quick integrity and domain check of
+the stored job output. The pinned interval routines are under upstream/
+in each verifier directory; their original MIT license is included.
+energy-checks/phase_figure.py regenerates a floating-point vector figure
+and a table of plotting coordinates with NumPy, SciPy and Matplotlib.
+
+Evidence and provenance
+-----------------------
+The proofs, direct certificates, and decimal comparisons are identified in
+the paper. The Gaussian pair representation, the slack concentration method,
+the spectral upper bound and earlier certified portions of the phase diagram
+are credited to Jang (pinned source in the manuscript). The historical
+comparison distinguishes original abstracts and full-text equations.
+On the correlated side the spectral test gives a strict upper bound.
+Above the Parisi ground-state depth sufficiently narrow windows are empty
+with high probability at every margin, and their regularized exponent is zero.
+The mathematical assessment and code checks are internal. External review
+and publication are separate.
